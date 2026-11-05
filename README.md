@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/src/assets/brand/streamdock-wordmark-horizontal-transparent.png" alt="StreamDock" width="420">
+  <img src="apps/web/src/assets/icons/android-chrome-512x512.png" alt="StreamDock" width="128">
 </p>
 
 # StreamDock
