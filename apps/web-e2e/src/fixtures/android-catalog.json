@@ -1,0 +1,14 @@
+{
+  "account": {
+    "user_info": { "auth": 1, "status": "Active", "username": "demo", "password": "demo", "allowed_output_formats": ["m3u8", "ts"] },
+    "server_info": { "url": "10.0.2.2", "port": "4395", "server_protocol": "http" }
+  },
+  "get_vod_categories": [{ "category_id": "1", "category_name": "Test Filmler", "parent_id": 0 }],
+  "get_series_categories": [{ "category_id": "2", "category_name": "Test Diziler", "parent_id": 0 }],
+  "get_live_categories": [{ "category_id": "3", "category_name": "Test Canli", "parent_id": 0 }],
+  "get_vod_streams": [{ "num": 1, "stream_id": 11, "name": "Demo Film", "stream_type": "movie", "category_id": "1", "container_extension": "mp4", "stream_icon": "", "rating": "7", "added": "1793476800" }],
+  "get_series": [{ "num": 1, "series_id": 21, "name": "Demo Dizi", "category_id": "2", "cover": "", "rating": "8", "last_modified": "1793476800" }],
+  "get_live_streams": [{ "num": 1, "stream_id": 31, "name": "Demo Canli", "category_id": "3", "stream_type": "live", "stream_icon": "", "tv_archive": 0, "epg_channel_id": "demo" }],
+  "get_short_epg": { "epg_listings": [] },
+  "get_simple_data_table": { "epg_listings": [] }
+}

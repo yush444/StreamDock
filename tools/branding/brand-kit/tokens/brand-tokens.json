@@ -1,0 +1,39 @@
+{
+  "brand": "StreamDock",
+  "version": "1.0",
+  "description": "Orange/charcoal streaming media identity",
+  "colors": {
+    "primaryOrange": "#FF7A00",
+    "accentOrange": "#FF9F1C",
+    "warmGold": "#FFC145",
+    "deepCharcoal": "#121212",
+    "softWhite": "#F5F5F5",
+    "pureWhite": "#FFFFFF"
+  },
+  "gradients": {
+    "brand": "linear-gradient(135deg, #FFC145 0%, #FF9F1C 48%, #FF7A00 100%)"
+  },
+  "typography": {
+    "headings": {
+      "family": "Poppins",
+      "weight": 700,
+      "fallback": "Arial, sans-serif"
+    },
+    "ui": {
+      "family": "Inter",
+      "weight": 400,
+      "fallback": "Arial, sans-serif"
+    }
+  },
+  "radii": {
+    "button": "9999px",
+    "card": "16px",
+    "appIcon": "24%"
+  },
+  "assets": {
+    "symbol": "assets/logos/streamdock-symbol-transparent.png",
+    "wordmark": "assets/logos/streamdock-wordmark-horizontal-transparent.png",
+    "appIcon": "assets/icons/streamdock-app-icon-original.png",
+    "brandBoard": "assets/reference/streamdock-brand-board.png"
+  }
+}

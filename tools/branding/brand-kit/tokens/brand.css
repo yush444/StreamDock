@@ -1,0 +1,17 @@
+/* StreamDock brand design tokens: CSS variables */
+:root {
+  --sd-orange: #FF7A00;
+  --sd-orange-accent: #FF9F1C;
+  --sd-gold: #FFC145;
+  --sd-bg: #121212;
+  --sd-foreground: #F5F5F5;
+  --sd-white: #FFFFFF;
+  --sd-brand-gradient: linear-gradient(135deg, #FFC145 0%, #FF9F1C 48%, #FF7A00 100%);
+  --sd-font-heading: 'Poppins', Arial, sans-serif;
+  --sd-font-ui: 'Inter', Arial, sans-serif;
+  --sd-radius-button: 9999px;
+  --sd-radius-card: 16px;
+}
+/* Example usage (not mandatory): */
+.sd-primary-button { color: #121212; background: var(--sd-brand-gradient); border: 0; border-radius: var(--sd-radius-button); font-family: var(--sd-font-ui); font-weight: 700; }
+.sd-shell { background: var(--sd-bg); color: var(--sd-foreground); font-family: var(--sd-font-ui); }

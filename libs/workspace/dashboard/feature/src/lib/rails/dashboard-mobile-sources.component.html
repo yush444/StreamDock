@@ -1,0 +1,45 @@
+<section
+    data-test-id="android-home-sources"
+    aria-labelledby="android-home-sources-heading"
+>
+    <img
+        class="streamdock-wordmark home-brand"
+        src="assets/brand/streamdock-wordmark-horizontal-transparent.png"
+        alt="StreamDock"
+    />
+    <h2 id="android-home-sources-heading">
+        {{ 'WORKSPACE.SHELL.RAIL_SOURCES' | translate }}
+    </h2>
+    <div class="home-sources-grid">
+        @for (source of data.playlists(); track source._id) {
+            <a
+                class="home-source-card"
+                [routerLink]="data.getPlaylistLink(source)"
+            >
+                <app-source-tile [playlist]="source" size="lg" />
+                <span class="home-source-card__text">
+                    <span class="home-source-card__title">{{
+                        source.title ||
+                            source.filename ||
+                            ('WORKSPACE.DASHBOARD.UNTITLED_SOURCE' | translate)
+                    }}</span>
+                    <span class="home-source-card__provider">{{
+                        data.getPlaylistProvider(source)
+                    }}</span>
+                </span>
+                <mat-icon aria-hidden="true">chevron_right</mat-icon>
+            </a>
+        }
+        <button
+            type="button"
+            class="home-source-card home-source-card--add"
+            data-test-id="android-home-add-source"
+            (click)="actions.openAddPlaylistDialog()"
+        >
+            <mat-icon aria-hidden="true">playlist_add</mat-icon>
+            <span class="home-source-card__title">{{
+                'WORKSPACE.SHELL.ADD_PLAYLIST' | translate
+            }}</span>
+        </button>
+    </div>
+</section>

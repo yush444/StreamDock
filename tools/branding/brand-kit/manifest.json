@@ -1,0 +1,106 @@
+{
+  "name": "StreamDock Brand Kit",
+  "version": "1.0",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1707,
+      "sha256": "3cbeec71f737cf4c9e532552ae9599edb92e1bd99831bb48fac18e9bfd67e0c4"
+    },
+    {
+      "path": "assets/icons/favicon.ico",
+      "bytes": 2426,
+      "sha256": "606732beb3fe62808ddc75e38a8607ab93c161fd5d82b428a3686e381647ef42"
+    },
+    {
+      "path": "assets/icons/streamdock-app-icon-128.png",
+      "bytes": 17809,
+      "sha256": "979749dc33dc2fa2b1fb58b586674827542a3b95a9321ca69c7052dbe8d29b42"
+    },
+    {
+      "path": "assets/icons/streamdock-app-icon-256.png",
+      "bytes": 61568,
+      "sha256": "f1ab58702095ad1813489dc9e8df87facdf43757b2bc212fbfa970ae92aea962"
+    },
+    {
+      "path": "assets/icons/streamdock-app-icon-32.png",
+      "bytes": 1931,
+      "sha256": "af2ba1cdf59c3271288af0ec360ecd52fdc1e8b30b6107740d4383b9d4244d7e"
+    },
+    {
+      "path": "assets/icons/streamdock-app-icon-512.png",
+      "bytes": 240149,
+      "sha256": "cffdb00252c3d991344b98f280810268178d48cbf82835e3c2601751bd5c78aa"
+    },
+    {
+      "path": "assets/icons/streamdock-app-icon-64.png",
+      "bytes": 5711,
+      "sha256": "bcccbec5d739523337e23431f1542f590019aa880309f93ead267ccfd0728789"
+    },
+    {
+      "path": "assets/icons/streamdock-app-icon-original.png",
+      "bytes": 1474344,
+      "sha256": "9d3c9dd85bad01f518d6dbfff6cc5104acb1401312f577fc8a3f319ca82ca5fe"
+    },
+    {
+      "path": "assets/logos/streamdock-symbol-128-transparent.png",
+      "bytes": 12754,
+      "sha256": "0e051c2246f324600aad49972f8975229d07a2d144cd6637702795ed6cee2325"
+    },
+    {
+      "path": "assets/logos/streamdock-symbol-256-transparent.png",
+      "bytes": 38209,
+      "sha256": "4033ff7997d1bc1c60438ae7498b52e5f70d8434185be4c2edfac1ba89a446e3"
+    },
+    {
+      "path": "assets/logos/streamdock-symbol-32-transparent.png",
+      "bytes": 1678,
+      "sha256": "254e4fe89d47aa4d94378d083409b34b29780201c3136f40719e972a161a1ceb"
+    },
+    {
+      "path": "assets/logos/streamdock-symbol-512-transparent.png",
+      "bytes": 129256,
+      "sha256": "294c886e9d03dc586bf262aff012e92bd3e105520bb64b2a7165f7dc7381edeb"
+    },
+    {
+      "path": "assets/logos/streamdock-symbol-64-transparent.png",
+      "bytes": 4579,
+      "sha256": "4f818b482b8df2267c9d6113b6de0b1bf720652e73aa1cbf883ae5a7427f5020"
+    },
+    {
+      "path": "assets/logos/streamdock-symbol-transparent.png",
+      "bytes": 583692,
+      "sha256": "d7a2e48bd10cf742627e5e15915b88effc1d5df748848a5f4ab958327bed10e9"
+    },
+    {
+      "path": "assets/logos/streamdock-wordmark-horizontal-transparent.png",
+      "bytes": 451947,
+      "sha256": "2bc13458eee518310143d8ced9ed9e6bde1e6645a31bd71a60d3be85815b16bb"
+    },
+    {
+      "path": "assets/reference/streamdock-brand-board.png",
+      "bytes": 1682167,
+      "sha256": "871eddbcdfa592cdfc6655fb332af13aa398109ea54d847655d10fe2cb66b555"
+    },
+    {
+      "path": "guides/AGENT_HANDOFF_TR.md",
+      "bytes": 2441,
+      "sha256": "2864b38496398c6c7fa5ddce945fc0dc5bdc8ef9653b998b4226594449d7388a"
+    },
+    {
+      "path": "guides/BRAND_GUIDELINES_TR.md",
+      "bytes": 1383,
+      "sha256": "7a9a2e465bc990b90c2b825d62ce797d63533cad5238d58d72d671a59c2d6e86"
+    },
+    {
+      "path": "tokens/brand-tokens.json",
+      "bytes": 1013,
+      "sha256": "c3808588faf643f89903e16ab91d7d55efdb64dca858e5849a3d5ed4fbe280a5"
+    },
+    {
+      "path": "tokens/brand.css",
+      "bytes": 764,
+      "sha256": "1c2edb194f21224db468b9ae31e5429dba9d06fabc01a6dabdf0187c09dc2df2"
+    }
+  ]
+}

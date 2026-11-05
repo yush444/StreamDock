@@ -1,0 +1,34 @@
+name: Hata bildirimi / Bug report
+description: StreamDock ile ilgili bir sorunu bildirin.
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Yayın URL'si, parola, abonelik bilgisi veya erişim anahtarı paylaşmayın.
+        Please remove credentials, subscription details and private stream URLs.
+  - type: input
+    id: version
+    attributes:
+      label: StreamDock sürümü / Version
+      placeholder: Android 0.9.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Cihaz ve işletim sistemi / Device and OS
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Sorun ve tekrar etme adımları / Problem and steps
+      description: Beklenen sonucu, gerçekleşen durumu ve seçili oynatıcıyı belirtin.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Ek bilgi / Additional details
+      description: Kişisel bilgiler temizlenmiş ekran görüntüsü veya hata metni ekleyebilirsiniz.
