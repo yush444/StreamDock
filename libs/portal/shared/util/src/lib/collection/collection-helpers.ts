@@ -1,5 +1,5 @@
-import type { XtreamFavoriteCatalogStatus } from '@iptvnator/shared/interfaces';
-import { StalkerPortalItem } from '@iptvnator/shared/interfaces';
+import type { XtreamFavoriteCatalogStatus } from '@streamdock/shared/interfaces';
+import { StalkerPortalItem } from '@streamdock/shared/interfaces';
 import { CollectionContentType } from './unified-collection-item.interface';
 
 export interface XtreamFavoriteRow {

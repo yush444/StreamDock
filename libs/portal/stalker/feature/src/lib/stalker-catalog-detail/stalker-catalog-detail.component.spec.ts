@@ -15,19 +15,19 @@ import {
     PORTAL_EXTERNAL_PLAYBACK,
     PORTAL_PLAYBACK_POSITIONS,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     DownloadsService,
     PlaybackPositionRuntimeBridgeService,
     PlaylistsService,
-} from '@iptvnator/services';
-import { VodDetailsComponent } from '@iptvnator/ui/playback';
+} from '@streamdock/services';
+import { VodDetailsComponent } from '@streamdock/ui/playback';
 import { EMPTY, of } from 'rxjs';
-import { buildStalkerSelectedVodItem } from '@iptvnator/portal/stalker/data-access';
+import { buildStalkerSelectedVodItem } from '@streamdock/portal/stalker/data-access';
 import { StalkerCatalogFacadeService } from '../stalker-catalog-facade.service';
 import { StalkerSeriesViewComponent } from '../stalker-series-view/stalker-series-view.component';
 import { StalkerCatalogDetailComponent } from './stalker-catalog-detail.component';
-import { createPlaybackSessionKey } from '@iptvnator/playback/util';
+import { createPlaybackSessionKey } from '@streamdock/playback/util';
 
 function deferred<T>() {
     let resolve!: (value: T) => void;

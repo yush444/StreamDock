@@ -5,12 +5,12 @@ import {
     XtreamUrlService,
     type IXtreamDataSource,
     type XtreamCredentials,
-} from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/xtream/data-access';
 import type {
     ResolvedPortalPlayback,
     VodSourceCandidate,
-} from '@iptvnator/shared/interfaces';
-import { createLogger } from '@iptvnator/portal/shared/util';
+} from '@streamdock/shared/interfaces';
+import { createLogger } from '@streamdock/portal/shared/util';
 import {
     applyApiMetadata,
     type ProviderVodMetadata,

@@ -17,12 +17,12 @@ import {
     ServerMigrationService,
     type ServerMigrationPlaylist,
     type ServerMigrationResult,
-} from '@iptvnator/services/server-storage';
-import { SOURCE_TYPE_ICONS } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services/server-storage';
+import { SOURCE_TYPE_ICONS } from '@streamdock/shared/interfaces';
 import {
     DialogFooterDirective,
     DialogShellComponent,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 
 @Component({
     selector: 'app-server-migration-dialog',

@@ -4,7 +4,7 @@ import {
     PortalFavoriteItem,
     PortalRecentItem,
     StalkerPortalItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     buildCollectionUid,
     buildXtreamCollectionUid,

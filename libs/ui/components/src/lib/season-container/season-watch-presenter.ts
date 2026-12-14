@@ -1,6 +1,6 @@
 import { Injectable, type Signal, computed, signal } from '@angular/core';
-import { createLogger } from '@iptvnator/portal/shared/util';
-import { XtreamSerieEpisode } from '@iptvnator/shared/interfaces';
+import { createLogger } from '@streamdock/portal/shared/util';
+import { XtreamSerieEpisode } from '@streamdock/shared/interfaces';
 import {
     type SeasonContainerSeasonPlaybackToggleRequest,
     type SeasonContainerSeriesPlaybackToggleRequest,

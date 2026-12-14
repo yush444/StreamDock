@@ -154,7 +154,7 @@ test('recovery resolves only an existing public stable release before checkout',
                     RELEASE_FIXTURE: fixture,
                     RUNNER_TEMP: directory,
                     GITHUB_OUTPUT: output,
-                    GITHUB_REPOSITORY: '4gray/iptvnator',
+                    GITHUB_REPOSITORY: 'yush444/StreamDock',
                     REQUESTED_TAG: tag,
                     EVENT_RELEASE_ID: eventId,
                 },
@@ -570,16 +570,16 @@ test('selects every exact Snap and exactly one compliance source asset', async (
     const helper = await loadReleaseAssetHelper();
     assert.ok(helper, 'the release asset selection helper must exist');
     const selected = helper.selectSnapReleaseAssets([
-        { id: 9, name: 'IPTVnator-1.0.0-amd64.snap' },
+        { id: 9, name: 'StreamDock-1.0.0-amd64.snap' },
         { id: 3, name: 'linux-frame-copy-runtime-sources.tar.xz' },
-        { id: 8, name: 'IPTVnator-1.0.0-armhf.snap' },
-        { id: 7, name: 'IPTVnator-1.0.0.AppImage' },
+        { id: 8, name: 'StreamDock-1.0.0-armhf.snap' },
+        { id: 7, name: 'StreamDock-1.0.0.AppImage' },
     ]);
 
     assert.deepEqual(selected, {
         snapAssets: [
-            { id: 9, name: 'IPTVnator-1.0.0-amd64.snap' },
-            { id: 8, name: 'IPTVnator-1.0.0-armhf.snap' },
+            { id: 9, name: 'StreamDock-1.0.0-amd64.snap' },
+            { id: 8, name: 'StreamDock-1.0.0-armhf.snap' },
         ],
         sourceAsset: {
             id: 3,
@@ -603,13 +603,13 @@ test('rejects a release missing either exact asset class or containing ambiguous
     );
     assert.throws(
         () =>
-            helper.selectSnapReleaseAssets([{ id: 1, name: 'IPTVnator.snap' }]),
+            helper.selectSnapReleaseAssets([{ id: 1, name: 'StreamDock.snap' }]),
         /exactly one linux-frame-copy-runtime-sources\.tar\.xz/
     );
     assert.throws(
         () =>
             helper.selectSnapReleaseAssets([
-                { id: 1, name: 'IPTVnator.snap' },
+                { id: 1, name: 'StreamDock.snap' },
                 {
                     id: 2,
                     name: 'linux-frame-copy-runtime-sources.tar.xz',
@@ -631,14 +631,14 @@ test('verifies the complete selected download set before publication', async (t)
     );
     t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
     const manifest = {
-        snapAssets: [{ id: 1, name: 'IPTVnator.snap' }],
+        snapAssets: [{ id: 1, name: 'StreamDock.snap' }],
         sourceAsset: {
             id: 2,
             name: 'linux-frame-copy-runtime-sources.tar.xz',
         },
     };
 
-    fs.writeFileSync(path.join(temporaryRoot, 'IPTVnator.snap'), 'snap');
+    fs.writeFileSync(path.join(temporaryRoot, 'StreamDock.snap'), 'snap');
     assert.throws(
         () => helper.verifySnapReleaseDownloads(manifest, temporaryRoot),
         /missing or empty.*linux-frame-copy-runtime-sources\.tar\.xz/i

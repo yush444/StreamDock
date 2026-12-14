@@ -4,7 +4,7 @@ interface NodeModule {
     id: string;
 }
 
-import type { ElectronBridgeApi } from '@iptvnator/shared/interfaces';
+import type { ElectronBridgeApi } from '@streamdock/shared/interfaces';
 
 declare global {
     interface Window {

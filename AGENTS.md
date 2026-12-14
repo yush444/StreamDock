@@ -1,6 +1,6 @@
 # Repository guidance
 
-IPTVnator is an Angular/Electron IPTV player with a browser/PWA runtime.
+StreamDock is an Angular/Electron IPTV player with a browser/PWA runtime.
 These are the common instructions for all coding agents. Read the relevant
 contracts below before changing a subsystem; do not load every document.
 
@@ -18,13 +18,7 @@ contracts below before changing a subsystem; do not load every document.
   `apps/tv-setup` is its phone-assisted setup flow. `apps/remote-control-web`
   is a desktop playback companion, not a mobile player. An experimental Android
   WebView/native-playback client is being developed under `android/`.
-- This checkout has active work around StreamDock branding, Android phone
-  playback/network handling, and touch-friendly player controls/engine choice.
-  Treat these as in-progress local changes, not a released rename or completed
-  platform support. Check `git status` before editing and preserve existing
-  user changes. Product identity and feature priority are defined by the
-  relevant `apps/*/PRODUCT.md` files; update them deliberately if the product
-  direction changes.
+- StreamDock is maintained at yush444/StreamDock on main. Android and iOS builds use the same web bundle. Read README.md before packaging. Keep legacy storage keys compatible with installed versions.
 - Shared self-hosted source storage is implemented across backend and clients;
   local viewing state, playback engines and provider catalogs retain their
   runtime-specific ownership. EPG support is not uniform across runtimes. Check
@@ -56,7 +50,7 @@ primary [web product brief](apps/web/PRODUCT.md).
 
 ## Implementation invariants
 
-- Use scoped aliases from `tsconfig.base.json`, such as `@iptvnator/services`.
+- Use scoped aliases from `tsconfig.base.json`, such as `@streamdock/services`.
   Do not introduce legacy bare aliases or bypass public project boundaries.
 - Nx projects keep `scope:*`, `domain:*` and `type:*` tags. Shared cross-project
   files must belong to a project. SCSS imports need explicit hash dependencies.
@@ -154,7 +148,7 @@ primary [web product brief](apps/web/PRODUCT.md).
 | Xtream / Stalker | [Xtream compatibility](docs/architecture/xtream-portal-compatibility.md), [Stalker contracts](docs/architecture/stalker-portal.md) (affected provider only) |
 | Player controls, diagnostics, radio, keep-awake | [Controls contract](docs/architecture/player-controls-contract.md) |
 | Embedded MPV, native runtime and packaging | [Embedded MPV](docs/architecture/embedded-mpv-native.md) |
-| UI, keyboard, detail navigation, remote control | [UI guidelines](docs/architecture/iptvnator-ui-guidelines.md), then matching topic in context map |
+| UI, keyboard, detail navigation, remote control | [UI guidelines](docs/architecture/streamdock-ui-guidelines.md), then matching topic in context map |
 | PWA, backend networking, connectivity guard | [PWA contract](docs/architecture/pwa-self-hosted.md), [host connectivity](docs/architecture/host-connectivity-guard.md) |
 | Downloads, TMDB, multi-source, workspace, backup, website | [Context map](docs/maintenance/agent-context-map.md) |
 | Startup time, bundle size, journeys, ratchet baselines | [Performance journeys](docs/architecture/performance-journeys.md), [working a thread](docs/architecture/performance-journeys.md#working-a-performance-thread) |

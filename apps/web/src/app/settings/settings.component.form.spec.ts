@@ -1,15 +1,15 @@
 import { FormArray, FormControl } from '@angular/forms';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
 import {
     Language,
     StartupBehavior,
     Theme,
     VideoPlayer,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { TranslateService } from '@ngx-translate/core';
-import { SettingsContextService } from '@iptvnator/workspace/shell/util/settings-context';
+import { SettingsContextService } from '@streamdock/workspace/shell/util/settings-context';
 import { SettingsStore } from '../services/settings-store.service';
 import { SettingsComponent } from './settings.component';
 import {

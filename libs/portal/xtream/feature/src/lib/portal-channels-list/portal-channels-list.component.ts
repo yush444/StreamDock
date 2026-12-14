@@ -1,7 +1,7 @@
 import {
     ChannelContextMenuComponent,
     ChannelScrollFocusDirective,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 import {
     CdkVirtualScrollViewport,
     ScrollingModule,
@@ -37,27 +37,27 @@ import {
     epgProviderClockMs,
     XtreamCategory,
     XtreamItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     ChannelListItemComponent,
     ChannelListSkeletonComponent,
     EpgMappingDialogComponent,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 import {
     createLogger,
     getXtreamCatchupDays,
     isXtreamCatchupAvailable,
     PortalChannelSortMode,
     sortPortalChannelItems,
-} from '@iptvnator/portal/shared/util';
-import { EpgQueueService } from '@iptvnator/portal/xtream/data-access';
-import { FavoritesService } from '@iptvnator/portal/xtream/data-access';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/shared/util';
+import { EpgQueueService } from '@streamdock/portal/xtream/data-access';
+import { FavoritesService } from '@streamdock/portal/xtream/data-access';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
 import {
     EpgSourceSettingsService,
     RuntimeCapabilitiesService,
     SettingsStore,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     epgProgramProgressPercent,
     hasEpgProgramEnded,
@@ -164,7 +164,11 @@ export class PortalChannelsListComponent implements AfterViewInit, OnDestroy {
     });
     readonly filteredChannels = computed(() => {
         const term = foldSearchText(this.searchTermInput().trim());
-        const channels = this.sortedChannels();
+        let channels = this.sortedChannels();
+        if (this.favoritesOnly()) {
+            this.favoriteRevision();
+            channels = channels.filter(item => this.favorites.get(this.favoriteKeyFor(item)));
+        }
 
         if (!term) {
             return channels;
@@ -177,6 +181,9 @@ export class PortalChannelsListComponent implements AfterViewInit, OnDestroy {
         );
     });
 
+    readonly favoritesOnly = input(false);
+    readonly simplifiedRows = input(false);
+    private readonly favoriteRevision = signal(0);
     favorites = new Map<string, boolean>();
     epgPrograms = new Map<number, EpgProgram>();
     currentProgramsProgress = new Map<number, number>();
@@ -336,6 +343,7 @@ export class PortalChannelsListComponent implements AfterViewInit, OnDestroy {
                             true
                         );
                     });
+                    this.favoriteRevision.update(value => value + 1);
                     this.cdr.markForCheck();
                 });
             // A toggle in another list instance (the sidebar and the
@@ -351,6 +359,7 @@ export class PortalChannelsListComponent implements AfterViewInit, OnDestroy {
                     } else {
                         this.favorites.delete(change.key);
                     }
+                    this.favoriteRevision.update(value => value + 1);
                     this.cdr.markForCheck();
                 })
             );
@@ -642,6 +651,7 @@ export class PortalChannelsListComponent implements AfterViewInit, OnDestroy {
                 } else {
                     this.favorites.delete(favoriteKey);
                 }
+                this.favoriteRevision.update(value => value + 1);
                 this.cdr.detectChanges();
                 this.favoriteMarks.notify({
                     playlistId,

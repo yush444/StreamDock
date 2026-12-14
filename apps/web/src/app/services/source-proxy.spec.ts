@@ -2,7 +2,7 @@ import {
     assertSourceRequestAllowed,
     sourceAuthorization,
     verifySourceInstance,
-} from '@iptvnator/services/source-sync/authorization';
+} from '@streamdock/services/source-sync/authorization';
 import {
     HttpErrorResponse,
     HttpHeaders,
@@ -14,10 +14,10 @@ import {
     invalidateSourceVerification,
     prepareSourceConnection,
     tokenKey,
-} from '@iptvnator/services/source-sync/connection';
+} from '@streamdock/services/source-sync/connection';
 import { sourceAuthInterceptor } from './source-sync.providers';
 import { ensureSourceProxy } from './source-proxy';
-import { requestSourceServer } from '@iptvnator/services/source-sync';
+import { requestSourceServer } from '@streamdock/services/source-sync';
 
 describe('selected source-server proxy recovery', () => {
     const originalElectron = window.electron;

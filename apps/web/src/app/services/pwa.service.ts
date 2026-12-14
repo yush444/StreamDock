@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, Injector } from '@angular/core';
-import { LazySnackBar } from '@iptvnator/services/lazy-snack-bar';
+import { LazySnackBar } from '@streamdock/services/lazy-snack-bar';
 import { SwUpdate } from '@angular/service-worker';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { PlaylistActions } from '@iptvnator/m3u-state';
+import { PlaylistActions } from '@streamdock/m3u-state';
 import {
     catchError,
     firstValueFrom,
@@ -15,12 +15,13 @@ import {
 } from 'rxjs';
 import {
     DataService,
+    iosBridge,
     isBackendUrl,
     isGatewayOutage,
     isServerAccessChallenge,
     ServerStorageStatusService,
     PlaylistsService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     CONNECTIVITY_GUARD_RESET,
     ERROR,
@@ -32,7 +33,7 @@ import {
     XtreamCodeActions,
     XTREAM_REQUEST,
     XTREAM_RESPONSE,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { AppConfig } from '../../environments/environment';
 import {
     createPortalDebugErrorEvent,
@@ -41,9 +42,9 @@ import {
     logPortalDebugEvent,
     logPortalDebugRequest,
     createLogger,
-} from '@iptvnator/portal/shared/util/logger';
+} from '@streamdock/portal/shared/util/logger';
 import { getRuntimeBackendUrl } from './runtime-config';
-import { isSourceBackendRequest } from '@iptvnator/services/source-sync/connection';
+import { isSourceBackendRequest } from '@streamdock/services/source-sync/connection';
 
 /**
  * How long to wait for the backend to forget a host before giving up.
@@ -425,7 +426,8 @@ export class PwaService extends DataService {
             AndroidBridge?: { registerTarget(url: string, token: string): string };
             __ANDROID_BRIDGE_TOKEN__?: string;
         };
-        const xtreamProxyUrl = androidWindow.AndroidBridge ? '' : this.corsProxyUrl;
+        const ios = iosBridge();
+        const xtreamProxyUrl = androidWindow.AndroidBridge || ios ? '' : this.corsProxyUrl;
         const headers = payload.macAddress
             ? {
                   headers: {
@@ -445,7 +447,7 @@ export class PwaService extends DataService {
         });
 
         try {
-            const targetId = androidWindow.AndroidBridge
+            const targetId = ios ? 'local' : androidWindow.AndroidBridge
                 ? androidWindow.AndroidBridge.registerTarget(
                       payload.url,
                       androidWindow.__ANDROID_BRIDGE_TOKEN__ ?? ''
@@ -480,15 +482,14 @@ export class PwaService extends DataService {
             logPortalDebugRequest(context);
 
             let result: PwaErrorResult | PwaXtreamResult;
-            const response = (await firstValueFrom(
-                this.http.get<PwaXtreamResponse>(
-                    `${xtreamProxyUrl}/xtream`,
-                    {
-                        params: requestParams,
-                        ...headers,
-                    }
-                )
-            )) as PwaXtreamResponse;
+            const response = ios
+                ? await this.fetchIosXtream(payload, ios)
+                : await firstValueFrom(
+                      this.http.get<PwaXtreamResponse>(`${xtreamProxyUrl}/xtream`, {
+                          params: requestParams,
+                          ...headers,
+                      })
+                  );
 
             if (payload.connectionTest) return response;
 
@@ -571,6 +572,25 @@ export class PwaService extends DataService {
                 message: normalizedMessage,
             };
         }
+    }
+
+    private async fetchIosXtream(
+        request: { url: string; params: Record<string, string>; userAgent?: string },
+        bridge: NonNullable<ReturnType<typeof iosBridge>>
+    ): Promise<PwaXtreamResponse> {
+        const api = new URL(request.url);
+        api.pathname = api.pathname.replace(/\/+$/, '')
+            .replace(/\/(get|player_api|panel_api)\.php$/i, '') + '/player_api.php';
+        api.hash = '';
+        api.search = new URLSearchParams(request.params).toString();
+        const body = await bridge.postMessage({
+            operation: 'fetch',
+            url: api.href,
+            userAgent: request.userAgent?.trim() || 'StreamDock/0.11.1',
+        });
+        const payload: unknown = JSON.parse(body.replace(/^\uFEFF/, ''));
+        if (!payload || typeof payload !== 'object') throw new Error('Invalid provider response');
+        return { payload };
     }
 
     private getReadableXtreamErrorMessage(error: unknown): string {
@@ -773,6 +793,17 @@ export class PwaService extends DataService {
     }
 
     getPlaylistFromUrl(url: string, userAgent?: string): Observable<Playlist> {
+        const ios = iosBridge();
+        if (ios) {
+            const title = new URL(url).pathname.split('/').filter(Boolean).pop() || 'Playlist';
+            return from(ios.postMessage({
+                operation: 'fetch', url, userAgent: userAgent?.trim() ?? '',
+            })).pipe(
+                switchMap((playlist) => from(
+                    this.injector.get(PlaylistsService).handlePlaylistParsing('URL', playlist, title, url)
+                ))
+            );
+        }
         const androidBridge = (window as Window & {
             AndroidBridge?: { registerTarget(url: string, token: string): string };
             __ANDROID_BRIDGE_TOKEN__?: string;

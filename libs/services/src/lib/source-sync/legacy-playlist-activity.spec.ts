@@ -1,5 +1,5 @@
-import { type Playlist } from '@iptvnator/shared/interfaces';
-import { applySourceDefinition } from '@iptvnator/shared/interfaces/source-definition';
+import { type Playlist } from '@streamdock/shared/interfaces';
+import { applySourceDefinition } from '@streamdock/shared/interfaces/source-definition';
 import type { PlaylistDocumentStore } from '../playlist-storage-backend';
 import { migrateLegacyPlaylistActivity } from './legacy-playlist-activity';
 import { requestSourceServer } from './source-api';

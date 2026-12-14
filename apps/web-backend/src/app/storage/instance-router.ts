@@ -4,7 +4,7 @@ import {
     SOURCE_SYNC_CAPABILITY,
     type ServerInstanceInfo,
     type ServerStorageStatusResponse,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type { ServerStorage } from './server-storage';
 import { StorageRequestError } from './storage-route-errors';
 

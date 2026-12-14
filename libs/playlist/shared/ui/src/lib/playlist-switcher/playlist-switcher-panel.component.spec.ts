@@ -5,19 +5,19 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
-import { SourceStatusService } from '@iptvnator/portal/shared/data-access';
+import { SourceStatusService } from '@streamdock/portal/shared/data-access';
 import {
     PlaylistContextFacade,
     PlaylistRecentHistoryService,
-} from '@iptvnator/playlist/shared/util';
+} from '@streamdock/playlist/shared/util';
 import {
     SortBy,
     SortOptions,
     SortOrder,
     SortService,
     SourceActivityService,
-} from '@iptvnator/services';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { PlaylistRefreshActionService } from '../playlist-refresh-action.service';
 import { SourceRemovalService } from '../source-removal/source-removal.service';
 import { XtreamRefreshFlowService } from '../xtream-refresh-flow.service';

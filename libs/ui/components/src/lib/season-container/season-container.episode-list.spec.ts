@@ -4,12 +4,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
-import { SeasonDownloadCoordinator } from '@iptvnator/portal/shared/data-access';
+import { SeasonDownloadCoordinator } from '@streamdock/portal/shared/data-access';
 import {
     PlaybackPositionData,
     XtreamSerieEpisode,
-} from '@iptvnator/shared/interfaces';
-import { DownloadsService } from '@iptvnator/services';
+} from '@streamdock/shared/interfaces';
+import { DownloadsService } from '@streamdock/services';
 import { SeasonContainerComponent } from './season-container.component';
 
 // The episode list of the selected season: the "now playing / continue"

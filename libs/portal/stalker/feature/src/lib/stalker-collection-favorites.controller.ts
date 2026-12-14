@@ -5,12 +5,12 @@ import {
     isSelectedStalkerVodFavorite,
     StalkerStore,
     toggleStalkerVodFavorite,
-} from '@iptvnator/portal/stalker/data-access';
-import type { PlaylistsService } from '@iptvnator/services';
+} from '@streamdock/portal/stalker/data-access';
+import type { PlaylistsService } from '@streamdock/services';
 import {
     StalkerPortalItem,
     VodDetailsItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 interface StalkerCollectionFavoritesControllerConfig {
     playlistsService: PlaylistsService;

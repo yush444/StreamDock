@@ -1,7 +1,7 @@
 import {
     buildHostConnectivityFastFailMessage,
     isHostConnectivityFastFailMessage,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     HostConnectivityGuard,
     HostConnectivityGuardError,

@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import type { InlinePlaybackPlayer } from '@iptvnator/playback/util';
+import type { InlinePlaybackPlayer } from '@streamdock/playback/util';
 
 export type PlayerEngineId = InlinePlaybackPlayer | 'android';
 export interface PlayerEngineOption {

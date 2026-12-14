@@ -2,7 +2,7 @@ import {
     STALKER_REQUEST,
     buildHostConnectivityFastFailMessage,
     readPortalRequestFailure,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 const registeredHandlers = new Map<string, (...args: unknown[]) => unknown>();
 const axiosMock = Object.assign(jest.fn(), {

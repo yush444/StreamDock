@@ -1,3 +1,4 @@
+import { iosBridge } from '@streamdock/services';
 import { Injectable } from '@angular/core';
 
 type PlaybackKeepAwakeBridge = {
@@ -259,6 +260,14 @@ export class PlaybackKeepAwakeService {
     }
 
     private getBridge(): PlaybackKeepAwakeBridge | undefined {
+        const ios = iosBridge();
+        if (ios) {
+            return {
+                setPlaybackKeepAwake: async (active) => {
+                    await ios.postMessage({ operation: 'keepAwake', active });
+                },
+            };
+        }
         const android = window as AndroidKeepAwakeWindow;
         const setKeepScreenOn = android.AndroidBridge?.setKeepScreenOn;
         const token = android.__ANDROID_BRIDGE_TOKEN__;

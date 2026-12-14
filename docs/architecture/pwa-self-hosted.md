@@ -168,7 +168,7 @@ server-owned keys such as the instance id.
 
 `pnpm nx run web-backend:serve` starts the backend by hand on port 3333 with
 `TSX_TSCONFIG_PATH=tsconfig.base.json`, which `tsx` needs for the
-`@iptvnator/*` path aliases. `apps/web-e2e/playwright.config.ts` does not use
+`@streamdock/*` path aliases. `apps/web-e2e/playwright.config.ts` does not use
 that target: it launches `node --import tsx apps/web-backend/src/main.ts` with
 an `env` that mirrors the target's. Nx `run-commands` starts its command in a
 detached process group, and Playwright stops a `webServer` with a
@@ -227,7 +227,7 @@ The original local library is retained. Imports
 send definitions only and match M3U URL/raw-text, Xtream endpoint + username,
 or Stalker endpoint + MAC fingerprints. Repeating a partial import is safe.
 
-`@iptvnator/services/source-sync` owns connection state, HTTP operations,
+`@streamdock/services/source-sync` owns connection state, HTTP operations,
 conditional source writes and local projections. Startup loads the sync service
 only when a server is selected; the always-mounted status host defers its
 Material view until a connection or recovery notice is present. A native
@@ -407,7 +407,7 @@ requires a fresh successful probe; an older in-flight response cannot restore
 authorization after a newer failure or profile change.
 
 Renderer code that needs to branch by runtime should use
-`RuntimeCapabilitiesService` from `@iptvnator/services` instead of adding new
+`RuntimeCapabilitiesService` from `@streamdock/services` instead of adding new
 direct `window.electron` or `DataService.getAppEnvironment()` checks. Keep
 feature decisions expressed as capabilities such as `supportsEpg`,
 `supportsSqlite`, `supportsXtreamSqliteDataSource`, `supportsDownloads`, or
@@ -416,9 +416,9 @@ from one shared boundary. `supportsSqlite` requires the complete playlist
 storage preload API surface used by `PlaylistsService`, `supportsDownloads`
 requires the complete downloads preload API surface used by `DownloadsService`,
 and EPG renderer code should use `EpgRuntimeBridgeService` from
-`@iptvnator/epg/data-access` instead of calling `window.electron` directly.
+`@streamdock/epg/data-access` instead of calling `window.electron` directly.
 Playback-position renderer code should use `PlaybackPositionRuntimeBridgeService`
-from `@iptvnator/services` for Electron SQLite persistence and external-player
+from `@streamdock/services` for Electron SQLite persistence and external-player
 position update events; `supportsPlaybackPositionStorage` and
 `supportsPlaybackPositionUpdates` describe those surfaces independently so PWA
 and partial Electron bridges can degrade without direct preload checks.
@@ -467,9 +467,9 @@ an empty browser library. Until that reload it sends no writes
 is null for an unverified instance): the address may lead to another
 server or database by then, which the reload's probe finds out. An answer without server storage, or a 404 from
 an older backend, forgets it (`server-storage-start.ts`). Everything else of the
-client lives behind the `@iptvnator/services/server-storage` sub-entry, so
+client lives behind the `@streamdock/services/server-storage` sub-entry, so
 other builds never load it; `ServerStorageStatusService` and the token
-helpers stay in the main `@iptvnator/services` barrel because the rail,
+helpers stay in the main `@streamdock/services` barrel because the rail,
 settings and guards read them in every build.
 
 - **Playlists.** `ServerStorageSession.start()` (an app initializer) plugs
@@ -809,7 +809,7 @@ and sidecar state in localStorage:
 - `xtream-playback-positions`
 
 `PwaXtreamDataSource` and `PwaCollectionStorage` reach these keys through the
-`USER_DATA_STORAGE` token from `@iptvnator/services` (default:
+`USER_DATA_STORAGE` token from `@streamdock/services` (default:
 `localStorage`), never through `localStorage` directly, so server storage
 mode can substitute `ServerUserDataStorage`. The key names are shared as
 `XTREAM_USER_DATA_KEYS` with the playlist backup, which exports and restores
@@ -823,7 +823,7 @@ type, and category IDs after navigation or a page reload without relying on the
 Electron SQLite content table.
 
 Shared collection services that need Xtream favorites or recent data should use
-`XTREAM_DATA_SOURCE` from `@iptvnator/portal/xtream/data-access` from a
+`XTREAM_DATA_SOURCE` from `@streamdock/portal/xtream/data-access` from a
 `type:data-access` or `type:feature` boundary. UI libraries in the M3U domain
 must not import Xtream data-access directly; use `PlaylistsService` for source
 metadata changes and let app-level cleanup providers handle portal-specific

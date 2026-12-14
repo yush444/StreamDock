@@ -76,10 +76,10 @@ Thumbs.db
 .claude/*
 !.claude/skills/
 .claude/skills/*
-!.claude/skills/iptvnator-nx-architecture
-!.claude/skills/iptvnator-sqlite-db-worker
-!.claude/skills/iptvnator-theme-style
-!.claude/skills/iptvnator-ui-design
+!.claude/skills/streamdock-nx-architecture
+!.claude/skills/streamdock-sqlite-db-worker
+!.claude/skills/streamdock-theme-style
+!.claude/skills/streamdock-ui-design
 !.claude/skills/release-cut
 !.claude/skills/release-notes
 !.claude/skills/stalker-portal
@@ -115,3 +115,8 @@ entities.json
 *.aab
 *.idsig
 *.log
+
+*.ipa
+*.mobileprovision
+*.p8
+ios/tools/

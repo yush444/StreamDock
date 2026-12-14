@@ -4,9 +4,9 @@ import {
     PlaylistsService,
     USER_DATA_STORAGE,
     XtreamPendingRestoreService,
-} from '@iptvnator/services';
-import { PwaXtreamBackupStorage } from '@iptvnator/services/pwa-xtream-backup-storage';
-import { XtreamPlaylistBackupEntry } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import { PwaXtreamBackupStorage } from '@streamdock/services/pwa-xtream-backup-storage';
+import { XtreamPlaylistBackupEntry } from '@streamdock/shared/interfaces';
 import { of } from 'rxjs';
 import { XtreamApiService } from '../services/xtream-api.service';
 import { PwaXtreamDataSource } from './pwa-xtream-data-source';

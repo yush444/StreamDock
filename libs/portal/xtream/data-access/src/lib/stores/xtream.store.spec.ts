@@ -10,9 +10,9 @@ import {
     SettingsStore,
     TmdbEnrichmentService,
     XtreamPendingRestoreService,
-} from '@iptvnator/services';
-import { PORTAL_PLAYER } from '@iptvnator/portal/shared/util';
-import { XtreamVodStream } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import { PORTAL_PLAYER } from '@streamdock/portal/shared/util';
+import { XtreamVodStream } from '@streamdock/shared/interfaces';
 import {
     XTREAM_DATA_SOURCE,
     XtreamPlaylistData,

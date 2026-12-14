@@ -1,8 +1,8 @@
 import {
     StalkerContentType,
     StalkerStore,
-} from '@iptvnator/portal/stalker/data-access';
-import { Playlist } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/stalker/data-access';
+import { Playlist } from '@streamdock/shared/interfaces';
 
 type StalkerStoreInstance = InstanceType<typeof StalkerStore>;
 

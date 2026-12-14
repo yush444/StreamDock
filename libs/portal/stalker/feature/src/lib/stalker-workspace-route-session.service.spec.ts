@@ -7,11 +7,11 @@ import {
     Router,
 } from '@angular/router';
 import { EMPTY, Observable, Subject, of } from 'rxjs';
-import { PlaylistContextFacade } from '@iptvnator/playlist/shared/util';
-import { StalkerStore } from '@iptvnator/portal/stalker/data-access';
-import { PlaylistsService } from '@iptvnator/services';
-import { SourceSyncService } from '@iptvnator/services/source-sync';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
+import { StalkerStore } from '@streamdock/portal/stalker/data-access';
+import { PlaylistsService } from '@streamdock/services';
+import { SourceSyncService } from '@streamdock/services/source-sync';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { StalkerWorkspaceRouteSession } from './stalker-workspace-route-session.service';
 
 const PLAYLIST_ID = 'stalker-1';

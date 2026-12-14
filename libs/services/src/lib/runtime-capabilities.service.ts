@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { ElectronBridgeApi } from '@iptvnator/shared/interfaces';
+import { ElectronBridgeApi } from '@streamdock/shared/interfaces';
+import { iosBridge } from './ios-bridge';
 
 export type RuntimeEnvironment = 'electron' | 'pwa';
 
@@ -23,6 +24,10 @@ const playbackPositionStorageMethods = [
 
 @Injectable({ providedIn: 'root' })
 export class RuntimeCapabilitiesService {
+    get isMobileShell(): boolean {
+        return this.isAndroid || !!iosBridge();
+    }
+
     /** Native Android shell, including landscape layouts wider than a phone breakpoint. */
     get isAndroid(): boolean {
         return (

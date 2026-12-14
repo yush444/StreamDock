@@ -1,8 +1,8 @@
 import {
     isFullStalkerPortalPlaylist,
     type Playlist,
-} from '@iptvnator/shared/interfaces';
-import type { createLogger } from '@iptvnator/portal/shared/util';
+} from '@streamdock/shared/interfaces';
+import type { createLogger } from '@streamdock/portal/shared/util';
 import { createBackgroundInterval } from './background-interval';
 
 /**

@@ -23,9 +23,14 @@ import org.xml.sax.SAXException;
 final class StreamManifest {
     private static final Pattern URI = Pattern.compile("(?i)(\\bURI=\")([^\"]*)(\")");
 
-    static byte[] hls(byte[] data, HttpUrl base, StreamSession session) {
+    static byte[] hls(byte[] data, HttpUrl base, StreamSession session) throws java.io.IOException {
+        // A leading UTF-8 BOM must not turn the HLS signature into a relative URL.
+        String text = new String(data, StandardCharsets.UTF_8).trim();
+        if (text.startsWith("\uFEFF")) text = text.substring(1).trim();
+        if (!text.startsWith("#EXTM3U\n") && !text.startsWith("#EXTM3U\r\n"))
+            throw new java.io.IOException("Invalid playlist header");
         StringBuilder result = new StringBuilder();
-        for (String line : new String(data, StandardCharsets.UTF_8).split("\\r?\\n", -1)) {
+        for (String line : text.split("\\r?\\n", -1)) {
             if (line.trim().startsWith("#")) {
                 Matcher matcher = URI.matcher(line);
                 StringBuffer rewritten = new StringBuffer();

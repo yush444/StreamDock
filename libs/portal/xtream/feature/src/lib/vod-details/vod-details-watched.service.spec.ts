@@ -2,12 +2,12 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslateService } from '@ngx-translate/core';
-import { PORTAL_PLAYBACK_POSITIONS } from '@iptvnator/portal/shared/util';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
+import { PORTAL_PLAYBACK_POSITIONS } from '@streamdock/portal/shared/util';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
 import {
     PlaybackPositionData,
     XtreamVodDetails,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { VodDetailsPlaybackService } from './vod-details-playback.service';
 import { VodDetailsWatchedService } from './vod-details-watched.service';
 

@@ -8,14 +8,14 @@ import parser from 'iptv-playlist-parser';
 import {
     HostConnectivityGuard,
     HostRequestToken,
-} from '@iptvnator/shared/host-health';
+} from '@streamdock/shared/host-health';
 import {
     buildStalkerIdentityRequestContext,
     buildStalkerRequestUrl,
     normalizeXtreamServerUrl,
     describeXtreamConnectionFailure,
-} from '@iptvnator/shared/interfaces';
-import { extractDrmFromRaw } from '@iptvnator/shared/m3u-utils';
+} from '@streamdock/shared/interfaces';
+import { extractDrmFromRaw } from '@streamdock/shared/m3u-utils';
 import {
     admitProviderRequest,
     observeProviderRequest,
@@ -129,7 +129,7 @@ export function createWebBackendApp(
         optionsSuccessStatus: 200,
     });
 
-    app.get('/', (_req, res) => res.send('IPTVnator web backend'));
+    app.get('/', (_req, res) => res.send('StreamDock web backend'));
     app.get('/health', (_req, res) =>
         res.json({ status: 'ok', service: 'iptvnator-web-backend' })
     );
@@ -137,7 +137,7 @@ export function createWebBackendApp(
     app.get('/config.js', corsMiddleware, (_req, res) => {
         const config = JSON.stringify({ BACKEND_URL: runtimeBackendUrl });
         res.type('application/javascript').send(
-            `window.__IPTVNATOR_CONFIG__ = Object.assign({}, window.__IPTVNATOR_CONFIG__, ${config});\n`
+            `window.__STREAMDOCK_CONFIG__ = Object.assign({}, window.__STREAMDOCK_CONFIG__, ${config});\n`
         );
     });
 
@@ -673,7 +673,7 @@ function createPlaylistObject(options: {
             ...options.playlist,
             items: options.playlist.items.map((item) => {
                 // Keep this builder aligned with the shared
-                // createPlaylistObject() in @iptvnator/shared/m3u-utils:
+                // createPlaylistObject() in @streamdock/shared/m3u-utils:
                 // KODIPROP ClearKey DRM must survive the /parse URL-import
                 // path too.
                 const drm = extractDrmFromRaw(

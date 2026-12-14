@@ -80,6 +80,21 @@ for (const theme of ['dark-theme', 'light-theme']) {
         await page.goto('/');
         await configureLiveFormat(page, 'html5');
         await addLiveFormatPortal(page);
+        const liveRootUrl = page
+            .url()
+            .replace(/\/live(?:\/[^?]*)?(?:\?.*)?$/, '/live');
+        // Reload recreates the WebView's Angular session: live starts at
+        // categories even if the previous app session selected a channel.
+        await page.goto(liveRootUrl);
+        await expect(
+            page.locator('[data-test-id="android-live-categories"]')
+        ).toBeVisible();
+        await expect(liveChannels(page)).toHaveCount(0);
+        await page
+            .locator('[data-test-id="android-live-category"]')
+            .filter({ hasText: 'TR Ulusal' })
+            .click();
+        await expect(liveChannels(page).first()).toBeVisible();
         await liveChannels(page).first().click();
         const view = page.locator('app-web-player-view');
         await expect
@@ -103,15 +118,72 @@ for (const theme of ['dark-theme', 'light-theme']) {
             channelsBox!.y + 2
         );
         const info = layout.locator('[data-test-id="mobile-programme-toggle"]');
-        await expect(info).toBeVisible();
+        await expect(info).toHaveCount(0);
+        const gear = view.locator(
+            '[data-test-id="player-controls-settings-button"]'
+        );
+        const toggleProgramme = async () => {
+            const corner = view.locator('.player-controls__corner');
+            if (
+                !((await corner.getAttribute('class')) ?? '').includes(
+                    'player-controls__corner--visible'
+                )
+            )
+                await view.tap({ position: { x: 120, y: 65 } });
+            await expect(corner).toHaveClass(
+                /player-controls__corner--visible/
+            );
+            await gear.tap();
+            await view
+                .locator('[data-test-id="player-settings-programme"]')
+                .tap();
+            await expect(
+                view.locator('[data-test-id="player-settings-programme"]')
+            ).toBeHidden();
+        };
         await expect(layout.locator('.epg')).toBeHidden();
-        await info.click();
+        await toggleProgramme();
         await expect(layout.locator('.epg')).toBeVisible();
-        await info.click();
+        await toggleProgramme();
         await expect(layout.locator('.epg')).toBeHidden();
         const categories = layout
             .locator('[data-test-id="mobile-live-categories"]')
             .first();
+        await expect(categories).toContainText('TR Ulusal');
+        const searchToggle = layout.locator(
+            '[data-test-id="live-channel-search-toggle"]'
+        );
+        for (const control of [categories, searchToggle]) {
+            const bounds = await control.boundingBox();
+            expect(bounds!.height).toBeGreaterThanOrEqual(44);
+            expect(bounds!.width).toBeGreaterThanOrEqual(44);
+        }
+        await searchToggle.tap();
+        const scopedSearch = layout.locator(
+            '[data-test-id="live-channel-search-input"]'
+        );
+        await expect(scopedSearch).toBeFocused();
+        await scopedSearch.fill('Demo Kanal 2');
+        await expect(liveChannels(page)).toHaveCount(0);
+        await scopedSearch.fill('Demo Kanal 1');
+        await expect(liveChannels(page)).toHaveCount(1);
+        await scopedSearch.press('Escape');
+        await expect(scopedSearch).toBeHidden();
+        const favorite = liveChannels(page).first().locator('.favorite-button');
+        await favorite.click();
+        await expect(favorite).toHaveAttribute('aria-pressed', 'true');
+        const favoritesTab = layout.locator(
+            '[data-test-id="android-live-favorites"]'
+        );
+        await favoritesTab.tap();
+        await expect(favoritesTab).toHaveAttribute('aria-pressed', 'true');
+        await expect(liveChannels(page).first()).toContainText('Demo Kanal 1');
+        await favorite.click();
+        await expect(liveChannels(page)).toHaveCount(0);
+        await layout
+            .locator('[data-test-id="android-live-all-channels"]')
+            .tap();
+        await expect(liveChannels(page).first()).toContainText('Demo Kanal 1');
         await categories.click();
         const drawer = page.locator('app-workspace-shell-context-sidebar');
         await expect(drawer).toHaveClass(/drawer-open/);
@@ -130,6 +202,51 @@ for (const theme of ['dark-theme', 'light-theme']) {
             path: testInfo.outputPath(`portrait-player-${theme}.png`),
         });
         await page.setViewportSize({ width: 915, height: 412 });
+        const phoneNav = page.locator('[data-test-id="android-phone-nav"]');
+        await expect(phoneNav).toBeVisible();
+        await expect(page.locator('app-workspace-shell-rail')).toBeHidden();
+        const movieLink = phoneNav.getByRole('link', {
+            name: 'Movies',
+            exact: true,
+        });
+        const liveLink = phoneNav.getByRole('link', {
+            name: 'Live TV',
+            exact: true,
+        });
+        await expect(liveLink).toHaveAttribute('aria-current', 'page');
+        for (const size of [
+            { width: 600, height: 320 },
+            { width: 915, height: 412 },
+        ]) {
+            await page.setViewportSize(size);
+            await expect
+                .poll(() =>
+                    layout.evaluate((element) => {
+                        const sidebar = element
+                            .querySelector('.sidebar')!
+                            .getBoundingClientRect();
+                        const player = element
+                            .querySelector('app-web-player-view')!
+                            .getBoundingClientRect();
+                        const menu = element
+                            .closest('app-workspace-shell')!
+                            .querySelector(
+                                '[data-test-id="android-phone-nav"]'
+                            )!
+                            .getBoundingClientRect();
+                        return {
+                            sideBySide: player.left >= sidebar.right - 1,
+                            widePlayer: player.width > innerWidth / 2,
+                            menuBelow: player.bottom <= menu.top + 1,
+                        };
+                    })
+                )
+                .toEqual({
+                    sideBySide: true,
+                    widePlayer: true,
+                    menuBelow: true,
+                });
+        }
         await categories.click();
         await expect(drawer).toHaveClass(/drawer-open/);
         await expect
@@ -143,8 +260,22 @@ for (const theme of ['dark-theme', 'light-theme']) {
         await expect(drawer).toBeHidden();
         await expect(header).toBeHidden();
         await expect(liveChannels(page).first()).toContainText('Demo Kanal 2');
+        // Return through real app navigation (no reload) to retain this
+        // playlist's last category, while resetting the local search.
+        await searchToggle.tap();
+        await scopedSearch.fill('not present');
+        await movieLink.click();
+        await liveLink.click();
+        await expect(categories).toContainText('Diger Kanallar');
+        await expect(liveChannels(page).first()).toContainText('Demo Kanal 2');
+        await expect(scopedSearch).toBeHidden();
+        await expect(movieLink).toBeVisible();
+        await expect(
+            phoneNav.getByRole('link', { name: 'Series', exact: true })
+        ).toBeVisible();
         await page.screenshot({
             path: testInfo.outputPath(`landscape-${theme}.png`),
+            animations: 'disabled',
         });
         // The settings route retains its header and a reachable landscape drawer.
         await page.goto('/workspace/settings/playback');

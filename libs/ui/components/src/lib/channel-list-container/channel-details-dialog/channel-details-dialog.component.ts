@@ -9,13 +9,13 @@ import {
 } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
 import {
     getM3uArchiveDays,
     isM3uCatchupPlaybackSupported,
-} from '@iptvnator/shared/m3u-utils';
-import { Channel } from '@iptvnator/shared/interfaces';
-import { resolveChannelEpgLookupKey } from '@iptvnator/m3u-state';
+} from '@streamdock/shared/m3u-utils';
+import { Channel } from '@streamdock/shared/interfaces';
+import { resolveChannelEpgLookupKey } from '@streamdock/m3u-state';
 import { EpgMappingDialogComponent } from '../epg-mapping-dialog/epg-mapping-dialog.component';
 import { DialogShellComponent } from '../../dialog-shell/dialog-shell.component';
 import { dialogSize } from '../../dialog-shell/dialog-size';

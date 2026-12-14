@@ -1,8 +1,8 @@
-import type { DownloadItem } from '@iptvnator/services';
+import type { DownloadItem } from '@streamdock/services';
 import type {
     DownloadEpisodeMetadata,
     DownloadMetadataSnapshot,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     buildDownloadOfflineDetail,
     type DeepReadonly,

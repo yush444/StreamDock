@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { IPTVNATOR_DATA_DIR_ENV } from '@iptvnator/shared/database';
+import { IPTVNATOR_DATA_DIR_ENV } from '@streamdock/shared/database';
 import { openServerStorage, type ServerStorage } from './server-storage';
 
 /** Real SQLite in a throwaway data directory, closed and removed afterwards. */

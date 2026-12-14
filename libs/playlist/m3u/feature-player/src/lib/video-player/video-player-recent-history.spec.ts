@@ -4,23 +4,23 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { StorageMap } from '@ngx-pwa/local-storage';
 import { of } from 'rxjs';
-import { EpgService } from '@iptvnator/epg/data-access';
-import { selectActivePlaylist } from '@iptvnator/m3u-state';
-import { PlaylistContextFacade } from '@iptvnator/playlist/shared/util';
-import { PORTAL_EXTERNAL_PLAYBACK } from '@iptvnator/portal/shared/util';
+import { EpgService } from '@streamdock/epg/data-access';
+import { selectActivePlaylist } from '@streamdock/m3u-state';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
+import { PORTAL_EXTERNAL_PLAYBACK } from '@streamdock/portal/shared/util';
 import {
     DataService,
     PlaylistsService,
     RuntimeCapabilitiesService,
     SettingsStore,
     TmdbEnrichmentService,
-} from '@iptvnator/services';
-import { PlaybackHistoryGate } from '@iptvnator/playback/data-access';
+} from '@streamdock/services';
+import { PlaybackHistoryGate } from '@streamdock/playback/data-access';
 import {
     PlaylistMeta,
     Settings,
     VideoPlayer,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type { VideoPlayerComponent as VideoPlayerComponentInstance } from './video-player.component';
 import {
     dataServiceMock,

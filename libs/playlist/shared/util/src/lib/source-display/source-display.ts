@@ -3,8 +3,8 @@ import {
     playlistDisplayLabel,
     playlistNameHasCredentials,
     resolvePlaylistSourceKind,
-} from '@iptvnator/shared/interfaces';
-import { decodeFully, findXtreamAccount } from '@iptvnator/shared/logging';
+} from '@streamdock/shared/interfaces';
+import { decodeFully, findXtreamAccount } from '@streamdock/shared/logging';
 import {
     isDisplaySensitiveKey,
     stripUrlCredentials,

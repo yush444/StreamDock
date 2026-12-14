@@ -2,11 +2,61 @@
     display: block;
     min-width: 0;
 }
-h2 {
-    margin: 0 0 16px;
+.home-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.home-sources-link,
+.home-search {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--app-separator);
+    border-radius: 12px;
+    color: var(--app-body-color);
+    background: var(--app-card-bg);
+}
+.home-sources-link {
+    padding: 0 10px;
+    text-decoration: none;
+}
+.home-sources-link mat-icon,
+.home-search button {
+    color: var(--app-selection-text-color);
+}
+.home-search {
+    margin-bottom: 12px;
+    gap: 0;
+}
+.home-search input,
+.home-search button {
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+}
+.home-search input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 12px 0;
     color: var(--app-heading-color);
-    font-size: 1.15rem;
-    font-weight: 600;
+}
+.home-search button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    order: -1;
+    padding: 0;
+    cursor: pointer;
+}
+.home-search :is(input, button):focus-visible,
+.home-sources-link:focus-visible {
+    outline: 2px solid var(--app-focus-ring);
+    outline-offset: -2px;
 }
 .home-sources-grid {
     display: grid;
@@ -18,8 +68,8 @@ h2 {
     align-items: center;
     gap: 14px;
     min-width: 0;
-    min-height: 104px;
-    padding: 18px;
+    min-height: 48px;
+    padding: 8px 12px;
     box-sizing: border-box;
     border: 1px solid var(--app-separator);
     border-radius: 16px;
@@ -63,7 +113,7 @@ h2 {
     font-size: 0.85rem;
 }
 .home-source-card--add {
-    border-style: dashed;
+    border-color: var(--app-selection-border);
 }
 .home-source-card--add > mat-icon {
     color: var(--app-selection-text-color);
@@ -75,5 +125,12 @@ h2 {
 }
 
 .home-brand {
-    margin-bottom: 16px;
+    width: min(156px, 50%);
+    padding: 4px;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+    .home-source-card--saved {
+        display: none;
+    }
 }

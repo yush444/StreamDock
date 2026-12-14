@@ -2,13 +2,13 @@ import { readFileSync, writeFileSync, unlinkSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { safeStorage } from 'electron';
-import { getIptvnatorDataRoot } from '@iptvnator/shared/database/path-utils';
-import type { SourceServerConnection } from '@iptvnator/shared/interfaces';
+import { getStreamDockDataRoot } from '@streamdock/shared/database/path-utils';
+import type { SourceServerConnection } from '@streamdock/shared/interfaces';
 
 interface StoredConnection extends SourceServerConnection {
     encryptedToken?: string;
 }
-const filename = () => join(getIptvnatorDataRoot(), 'source-server.json');
+const filename = () => join(getStreamDockDataRoot(), 'source-server.json');
 
 export function readSourceServerConfig(): StoredConnection | null {
     try {

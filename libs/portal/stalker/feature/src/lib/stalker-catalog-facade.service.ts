@@ -15,11 +15,11 @@ import {
     StalkerStore,
     StalkerVodSource,
     stalkerCategoryLabelText,
-} from '@iptvnator/portal/stalker/data-access';
+} from '@streamdock/portal/stalker/data-access';
 import {
     PlaybackPositionRuntimeBridgeService,
     injectTranslationTick,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     PortalCatalogItemProgress,
     PortalCatalogPlaylistMeta,
@@ -30,8 +30,8 @@ import {
     getPortalPlaybackProgressPercent,
     resolvePortalSeriesWatchState,
     resolvePortalWatchState,
-} from '@iptvnator/portal/shared/util';
-import { PlaybackPositionData } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/shared/util';
+import { PlaybackPositionData } from '@streamdock/shared/interfaces';
 import { StalkerWorkspaceRouteSession } from './stalker-workspace-route-session.service';
 
 @Injectable()

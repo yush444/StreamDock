@@ -14,10 +14,10 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { TranslatePipe } from '@ngx-translate/core';
-import { EpgProgrammeDialogService, getProgramTimeMs } from '@iptvnator/ui/epg';
-import { EpgProgram } from '@iptvnator/shared/interfaces';
-import { SettingsStore } from '@iptvnator/services';
-import { applyChannelNameStrip } from '@iptvnator/shared/m3u-utils';
+import { EpgProgrammeDialogService, getProgramTimeMs } from '@streamdock/ui/epg';
+import { EpgProgram } from '@streamdock/shared/interfaces';
+import { SettingsStore } from '@streamdock/services';
+import { applyChannelNameStrip } from '@streamdock/shared/m3u-utils';
 
 @Component({
     selector: 'app-channel-list-item',
@@ -58,6 +58,7 @@ export class ChannelListItemComponent {
     readonly isFavorite = input(false);
     readonly selected = input(false);
     readonly showEpg = input(true);
+    readonly programmeSummaryOnly = input(false);
     readonly isRadio = input(false);
     /** Shows the provider catch-up (archive) badge next to the channel name */
     readonly catchupAvailable = input(false);

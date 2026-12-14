@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of, Subject, throwError } from 'rxjs';
-import { DataService, PlaylistsService } from '@iptvnator/services';
-import type { Playlist } from '@iptvnator/shared/interfaces';
+import { DataService, PlaylistsService } from '@streamdock/services';
+import type { Playlist } from '@streamdock/shared/interfaces';
 import { StalkerEditedSessionCoordinator } from './stalker-edited-session-coordinator';
 import { StalkerSessionService } from './stalker-session.service';
 import { stalkerSessionFingerprint } from './stalker-session-store';

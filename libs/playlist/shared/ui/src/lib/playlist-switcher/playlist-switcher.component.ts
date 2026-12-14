@@ -17,15 +17,15 @@ import {
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { TranslateService } from '@ngx-translate/core';
-import { normalizeDateLocale } from '@iptvnator/pipes';
-import { SourceStatusService } from '@iptvnator/portal/shared/data-access';
+import { normalizeDateLocale } from '@streamdock/pipes';
+import { SourceStatusService } from '@streamdock/portal/shared/data-access';
 import {
     PlaylistContextFacade,
     sourceDisplayName,
     sourceMetaParts,
-} from '@iptvnator/playlist/shared/util';
-import { injectTranslationTick } from '@iptvnator/services';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+} from '@streamdock/playlist/shared/util';
+import { injectTranslationTick } from '@streamdock/services';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { SourceTileComponent } from '../source-row/source-tile.component';
 import { PlaylistSwitcherOpenService } from './playlist-switcher-open.service';
 import { PlaylistSwitcherPanelComponent } from './playlist-switcher-panel.component';

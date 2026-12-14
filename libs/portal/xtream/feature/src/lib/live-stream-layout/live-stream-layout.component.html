@@ -13,8 +13,39 @@
         storageKey="live-channels-sidebar-width"
     >
         <div class="sidebar-header">
-            <ng-container *ngTemplateOutlet="mobileCategoriesButton" />
-            @if (livePanels.canOpenCategoriesPopover()) {
+            @if (isMobileShell) {
+                <button
+                    #showCategoriesButton
+                    type="button"
+                    class="category-dropdown mobile-category-heading"
+                    data-test-id="mobile-live-categories"
+                    [attr.aria-label]="'LAYOUT.CHOOSE_CATEGORY' | translate"
+                    aria-haspopup="dialog"
+                    (click)="livePanels.showCategories()"
+                >
+                    <mat-icon>menu_open</mat-icon>
+                    <span class="category-title">{{
+                        selectedCategoryInfo()?.name ??
+                            ('WORKSPACE.CONTEXT.LIVE_CATEGORIES' | translate)
+                    }}</span>
+                    <mat-icon aria-hidden="true">expand_more</mat-icon>
+                </button>
+                @if (selectedCategoryInfo(); as category) {
+                    <span class="category-count">{{ category.count }}</span>
+                }
+                <button
+                    mat-icon-button
+                    type="button"
+                    data-test-id="live-channel-search-toggle"
+                    [attr.aria-label]="
+                        'EMBEDDED_MPV.PLAYER.SEARCH_CHANNELS' | translate
+                    "
+                    [attr.aria-expanded]="mobileNavigation.searchOpen()"
+                    (click)="mobileNavigation.toggleSearch()"
+                >
+                    <mat-icon>search</mat-icon>
+                </button>
+            } @else if (livePanels.canOpenCategoriesPopover()) {
                 <!-- The categories rail is folded: the title becomes the way
                      back to it (a dropdown of the same list) so switching
                      categories stays one click away. -->
@@ -39,7 +70,7 @@
                     aria-expanded="false"
                     [attr.aria-label]="'LAYOUT.CHOOSE_CATEGORY' | translate"
                     (click)="
-                        isAndroid
+                        isMobileShell
                             ? livePanels.showCategories()
                             : livePanels.openCategoriesPopover(categoryDropdown)
                     "
@@ -140,10 +171,59 @@
                 </button>
             </mat-menu>
         </div>
+        @if (isMobileShell && mobileNavigation.searchOpen()) {
+            <div class="mobile-channel-search" role="search">
+                <input
+                    type="search"
+                    data-test-id="live-channel-search-input"
+                    [attr.aria-label]="
+                        'WORKSPACE.SHELL.SEARCH_CATEGORY_PLACEHOLDER' | translate
+                    "
+                    [placeholder]="
+                        'WORKSPACE.SHELL.SEARCH_CATEGORY_PLACEHOLDER' | translate
+                    "
+                    [value]="mobileNavigation.searchTerm()"
+                    (input)="
+                        mobileNavigation.searchTerm.set(
+                            $any($event.target).value
+                        )
+                    "
+                    (keydown.escape)="
+                        mobileNavigation.closeSearch(); $event.stopPropagation()
+                    "
+                />
+                <button
+                    mat-icon-button
+                    type="button"
+                    [attr.aria-label]="'CLOSE' | translate"
+                    (click)="mobileNavigation.closeSearch()"
+                >
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+        }
+        @if (isMobileShell) {
+            <div class="mobile-channel-filters" role="group" [attr.aria-label]="'HOME.PLAYLISTS.CHANNELS' | translate">
+                <button type="button" data-test-id="android-live-favorites" [attr.aria-pressed]="mobileNavigation.favoritesOnly()" (click)="mobileNavigation.favoritesOnly.set(true)">
+                    <mat-icon aria-hidden="true">star</mat-icon>
+                    {{ 'WORKSPACE.SHELL.FAVORITE_CHANNELS' | translate }}
+                </button>
+                <button type="button" data-test-id="android-live-all-channels" [attr.aria-pressed]="!mobileNavigation.favoritesOnly()" (click)="mobileNavigation.favoritesOnly.set(false)">
+                    <mat-icon aria-hidden="true">live_tv</mat-icon>
+                    {{ 'CHANNELS.ALL_CHANNELS' | translate }}
+                </button>
+            </div>
+        }
         <app-portal-channels-list
             [revealRequest]="channelNavigation.revealRequest()"
             [sortMode]="liveChannelSortMode()"
-            [searchTermInput]="workspaceSearchTerm()"
+            [favoritesOnly]="isMobileShell && mobileNavigation.favoritesOnly()"
+            [simplifiedRows]="isMobileShell"
+            [searchTermInput]="
+                isMobileShell && mobileNavigation.searchOpen()
+                    ? mobileNavigation.searchTerm()
+                    : workspaceSearchTerm()
+            "
             (playClicked)="playLive($event)"
             (playbackRequested)="playLive($event, true)"
         />
@@ -182,23 +262,6 @@
                     "
                     (recordingStopped)="onRecordingStopped($event)"
                 />
-                @if (isAndroid && supportsProviderEpg) {
-                    <button
-                        mat-icon-button
-                        type="button"
-                        class="mobile-programme-toggle"
-                        data-test-id="mobile-programme-toggle"
-                        [attr.aria-label]="'EPG.CURRENT_PROGRAM' | translate"
-                        [attr.aria-expanded]="mobileProgrammeOpen()"
-                        (click)="
-                            onLiveEpgPanelCollapsedChange(mobileProgrammeOpen())
-                        "
-                    >
-                        <mat-icon>{{
-                            mobileProgrammeOpen() ? 'close' : 'info_outline'
-                        }}</mat-icon>
-                    </button>
-                }
             </div>
         }
         @if (supportsProviderEpg) {
@@ -222,6 +285,47 @@
                     (playClicked)="playLive($event)"
                     (playbackRequested)="playLive($event, true)"
                 />
+            </div>
+        } @else if (isMobileShell) {
+            <div
+                class="android-live-categories"
+                data-test-id="android-live-categories"
+            >
+                <h2>{{ 'WORKSPACE.CONTEXT.LIVE_CATEGORIES' | translate }}</h2>
+                <div class="android-live-categories__list app-scrollbar">
+                    @for (
+                        category of categories();
+                        track category.category_id ?? category.id
+                    ) {
+                        <button
+                            type="button"
+                            data-test-id="android-live-category"
+                            (click)="
+                                mobileNavigation.selectCategory(
+                                    category.category_id ?? category.id
+                                )
+                            "
+                        >
+                            <mat-icon>live_tv</mat-icon>
+                            <span>{{
+                                category.category_name ?? category.name
+                            }}</span>
+                            <span class="category-count">{{
+                                categoryItemCounts().get(
+                                    +(category.category_id ?? category.id ?? 0)
+                                ) ?? 0
+                            }}</span>
+                            <mat-icon>chevron_right</mat-icon>
+                        </button>
+                    } @empty {
+                        <app-portal-empty-state
+                            icon="live_tv"
+                            [message]="
+                                'CHANNELS.SELECT_CHANNEL_PLAYBACK' | translate
+                            "
+                        />
+                    }
+                </div>
             </div>
         } @else {
             <div class="live-all-items-content category-content-layout">
@@ -268,7 +372,7 @@
 </div>
 
 <ng-template #mobileCategoriesButton>
-    @if (isAndroid) {
+    @if (isMobileShell) {
         <button
             mat-icon-button
             type="button"

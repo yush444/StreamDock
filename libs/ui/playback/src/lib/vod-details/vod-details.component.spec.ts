@@ -21,20 +21,20 @@ import {
     PortalDetailShellComponent,
     SimilarRailComponent,
     VodMoreMenuComponent,
-} from '@iptvnator/ui/components';
-import { PORTAL_EXTERNAL_PLAYBACK } from '@iptvnator/portal/shared/util';
+} from '@streamdock/ui/components';
+import { PORTAL_EXTERNAL_PLAYBACK } from '@streamdock/portal/shared/util';
 import {
     CrossPortalSimilarService,
     DownloadItem,
     DownloadsService,
     SettingsStore,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     ExternalPlayerSession,
     VideoPlayer,
     VodDetailsItem,
     createStalkerVodItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type { VodDetailsComponent as VodDetailsComponentInstance } from './vod-details.component';
 
 jest.unstable_mockModule('video.js', () => ({

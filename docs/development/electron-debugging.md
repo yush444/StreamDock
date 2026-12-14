@@ -36,7 +36,7 @@ IPTVNATOR_TRACE_STARTUP=1 pnpm nx serve electron-backend
     - `IPTVNATOR_DISABLE_COMPILE_CACHE=1` disables the main-process V8 compile cache; `IPTVNATOR_COMPILE_CACHE_DIR=<dir>` relocates it. The startup trace reports the outcome as `compile-cache`
 
 - Settings, portal request/response, and trace payloads must use
-  `@iptvnator/shared/logging` or the redacting portal logger before reaching
+  `@streamdock/shared/logging` or the redacting portal logger before reaching
   `console.*`; never log raw credentials while debugging.
 
 - If local Nx state gets weird before a rerun:

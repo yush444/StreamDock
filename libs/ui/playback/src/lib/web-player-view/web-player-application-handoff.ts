@@ -1,4 +1,4 @@
-import type { ResolvedPortalPlayback } from '@iptvnator/shared/interfaces';
+import type { ResolvedPortalPlayback } from '@streamdock/shared/interfaces';
 import type { VideoPlayerOptions } from '../vjs-player/vjs-player.types';
 import { AndroidStreamTransport } from '../android-player-action/android-stream-transport';
 import { ElectronStreamHeadersService } from './electron-stream-headers.service';

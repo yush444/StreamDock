@@ -6,7 +6,7 @@ import {
     PortalFavoriteItem,
     PortalRecentItem,
     resolvePortalActivityWatchKind,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     buildStalkerDetailNavigationTarget,
     buildStalkerStateItem,
@@ -16,7 +16,7 @@ import {
     isPortalPlaybackWatched,
     WorkspaceNavigationTarget,
     type SeriesResumeTarget,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 
 /**
  * Pure navigation/link helpers for dashboard items.
@@ -59,6 +59,41 @@ export function getPlaylistLink(playlist: PlaylistMeta): string[] {
 
 export function getRecentItemLink(item: PortalRecentItem): string[] {
     return getRecentItemNavigation(item).link;
+}
+
+/** Android's Continue Watching card is a playback action, rather than a detail link. */
+export function getRecentItemPlaybackNavigation(
+    item: PortalRecentItem,
+    position?: PlaybackPositionData | null
+): WorkspaceNavigationTarget | null {
+    if (
+        !position ||
+        position.positionSeconds <= 0 ||
+        isPortalPlaybackWatched(position)
+    )
+        return null;
+    if (resolvePortalActivityWatchKind(item) === 'series') {
+        return getRecentItemResumeNavigation(item, position);
+    }
+    if (item.type !== 'movie' || item.source !== 'xtream') return null;
+    const target = buildXtreamNavigationTarget({
+        playlistId: item.playlist_id,
+        type: item.type,
+        categoryId: item.category_id,
+        itemId: item.xtream_id,
+        title: item.title,
+        imageUrl: item.poster_url,
+    });
+    return {
+        ...target,
+        state: {
+            ...target.state,
+            streamdockResume: {
+                playlistId: item.playlist_id,
+                contentId: Number(item.xtream_id),
+            },
+        },
+    };
 }
 
 export function getRecentItemNavigationState(

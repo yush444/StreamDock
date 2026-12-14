@@ -1,5 +1,5 @@
-import type { PortalExternalPlayback } from '@iptvnator/portal/shared/util';
-import type { ExternalPlayerSession } from '@iptvnator/shared/interfaces';
+import type { PortalExternalPlayback } from '@streamdock/portal/shared/util';
+import type { ExternalPlayerSession } from '@streamdock/shared/interfaces';
 import {
     type ExternalRecoveryIntent,
     ExternalPlaybackRecovery,

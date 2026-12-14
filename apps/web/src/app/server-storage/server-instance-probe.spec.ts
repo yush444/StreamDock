@@ -1,4 +1,4 @@
-import { markSlowStart } from '@iptvnator/services';
+import { markSlowStart } from '@streamdock/services';
 import { probeServerInstance } from './server-instance-probe';
 
 const instance = {

@@ -2,7 +2,7 @@ import {
     activateXtreamArchiveAction,
     getProgramTimestampSeconds,
 } from './xtream-live-archive-actions';
-import { EpgArchiveDownloadService } from '@iptvnator/ui/epg';
+import { EpgArchiveDownloadService } from '@streamdock/ui/epg';
 import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
@@ -32,13 +32,13 @@ import {
     MenuItemRadioCheckDirective,
     MenuItemRadioDirective,
     ResizableDirective,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 import {
     GridListComponent,
     InfiniteScrollDirective,
     ChannelListHiddenStateComponent,
     PortalEmptyStateComponent,
-} from '@iptvnator/portal/shared/ui';
+} from '@streamdock/portal/shared/ui';
 import {
     createLivePanelsController,
     PORTAL_PLAYER,
@@ -54,14 +54,14 @@ import {
     REMOTE_CONTROL_RESET_STATUS,
     restoreLiveEpgPanelState,
     restorePortalChannelSortMode,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     FavoriteItem,
     FavoritesService,
     findCurrentEpgItem,
     XtreamUrlService,
     XtreamStore,
-} from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/xtream/data-access';
 import {
     EpgArchiveCopyService,
     EpgDateNavigationDirection,
@@ -70,17 +70,18 @@ import {
     EpgTimelineComponent,
     getTodayEpgDateKey,
     shiftEpgDateKey,
-} from '@iptvnator/ui/epg';
+} from '@streamdock/ui/epg';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import {
     buildCatchupTimelineSegments,
     FULLSCREEN_CHANNEL_PANEL,
+    PLAYER_PROGRAMME_ACTION,
     type FullscreenChannelPanelContext,
     type FullscreenChannelPanelHost,
     type PlaybackFallbackRequest,
     WebPlayerViewComponent,
-} from '@iptvnator/ui/playback';
-import { LiveEpgPanelSummary } from '@iptvnator/ui/shared-portals';
+} from '@streamdock/ui/playback';
+import { LiveEpgPanelSummary } from '@streamdock/ui/shared-portals';
 import {
     buildXtreamEpgMappingKey,
     EpgItem,
@@ -92,7 +93,7 @@ import {
     RecordingStoppedEvent,
     ResolvedPortalPlayback,
     toRecordingProgramSnapshot,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     PortalChannelsListComponent,
     type XtreamChannelListItem,
@@ -104,9 +105,10 @@ import {
     RecordingsService,
     RuntimeCapabilitiesService,
     SettingsStore,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import { LiveStreamAutoOpenStateService } from './live-stream-auto-open-state.service';
-import { createPlaybackSessionKey } from '@iptvnator/playback/util';
+import { AndroidLiveNavigation } from './android-live-navigation';
+import { createPlaybackSessionKey } from '@streamdock/playback/util';
 import { injectXtreamRecentHistory } from '../xtream-recent-history';
 
 import {
@@ -129,6 +131,11 @@ const LIVE_CHANNEL_SORT_STORAGE_KEY = 'xtream-live-channel-sort-mode';
         {
             provide: FULLSCREEN_CHANNEL_PANEL,
             useExisting: forwardRef(() => LiveStreamLayoutComponent),
+        },
+        {
+            provide: PLAYER_PROGRAMME_ACTION,
+            useFactory: () =>
+                inject(LiveStreamLayoutComponent).playerProgrammeAction,
         },
     ],
     imports: [
@@ -215,9 +222,15 @@ export class LiveStreamLayoutComponent
             this.xtreamStore.selectItemsFromSelectedCategory() as XtreamChannelListItem[]
     );
     readonly isElectron = this.runtime.isElectron;
-    readonly isAndroid = this.runtime.isAndroid;
+    readonly isMobileShell = this.runtime.isMobileShell;
+    readonly mobileNavigation = new AndroidLiveNavigation();
     readonly mobileProgrammeOpen = signal(false);
     readonly supportsProviderEpg = this.runtime.supportsProviderEpg;
+    readonly playerProgrammeAction = {
+        available: computed(() => this.isMobileShell && this.supportsProviderEpg),
+        expanded: this.mobileProgrammeOpen.asReadonly(),
+        toggle: () => this.toggleProgrammeFromPlayerSettings(),
+    };
     readonly workspaceSearchTerm = queryParamSignal(this.route, 'q', (value) =>
         (value ?? '').trim()
     );
@@ -350,7 +363,7 @@ export class LiveStreamLayoutComponent
     );
     readonly selectedLiveEpgDate = signal(getTodayEpgDateKey());
     readonly isLiveEpgPanelCollapsed = computed(
-        () => this.isAndroid ? !this.mobileProgrammeOpen() : this.liveEpgPanelState() === 'collapsed'
+        () => this.isMobileShell ? !this.mobileProgrammeOpen() : this.liveEpgPanelState() === 'collapsed'
     );
     /** Live EPG panel layout chosen in settings; hosts swap timeline ↔ list. */
     readonly epgViewMode = this.settingsStore.resolvedEpgViewMode;
@@ -773,8 +786,19 @@ export class LiveStreamLayoutComponent
         );
     }
 
+    private toggleProgrammeFromPlayerSettings(): void {
+        const open = !this.mobileProgrammeOpen();
+        const host = this.hostElement.nativeElement;
+        const document = host.ownerDocument;
+        const fullscreen = document.fullscreenElement;
+        if (open && fullscreen && host.contains(fullscreen)) {
+            void document.exitFullscreen?.().catch(() => undefined);
+        }
+        this.onLiveEpgPanelCollapsedChange(!open);
+    }
+
     onLiveEpgPanelCollapsedChange(collapsed: boolean): void {
-        if (this.isAndroid) {
+        if (this.isMobileShell) {
             this.mobileProgrammeOpen.set(!collapsed);
             return;
         }

@@ -9,10 +9,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
-import { ServerStorageStatusService } from '@iptvnator/services';
-import { DialogFooterDirective, DialogShellComponent } from '@iptvnator/ui/components';
-import { SOURCE_TYPE_ICONS } from '@iptvnator/shared/interfaces';
-import { PlaylistStorageBackend } from '@iptvnator/services';
+import { ServerStorageStatusService } from '@streamdock/services';
+import { DialogFooterDirective, DialogShellComponent } from '@streamdock/ui/components';
+import { SOURCE_TYPE_ICONS } from '@streamdock/shared/interfaces';
+import { PlaylistStorageBackend } from '@streamdock/services';
 
 export interface SettingsDeleteAllPlaylistsDialogData {
     summary: {

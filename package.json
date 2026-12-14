@@ -1,16 +1,13 @@
 {
-    "name": "iptvnator",
-    "version": "0.25.0",
+    "name": "streamdock",
+    "version": "0.12.0",
     "engines": {
         "node": "^22.22.3 || ^24.15.0"
     },
     "license": "MIT",
-    "description": "IPTV player application.",
-    "homepage": "https://github.com/4gray/iptvnator",
-    "author": {
-        "name": "4gray",
-        "email": "fourgray@proton.me"
-    },
+    "description": "StreamDock media player for personal M3U playlists and Xtream libraries",
+    "homepage": "https://github.com/yush444/StreamDock",
+    "author": "StreamDock contributors",
     "keywords": [
         "angular",
         "electron",
@@ -86,7 +83,7 @@
         "typecheck:spec": "node tools/typecheck/spec-typecheck.mjs",
         "typecheck:spec:test": "node --test tools/typecheck/spec-typecheck.test.mjs",
         "verify:package-layout": "node tools/packaging/verify-electron-package-layout.mjs",
-        "embedded-mpv:build-native:homebrew": "IPTVNATOR_EMBEDDED_MPV_ALLOW_HOMEBREW=1 nx run electron-backend:build-embedded-mpv",
+        "embedded-mpv:build-native:homebrew": "STREAMDOCK_EMBEDDED_MPV_ALLOW_HOMEBREW=1 nx run electron-backend:build-embedded-mpv",
         "embedded-mpv:build-runtime": "node tools/embedded-mpv/build-macos-runtime.mjs",
         "embedded-mpv:build-runtime:linux": "node tools/embedded-mpv/build-linux-runtime.mjs",
         "embedded-mpv:stage-runtime": "node tools/embedded-mpv/stage-runtime.mjs",
@@ -94,7 +91,7 @@
         "embedded-mpv:stage-runtime:windows-archive": "node tools/embedded-mpv/stage-windows-runtime-archive.mjs",
         "embedded-mpv:windows-runtime-pin:check": "node tools/embedded-mpv/windows-runtime-pin.mjs",
         "embedded-mpv:windows-runtime-pin:refresh": "node tools/embedded-mpv/update-windows-runtime-pin.mjs",
-        "serve:backend:embedded-mpv": "pnpm embedded-mpv:build-native:homebrew && IPTVNATOR_EMBEDDED_MPV_ALLOW_HOMEBREW=1 IPTVNATOR_ENABLE_EMBEDDED_MPV_EXPERIMENT=1 pnpm serve:backend",
+        "serve:backend:embedded-mpv": "pnpm embedded-mpv:build-native:homebrew && STREAMDOCK_EMBEDDED_MPV_ALLOW_HOMEBREW=1 STREAMDOCK_ENABLE_EMBEDDED_MPV_EXPERIMENT=1 pnpm serve:backend",
         "package:app": "nx run electron-backend:make --prepackageOnly",
         "make:app": "nx run electron-backend:make",
         "smoke:packaged": "node tools/testing/launch-packaged-electron.mjs",
@@ -129,7 +126,11 @@
         "release:cards:generate": "node tools/release/generate-highlight-cards.mjs --generate",
         "release:screenshots": "tsx tools/release/capture-release-screenshots.ts",
         "lint": "nx run-many --target=lint --all",
-        "build": "nx build electron-backend"
+        "build": "nx build electron-backend",
+        "build:mobile": "node tools/build-mobile.cjs",
+        "test:mobile:android": "playwright test -c tools/mobile-android.config.cjs",
+        "test:mobile:ios": "playwright test -c tools/mobile-ios.config.cjs",
+        "build:ios": "node ios/build.cjs dist/mobile/web"
     },
     "private": true,
     "packageManager": "pnpm@10.33.0+sha512.10568bb4a6afb58c9eb3630da90cc9516417abebd3fabbe6739f0ae795728da1491e9db5a544c76ad8eb7570f5c4bb3d6c637b2cb41bfdcdb47fa823c8649319",
@@ -162,7 +163,7 @@
         "electron-updater": "6.8.9",
         "epg-parser": "^0.5.0",
         "hls.js": "1.7.3",
-        "iptv-playlist-parser": "github:4gray/iptv-playlist-parser#v0.15.2-iptvnator.2",
+        "iptv-playlist-parser": "file:vendor/playlist-parser",
         "marked": "18.1.0",
         "mpegts.js": "1.8.2",
         "ms": "2.1.3",
@@ -347,5 +348,9 @@
             "vite@8.1.5": "patches/vite@8.1.5.patch",
             "mpegts.js@1.8.2": "patches/mpegts.js@1.8.2.patch"
         }
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/yush444/StreamDock.git"
     }
 }

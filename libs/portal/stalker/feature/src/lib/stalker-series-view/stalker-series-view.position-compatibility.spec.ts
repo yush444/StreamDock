@@ -7,20 +7,20 @@ import {
     PORTAL_EXTERNAL_PLAYBACK,
     PORTAL_PLAYBACK_POSITIONS,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     StalkerStore,
     StalkerEpisodeResolver,
     type StalkerVodSource,
     type VodSeriesSeasonVm,
-} from '@iptvnator/portal/stalker/data-access';
-import type { PlaybackPositionData } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/stalker/data-access';
+import type { PlaybackPositionData } from '@streamdock/shared/interfaces';
 import {
     CrossPortalSimilarService,
     DownloadsService,
     PlaybackPositionRuntimeBridgeService,
     TmdbEnrichmentService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import { EMPTY, of } from 'rxjs';
 import { StalkerSeriesViewComponent } from './stalker-series-view.component';
 const PLAYLIST_ID = 'playlist-1';

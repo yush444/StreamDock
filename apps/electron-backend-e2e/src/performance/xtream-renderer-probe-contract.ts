@@ -1,4 +1,4 @@
-import type { RendererPerformancePhaseEvent } from '@iptvnator/shared/logging';
+import type { RendererPerformancePhaseEvent } from '@streamdock/shared/logging';
 
 import type { XtreamScenarioId } from './xtream-benchmark-contract';
 

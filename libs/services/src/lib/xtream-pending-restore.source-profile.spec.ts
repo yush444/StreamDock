@@ -1,4 +1,4 @@
-import { getXtreamPendingRestoreStorageKey } from '@iptvnator/shared/interfaces';
+import { getXtreamPendingRestoreStorageKey } from '@streamdock/shared/interfaces';
 import { XtreamPendingRestoreService } from './xtream-pending-restore.service';
 import { prepareSourceConnection } from './source-sync/source-connection';
 import { materializePendingXtreamFavorites } from './xtream-pending-favorites';

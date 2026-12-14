@@ -5,7 +5,7 @@ import {
     XTREAM_MAIN_PERFORMANCE_PHASE_EVENT_CHANNEL,
     type PerformancePhaseEvent,
     type XtreamMainPerformancePhase,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { channel } from 'node:diagnostics_channel';
 import {
     applyConfiguredTransforms,

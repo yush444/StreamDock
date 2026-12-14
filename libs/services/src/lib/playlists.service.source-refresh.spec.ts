@@ -3,8 +3,8 @@ import type {
     Playlist,
     SourceDefinition,
     SourceServerRequest,
-} from '@iptvnator/shared/interfaces';
-import { applySourceDefinition } from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/shared/interfaces';
+import { applySourceDefinition } from '@streamdock/shared/interfaces/source-definition';
 import { PlaylistsService } from './playlists.service';
 import type { PlaylistDocumentStore } from './playlist-storage-backend';
 import type { DataService } from './data.service';

@@ -5,7 +5,7 @@ import {
     PlaylistBackupManifestV1,
     XtreamPlaylistBackupEntry,
     XtreamPendingRestoreState,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     createPlaylistBackupService,
     createPwaXtreamBackupState,

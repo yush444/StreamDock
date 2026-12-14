@@ -6,7 +6,7 @@ import {
     PLAYLIST_BACKUP_VERSION,
     XtreamPendingRestoreState,
     XtreamPlaylistBackupEntry,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { XtreamPendingRestoreSnapshot } from './xtream-pending-restore.service';
 
 /**

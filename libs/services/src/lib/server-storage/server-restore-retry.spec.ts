@@ -2,7 +2,7 @@ import { applyExplicitRestoreListEdits } from '../pwa-xtream-restore-edits';
 import type {
     XtreamPendingRestoreState,
     XtreamPlaylistBackupEntry,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { PwaXtreamBackupStorage } from '../pwa-xtream-backup-storage';
 import {
     XTREAM_USER_DATA_KEYS as KEYS,

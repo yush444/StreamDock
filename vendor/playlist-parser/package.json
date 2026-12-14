@@ -1,0 +1,8 @@
+{
+    "name": "iptv-playlist-parser",
+    "version": "0.15.2-streamdock.1",
+    "private": true,
+    "license": "MIT",
+    "main": "src/index.js",
+    "types": "src/index.d.ts"
+}

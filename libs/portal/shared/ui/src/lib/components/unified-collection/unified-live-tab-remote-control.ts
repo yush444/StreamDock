@@ -5,10 +5,10 @@ import {
     UnifiedFavoriteChannel,
     getAdjacentChannelItem,
     getChannelItemByNumber,
-} from '@iptvnator/portal/shared/util';
-import { RuntimeCapabilitiesService } from '@iptvnator/services';
-import { isCatalogUnavailable } from '@iptvnator/shared/interfaces';
-import { LiveEpgPanelSummary } from '@iptvnator/ui/shared-portals';
+} from '@streamdock/portal/shared/util';
+import { RuntimeCapabilitiesService } from '@streamdock/services';
+import { isCatalogUnavailable } from '@streamdock/shared/interfaces';
+import { LiveEpgPanelSummary } from '@streamdock/ui/shared-portals';
 
 /**
  * Remote-control integration for the unified live tab (portal favorites,

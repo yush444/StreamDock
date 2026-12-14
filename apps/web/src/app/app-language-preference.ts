@@ -1,4 +1,4 @@
-import { Language, normalizeAppLanguage } from '@iptvnator/shared/interfaces';
+import { Language, normalizeAppLanguage } from '@streamdock/shared/interfaces';
 
 export const PREFERRED_LANGUAGE_STORAGE_KEY = 'iptvnator:preferred-language';
 

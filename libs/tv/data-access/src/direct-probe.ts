@@ -1,8 +1,8 @@
 import {
     normalizeXtreamServerUrl,
     isStalkerAuthFailureResponse,
-} from '@iptvnator/shared/interfaces';
-import { Source } from '@iptvnator/tv/util';
+} from '@streamdock/shared/interfaces';
+import { Source } from '@streamdock/tv/util';
 export interface DirectProbeResult {
     catalog: string;
     media: string;

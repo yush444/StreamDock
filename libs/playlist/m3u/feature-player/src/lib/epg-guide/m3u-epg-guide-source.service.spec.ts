@@ -3,10 +3,10 @@ import { TestBed } from '@angular/core/testing';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, Subject } from 'rxjs';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
-import { ChannelActions } from '@iptvnator/m3u-state';
-import { SettingsStore } from '@iptvnator/services';
-import { Channel, EpgProgram } from '@iptvnator/shared/interfaces';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
+import { ChannelActions } from '@streamdock/m3u-state';
+import { SettingsStore } from '@streamdock/services';
+import { Channel, EpgProgram } from '@streamdock/shared/interfaces';
 import { M3uEpgGuideSourceService } from './m3u-epg-guide-source.service';
 
 function makeChannel(

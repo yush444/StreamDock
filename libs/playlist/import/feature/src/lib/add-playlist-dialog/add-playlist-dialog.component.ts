@@ -22,19 +22,19 @@ import {
     DialogFooterDirective,
     DialogFooterStartDirective,
     DialogShellComponent,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 import {
     RadioGroupDirective,
     RadioOptionDirective,
-} from '@iptvnator/ui/components/radio-group';
-import { PlaylistType } from '@iptvnator/playlist/shared/ui';
-import { PlaylistActions } from '@iptvnator/m3u-state';
-import { DataService } from '@iptvnator/services';
+} from '@streamdock/ui/components/radio-group';
+import { PlaylistType } from '@streamdock/playlist/shared/ui';
+import { PlaylistActions } from '@streamdock/m3u-state';
+import { DataService } from '@streamdock/services';
 import {
     PLAYLIST_PARSE_BY_URL,
     ProviderImportCandidate,
     SOURCE_TYPE_ICONS,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { AutoImportComponent } from '../auto-import/auto-import.component';
 import { FileUploadComponent } from '../file-upload/file-upload.component';
 import { StalkerPortalImportComponent } from '../stalker-portal-import/stalker-portal-import.component';

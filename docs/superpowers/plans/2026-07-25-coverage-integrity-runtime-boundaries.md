@@ -85,7 +85,7 @@ test-driven-development
 electron-pro
 typescript
 angular-testing
-iptvnator-nx-architecture
+streamdock-nx-architecture
 ```
 
 Use `systematic-debugging` before changing code in response to any unexpected

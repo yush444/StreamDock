@@ -7,9 +7,9 @@ import {
     withProps,
     withState,
 } from '@ngrx/signals';
-import { createLogger } from '@iptvnator/portal/shared/util';
-import { DataService } from '@iptvnator/services';
-import { StalkerPortalActions } from '@iptvnator/shared/interfaces';
+import { createLogger } from '@streamdock/portal/shared/util';
+import { DataService } from '@streamdock/services';
+import { StalkerPortalActions } from '@streamdock/shared/interfaces';
 import {
     StalkerSeason,
     StalkerVodSeriesEpisode,

@@ -1,5 +1,5 @@
 import { EMPTY, firstValueFrom, from, of } from 'rxjs';
-import { DbStores, Playlist, PlaylistMeta } from '@iptvnator/shared/interfaces';
+import { DbStores, Playlist, PlaylistMeta } from '@streamdock/shared/interfaces';
 import { reservePlaylistAuthority } from './playlist-cross-context-lock';
 import { PlaylistWriteConflict } from './playlist-storage-backend';
 import { PlaylistsService, resolvePlaylistParser } from './playlists.service';

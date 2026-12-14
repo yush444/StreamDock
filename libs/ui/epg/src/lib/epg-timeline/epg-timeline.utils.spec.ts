@@ -1,4 +1,4 @@
-import { EpgProgram } from '@iptvnator/shared/interfaces';
+import { EpgProgram } from '@streamdock/shared/interfaces';
 import {
     buildTimelineAxis,
     buildTimelineBlocks,

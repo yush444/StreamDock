@@ -11,19 +11,19 @@ import {
     PORTAL_PLAYBACK_POSITIONS,
     PORTAL_PLAYER,
     SeriesResumeTarget,
-} from '@iptvnator/portal/shared/util';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/shared/util';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
 import {
     DownloadsService,
     PlaybackPositionRuntimeBridgeService,
     SettingsStore,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     PlaybackPositionData,
     VideoPlayer,
-} from '@iptvnator/shared/interfaces';
-import { SeasonContainerComponent } from '@iptvnator/ui/components';
-import { PortalInlinePlayerComponent } from '@iptvnator/ui/playback';
+} from '@streamdock/shared/interfaces';
+import { SeasonContainerComponent } from '@streamdock/ui/components';
+import { PortalInlinePlayerComponent } from '@streamdock/ui/playback';
 import { BehaviorSubject, EMPTY, of } from 'rxjs';
 import { SerialDetailsComponent } from './serial-details.component';
 import { XTREAM_SERIES_RESUME_TARGET } from './serial-details-resume-target.token';

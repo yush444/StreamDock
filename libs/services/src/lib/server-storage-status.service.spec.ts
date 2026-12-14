@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { ServerInstanceInfo } from '@iptvnator/shared/interfaces';
+import type { ServerInstanceInfo } from '@streamdock/shared/interfaces';
 import {
     readServerAccessToken,
     SERVER_ACCESS_TOKEN_STORAGE_KEY,

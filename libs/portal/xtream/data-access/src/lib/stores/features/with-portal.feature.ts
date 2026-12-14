@@ -14,11 +14,11 @@ import {
     XtreamCredentials,
 } from '../../services/xtream-api.service';
 import { PortalStatusType } from '../../xtream-state';
-import { createLogger } from '@iptvnator/portal/shared/util/logger';
+import { createLogger } from '@streamdock/portal/shared/util/logger';
 import {
     resolveXtreamPortalStatus,
     resolveXtreamServerTimezone,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 /**
  * Portal state for managing playlist and portal status

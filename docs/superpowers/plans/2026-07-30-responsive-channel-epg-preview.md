@@ -325,7 +325,7 @@ git commit -m "fix(ui): preserve EPG in narrow channel rows"
 
 **Files:**
 
-- Modify: `docs/architecture/iptvnator-ui-guidelines.md:111`
+- Modify: `docs/architecture/streamdock-ui-guidelines.md:111`
 - Create: `.changes/ui-narrow-channel-epg.md`
 
 - [ ] **Step 1: Add the canonical responsive priority**
@@ -371,7 +371,7 @@ Run:
 
 ```bash
 pnpm exec prettier --check \
-  docs/architecture/iptvnator-ui-guidelines.md \
+  docs/architecture/streamdock-ui-guidelines.md \
   .changes/ui-narrow-channel-epg.md
 pnpm run release:notes:validate
 git diff --check
@@ -383,7 +383,7 @@ Expected: all commands pass.
 
 ```bash
 git add \
-  docs/architecture/iptvnator-ui-guidelines.md \
+  docs/architecture/streamdock-ui-guidelines.md \
   .changes/ui-narrow-channel-epg.md
 git commit -m "docs(ui): document narrow channel row priority"
 ```
@@ -410,7 +410,7 @@ pnpm exec prettier --check \
   apps/electron-backend-e2e/src/xtream-epg.e2e.ts \
   libs/ui/components/src/lib/channel-list-container/channel-list-item/channel-list-item.component.scss \
   libs/ui/components/src/lib/channel-list-container/channel-list-item-skeleton/channel-list-item-skeleton.component.scss \
-  docs/architecture/iptvnator-ui-guidelines.md \
+  docs/architecture/streamdock-ui-guidelines.md \
   .changes/ui-narrow-channel-epg.md
 git diff --check
 ```

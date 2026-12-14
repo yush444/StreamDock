@@ -5,8 +5,8 @@ import {
     identity,
     type Source,
     type UserData,
-} from '@iptvnator/tv/util';
-import { mergeLibrary } from '@iptvnator/tv/data-access';
+} from '@streamdock/tv/util';
+import { mergeLibrary } from '@streamdock/tv/data-access';
 const settings = {
     url: 'https://library.invalid',
     token: '',

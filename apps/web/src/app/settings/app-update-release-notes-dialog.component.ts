@@ -28,13 +28,13 @@ import {
     ElectronBridgeAppUpdateReleaseNotesDirection,
     ElectronBridgeAppUpdateReleaseNotesRequest,
     isAppUpdateReleaseNotesNotFoundMessage,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     DialogFooterDirective,
     DialogFooterStartDirective,
     DialogShellComponent,
     dialogSize,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 
 const RELEASE_NOTES_IMAGE_CLASS = 'release-notes-dialog__image';
 

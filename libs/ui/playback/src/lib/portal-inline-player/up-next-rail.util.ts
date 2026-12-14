@@ -1,5 +1,5 @@
-import { getPortalPlaybackProgressPercent } from '@iptvnator/portal/shared/util';
-import type { PlaybackPositionData } from '@iptvnator/shared/interfaces';
+import { getPortalPlaybackProgressPercent } from '@streamdock/portal/shared/util';
+import type { PlaybackPositionData } from '@streamdock/shared/interfaces';
 import {
     formatSeriesEpisodeLabel,
     type SeriesPlaybackEpisodeLike,

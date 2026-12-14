@@ -1,4 +1,4 @@
-import { SERVER_USER_STATE_NAMESPACES } from '@iptvnator/shared/interfaces';
+import { SERVER_USER_STATE_NAMESPACES } from '@streamdock/shared/interfaces';
 import {
     createBrowserUserDataStorage,
     type UserDataStorage,

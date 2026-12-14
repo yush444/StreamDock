@@ -1,6 +1,6 @@
-import type { Playlist } from '@iptvnator/shared/interfaces';
+import type { Playlist } from '@streamdock/shared/interfaces';
 import { PlaylistWriteConflict } from '../playlist-storage-backend';
-import { resolvePlaylistEpgSourceState } from '@iptvnator/shared/m3u-utils';
+import { resolvePlaylistEpgSourceState } from '@streamdock/shared/m3u-utils';
 
 import {
     READ_SNAPSHOT,

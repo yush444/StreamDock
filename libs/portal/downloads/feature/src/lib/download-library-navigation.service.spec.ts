@@ -5,8 +5,8 @@ import {
     DatabaseService,
     type DownloadItem,
     PlaylistsService,
-} from '@iptvnator/services';
-import type { Playlist, StalkerPortalItem } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import type { Playlist, StalkerPortalItem } from '@streamdock/shared/interfaces';
 import { DownloadLibraryNavigationService } from './download-library-navigation.service';
 
 const PLAYLIST_ID = 'playlist-a';

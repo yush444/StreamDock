@@ -12,8 +12,8 @@ import {
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ExternalPlaybackDockComponent } from '@iptvnator/ui/components';
-import { EmbeddedMpvOverlayVisibilityService } from '@iptvnator/ui/playback';
+import { ExternalPlaybackDockComponent } from '@streamdock/ui/components';
+import { EmbeddedMpvOverlayVisibilityService } from '@streamdock/ui/playback';
 import {
     PlaylistDropOverlayComponent,
     PlaylistDropZoneDirective,
@@ -22,6 +22,7 @@ import { WorkspaceShellContextSidebarComponent } from './components/workspace-sh
 import { WorkspaceShellHeaderComponent } from './components/workspace-shell-header/workspace-shell-header.component';
 import { WorkspaceShellImportOverlayComponent } from './components/workspace-shell-import-overlay/workspace-shell-import-overlay.component';
 import { WorkspaceShellRailComponent } from './components/workspace-shell-rail/workspace-shell-rail.component';
+import { WorkspacePhoneNavComponent } from './components/workspace-phone-nav/workspace-phone-nav.component';
 import { WorkspaceShellServerBannerComponent } from './components/workspace-shell-server-banner/workspace-shell-server-banner.component';
 import { LayoutSlideDirective } from './layout-slide.directive';
 import { TrafficLightsClearanceDirective } from './traffic-lights-clearance.directive';
@@ -35,13 +36,17 @@ import { WorkspaceShellSearchService } from './services/workspace-shell-search.s
 import { WorkspaceBackGesturesService } from '../workspace-back-gestures/workspace-back-gestures.service';
 import { WorkspaceKeyboardShortcutsService } from '../workspace-keyboard-shortcuts/workspace-keyboard-shortcuts.service';
 import { WorkspaceLiveCategoriesPopoverService } from '../workspace-live-categories-popover/workspace-live-categories-popover.service';
-import { WorkspaceShellContextDrawerService } from '@iptvnator/workspace/shell/util';
-import { RuntimeCapabilitiesService } from '@iptvnator/services';
-import { LIVE_CATEGORIES_POPOVER } from '@iptvnator/portal/shared/util';
+import { WorkspaceShellContextDrawerService } from '@streamdock/workspace/shell/util';
+import { RuntimeCapabilitiesService } from '@streamdock/services';
+import { LIVE_CATEGORIES_POPOVER } from '@streamdock/portal/shared/util';
 
 @Component({
     selector: 'app-workspace-shell',
-    host: { '[class.android-live-shell]': 'androidLiveLayout()' },
+    host: {
+        '[class.android-live-shell]': 'androidLiveLayout()',
+        '[class.android-phone-shell]': 'isMobileShell',
+        '[class.android-home-shell]': 'isMobileShell && facade.isDashboardRoute()',
+    },
     imports: [
         CdkTrapFocus,
         ExternalPlaybackDockComponent,
@@ -55,6 +60,7 @@ import { LIVE_CATEGORIES_POPOVER } from '@iptvnator/portal/shared/util';
         WorkspaceShellHeaderComponent,
         WorkspaceShellImportOverlayComponent,
         WorkspaceShellRailComponent,
+        WorkspacePhoneNavComponent,
         WorkspaceShellServerBannerComponent,
     ],
     templateUrl: './workspace-shell.component.html',
@@ -83,9 +89,10 @@ import { LIVE_CATEGORIES_POPOVER } from '@iptvnator/portal/shared/util';
 export class WorkspaceShellComponent {
     readonly facade = inject(WorkspaceShellFacade);
     private readonly runtime = inject(RuntimeCapabilitiesService);
+    readonly isMobileShell = this.runtime.isMobileShell;
     readonly androidLiveLayout = computed(
         () =>
-            this.runtime.isAndroid &&
+            this.runtime.isMobileShell &&
             this.facade.currentContext()?.provider === 'xtreams' &&
             this.facade.currentSection() === 'live'
     );

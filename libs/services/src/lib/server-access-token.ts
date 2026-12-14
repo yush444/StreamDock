@@ -1,4 +1,4 @@
-import { SERVER_ACCESS_CHALLENGE } from '@iptvnator/shared/interfaces';
+import { SERVER_ACCESS_CHALLENGE } from '@streamdock/shared/interfaces';
 
 export const SERVER_ACCESS_TOKEN_STORAGE_KEY = 'iptvnator-server:access-token';
 

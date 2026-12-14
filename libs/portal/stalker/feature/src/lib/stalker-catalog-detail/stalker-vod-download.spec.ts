@@ -1,4 +1,4 @@
-import type { VodDetailsItem } from '@iptvnator/shared/interfaces';
+import type { VodDetailsItem } from '@streamdock/shared/interfaces';
 import { startStalkerVodDownload } from './stalker-vod-download';
 
 describe('startStalkerVodDownload', () => {

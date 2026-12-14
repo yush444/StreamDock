@@ -2,7 +2,7 @@ import {
     sourceAuthorization,
     verifySourceInstance,
 } from './source-authorization';
-import type { SourceServerRequest } from '@iptvnator/shared/interfaces';
+import type { SourceServerRequest } from '@streamdock/shared/interfaces';
 import { requestSourceServer } from './source-api';
 import { prepareSourceConnection } from './source-connection';
 import { saveBrowserSourceConnection } from './source-browser-settings';

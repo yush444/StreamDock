@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { TmdbEnrichmentService } from '@iptvnator/services';
+import { TmdbEnrichmentService } from '@streamdock/services';
 import {
     DashboardHeroTmdbItem,
     DashboardHeroTmdbService,

@@ -1,5 +1,5 @@
-import { normalizeAgeRatingCountry, readCertificationValue } from '@iptvnator/shared/interfaces/age-rating';
-import { type ContentCertification, type TmdbMediaType } from '@iptvnator/shared/interfaces';
+import { normalizeAgeRatingCountry, readCertificationValue } from '@streamdock/shared/interfaces/age-rating';
+import { type ContentCertification, type TmdbMediaType } from '@streamdock/shared/interfaces';
 import type {
     TmdbDetails,
     TmdbMovieDetails,

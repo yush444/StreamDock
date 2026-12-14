@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { TmdbEnrichmentService } from '@iptvnator/services';
-import { XtreamSerieEpisode } from '@iptvnator/shared/interfaces';
+import { TmdbEnrichmentService } from '@streamdock/services';
+import { XtreamSerieEpisode } from '@streamdock/shared/interfaces';
 import { StalkerSeriesTmdbSeasonsService } from './stalker-series-tmdb-seasons.service';
 
 describe('StalkerSeriesTmdbSeasonsService', () => {

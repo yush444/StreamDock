@@ -1,17 +1,17 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { PlaybackHistoryGate } from '@iptvnator/playback/data-access';
+import { PlaybackHistoryGate } from '@streamdock/playback/data-access';
 import {
     ResolvedLiveCollectionDetail,
     StreamResolverService,
     UnifiedRecentDataService,
-} from '@iptvnator/portal/shared/data-access';
+} from '@streamdock/portal/shared/data-access';
 import {
     PORTAL_PLAYER,
     UnifiedCollectionItem,
-} from '@iptvnator/portal/shared/util';
-import { ElectronStreamHeadersService } from '@iptvnator/ui/playback';
-import { EpgItem } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/shared/util';
+import { ElectronStreamHeadersService } from '@streamdock/ui/playback';
+import { EpgItem } from '@streamdock/shared/interfaces';
 import { createUnifiedLiveSelection } from './unified-live-selection';
 import { createUnifiedLiveSelectionGeneration } from './unified-live-selection-generation';
 import {

@@ -1,7 +1,7 @@
 import {
     InlinePlaybackPlayer,
     type PlaybackDiagnostic,
-} from '@iptvnator/playback/util';
+} from '@streamdock/playback/util';
 import {
     createFakeShakaEnvironment,
     flushShakaMicrotasks as flush,

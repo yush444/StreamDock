@@ -2,7 +2,7 @@ import type {
     EmbeddedMpvBounds,
     EmbeddedMpvSessionStatus,
     ResolvedPortalPlayback,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import path from 'path';
@@ -191,7 +191,7 @@ describe('EmbeddedMpvNativeService power blocker', () => {
         Object.defineProperty(process, 'arch', { value: 'arm64' });
         originalDisplay = process.env.DISPLAY;
         originalExperiment =
-            process.env.IPTVNATOR_ENABLE_EMBEDDED_MPV_EXPERIMENT;
+            process.env.STREAMDOCK_ENABLE_EMBEDDED_MPV_EXPERIMENT;
         originalOzonePlatformHint = process.env.ELECTRON_OZONE_PLATFORM_HINT;
         originalWaylandDisplay = process.env.WAYLAND_DISPLAY;
 
@@ -216,7 +216,7 @@ describe('EmbeddedMpvNativeService power blocker', () => {
         Object.defineProperty(process, 'arch', { value: originalArch });
         restoreEnv('DISPLAY', originalDisplay);
         restoreEnv(
-            'IPTVNATOR_ENABLE_EMBEDDED_MPV_EXPERIMENT',
+            'STREAMDOCK_ENABLE_EMBEDDED_MPV_EXPERIMENT',
             originalExperiment
         );
         restoreEnv('ELECTRON_OZONE_PLATFORM_HINT', originalOzonePlatformHint);
@@ -279,13 +279,13 @@ describe('EmbeddedMpvNativeService power blocker', () => {
 
     it('requires the base embedded-MPV opt-in for unpackaged runs', () => {
         appMock.isPackaged = false;
-        delete process.env.IPTVNATOR_ENABLE_EMBEDDED_MPV_EXPERIMENT;
+        delete process.env.STREAMDOCK_ENABLE_EMBEDDED_MPV_EXPERIMENT;
 
         expect(service.getSupport()).toEqual(
             expect.objectContaining({ supported: false })
         );
 
-        process.env.IPTVNATOR_ENABLE_EMBEDDED_MPV_EXPERIMENT = '1';
+        process.env.STREAMDOCK_ENABLE_EMBEDDED_MPV_EXPERIMENT = '1';
         expect(service.getSupport()).toEqual(
             expect.objectContaining({ supported: true })
         );
@@ -1020,7 +1020,7 @@ describe('EmbeddedMpvNativeService power blocker', () => {
     });
 
     it.each([
-        ['Flatpak', 'FLATPAK_ID', 'com.fourgray.iptvnator'],
+        ['Flatpak', 'FLATPAK_ID', 'dev.streamdock.player'],
         ['Snap', 'SNAP', '/snap/iptvnator/1'],
     ])(
         'explains that %s sandboxes cannot use a system mpv instead of asking to install it',

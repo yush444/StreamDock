@@ -1,5 +1,5 @@
 import Database from 'better-sqlite3';
-import * as shared from '@iptvnator/shared/database';
+import * as shared from '@streamdock/shared/database';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -76,7 +76,7 @@ describe('main-process SQL statement count', () => {
         }
 
         const traced = log.mock.calls.filter((call) =>
-            String(call[0]).startsWith('[IPTVnator Trace][sql-main] query')
+            String(call[0]).startsWith('[StreamDock Trace][sql-main] query')
         ).length;
         const counted = registry.read().counters['main.sqlStatements'];
         expect(traced).toBeGreaterThan(0);

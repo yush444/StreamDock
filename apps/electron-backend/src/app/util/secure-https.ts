@@ -1,6 +1,6 @@
 import { Agent } from 'node:https';
 import type { LookupFunction } from 'node:net';
-import { normalizeHost } from '@iptvnator/shared/interfaces';
+import { normalizeHost } from '@streamdock/shared/interfaces';
 import type { ValidatedRequestAgentFactory } from './validated-axios';
 
 const INSECURE_TLS_ENV = 'IPTVNATOR_ALLOW_INSECURE_TLS';

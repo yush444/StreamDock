@@ -1,6 +1,6 @@
-import { createPlaybackSessionKey } from '@iptvnator/playback/util';
-import type { XtreamSerieEpisode } from '@iptvnator/shared/interfaces';
-import type { SeriesPlaybackEpisodeState } from '@iptvnator/ui/playback';
+import { createPlaybackSessionKey } from '@streamdock/playback/util';
+import type { XtreamSerieEpisode } from '@streamdock/shared/interfaces';
+import type { SeriesPlaybackEpisodeState } from '@streamdock/ui/playback';
 
 export function createSerialPlaybackSessionKey(
     sourceId: string | undefined,

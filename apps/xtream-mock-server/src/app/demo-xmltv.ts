@@ -1,4 +1,4 @@
-import { MARKETING_LIVE_CHANNELS } from '@iptvnator/shared/marketing-fixtures';
+import { MARKETING_LIVE_CHANNELS } from '@streamdock/shared/marketing-fixtures';
 
 /**
  * `/demo/guide.xml`: an XMLTV guide for the marketing live channels, so the
@@ -37,7 +37,7 @@ export function renderDemoXmltv(origin: string, now = new Date()): string {
             lines.push(
                 `  <programme start="${formatXmltvDate(start)}" stop="${formatXmltvDate(start + slotMs)}" channel="${escapeXml(channel.id)}">`,
                 `    <title>${escapeXml(title)}</title>`,
-                `    <desc>${escapeXml(`${title} on ${channel.name}, part of the fictional IPTVnator demo schedule.`)}</desc>`,
+                `    <desc>${escapeXml(`${title} on ${channel.name}, part of the fictional StreamDock demo schedule.`)}</desc>`,
                 '  </programme>'
             );
         }

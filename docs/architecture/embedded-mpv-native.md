@@ -195,7 +195,7 @@ result stands, and probes again once the shell answers. Every other answer,
 including a missing `mpv` after the shell answered, is final. An inconclusive
 answer is not a verdict on the machine: never persist a decision made from it.
 Whatever holds on to one answer follows it through `watchEmbeddedMpvSupport()`
-(`@iptvnator/shared/interfaces`), which asks again after
+(`@streamdock/shared/interfaces`), which asks again after
 `EMBEDDED_MPV_SUPPORT_RECHECK_MS`, backing off to
 `EMBEDDED_MPV_SUPPORT_RECHECK_MAX_MS`, until the answer is final:
 

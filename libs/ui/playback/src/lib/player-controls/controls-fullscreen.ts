@@ -1,4 +1,9 @@
 import { signal } from '@angular/core';
+import { iosBridge } from '@streamdock/services';
+
+type IOSVideo = HTMLVideoElement & {
+    webkitEnterFullscreen?: () => void;
+};
 
 /**
  * Owns the fullscreen lifecycle for a player surface: tracks the current
@@ -37,8 +42,18 @@ export class ControlsFullscreen {
         );
     }
 
+    private iosVideo(): IOSVideo | undefined {
+        if (!iosBridge()) return;
+        const target = this.target();
+        const video = target instanceof HTMLVideoElement
+            ? target
+            : target?.querySelector('video');
+        return video ?? undefined;
+    }
+
     canFullscreen(): boolean {
         const target = this.target();
+        if (this.iosVideo()?.webkitEnterFullscreen) return true;
         return (
             typeof document !== 'undefined' &&
             Boolean(target?.requestFullscreen) &&
@@ -55,7 +70,12 @@ export class ControlsFullscreen {
             if (document.fullscreenElement === target) {
                 await document.exitFullscreen();
             } else {
-                await target.requestFullscreen();
+                const video = this.iosVideo();
+                if (video?.webkitEnterFullscreen) {
+                    video.webkitEnterFullscreen();
+                } else {
+                    await target.requestFullscreen();
+                }
             }
         } catch {
             return;

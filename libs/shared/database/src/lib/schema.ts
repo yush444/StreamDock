@@ -1,5 +1,5 @@
 /**
- * Drizzle ORM schema for IPTVnator database
+ * Drizzle ORM schema for StreamDock database
  * This schema defines the structure for Xtream Codes API data storage
  *
  * Single source of truth for database schema - used by:
@@ -112,7 +112,7 @@ export const content = sqliteTable(
         backdropUrl: text('backdrop_url'),
         // Identity a detail view resolved for this item, so anything reading
         // it later can repeat that lookup instead of re-deriving one from the
-        // display title. See ContentMetadataPatch in @iptvnator/shared/interfaces.
+        // display title. See ContentMetadataPatch in @streamdock/shared/interfaces.
         tmdbId: integer('tmdb_id'),
         releaseYear: integer('release_year'),
         originalTitle: text('original_title'),

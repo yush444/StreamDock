@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { createProvider, ProviderTransport } from '@iptvnator/tv/data-access';
-import { Media, Source } from '@iptvnator/tv/util';
+import { createProvider, ProviderTransport } from '@streamdock/tv/data-access';
+import { Media, Source } from '@streamdock/tv/util';
 
 const source: Source = {
     id: 'epg-source',

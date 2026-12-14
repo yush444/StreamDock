@@ -20,6 +20,7 @@ import type { SettingsGroup } from './controls-settings-groups';
 import type { ControlsSubtitleSettings } from './controls-subtitle-settings';
 import type { PlayerController } from './player-controls.model';
 import { PlayerEngineSelection } from './player-engine-selection';
+import { PLAYER_PROGRAMME_ACTION } from './player-programme-action';
 import {
     SettingsRadioDirective,
     SettingsRadioGroupDirective,
@@ -67,6 +68,7 @@ let nextPanelId = 0;
 })
 export class PlayerSettingsPanelComponent implements OnDestroy {
     readonly engines = inject(PlayerEngineSelection, { optional: true });
+    readonly programme = inject(PLAYER_PROGRAMME_ACTION, { optional: true });
     private readonly host: HTMLElement =
         inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     /** Several players can be mounted at once: heading ids stay unique. */

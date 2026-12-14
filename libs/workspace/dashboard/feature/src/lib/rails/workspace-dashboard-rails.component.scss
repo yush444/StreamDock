@@ -44,6 +44,22 @@
     overflow: hidden;
 }
 
+.mobile-continue-empty h2 {
+    margin: 0 0 8px;
+    color: var(--app-heading-color);
+    font-size: 1.125rem;
+}
+
+.mobile-continue-empty p {
+    margin: 0;
+    color: var(--app-muted-color);
+    font-size: 0.875rem;
+}
+
+:host lib-dashboard-rail[data-mobile-resume] {
+    --rail-card-width: clamp(150px, 44vw, 220px);
+}
+
 // ── Responsive ──────────────────────────────────────────────────────────────
 @media (max-width: 720px) {
     :host {

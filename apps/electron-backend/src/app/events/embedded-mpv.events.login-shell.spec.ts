@@ -9,7 +9,7 @@ import {
     EMBEDDED_MPV_PREPARE,
     EMBEDDED_MPV_SUPPORT,
     type EmbeddedMpvSupport,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 const mockSpawnSync = jest.fn();
 const mockIpcHandle = jest.fn();

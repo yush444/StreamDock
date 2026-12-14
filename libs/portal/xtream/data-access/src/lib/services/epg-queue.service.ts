@@ -4,11 +4,11 @@ import {
     buildXtreamEpgMappingKey,
     EpgItem,
     windowEpgItemsAtProviderClock,
-} from '@iptvnator/shared/interfaces';
-import { EpgSourceSettingsService, SettingsStore } from '@iptvnator/services';
+} from '@streamdock/shared/interfaces';
+import { EpgSourceSettingsService, SettingsStore } from '@streamdock/services';
 import { XtreamApiService, XtreamCredentials } from './xtream-api.service';
 import { XtreamXmltvFallbackService } from './xtream-xmltv-fallback.service';
-import { createLogger } from '@iptvnator/portal/shared/util/logger';
+import { createLogger } from '@streamdock/portal/shared/util/logger';
 
 interface CacheEntry {
     data: EpgItem[];

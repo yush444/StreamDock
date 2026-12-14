@@ -10,9 +10,9 @@
  */
 
 import { groupNotes, REPO_URL } from './release-notes.mjs';
-import { releaseSlug } from './release-notes-render.mjs';
 
-export const WEBSITE_URL = 'https://4gray.github.io/iptvnator';
+
+export const WEBSITE_URL = 'https://github.com/yush444/StreamDock';
 
 /**
  * Telegram truncates nothing — it rejects messages over 4096 characters, so
@@ -42,7 +42,7 @@ export const REDDIT_TITLE_LIMIT = 300;
  * @returns {string}
  */
 export function buildRedditTitle(version, highlights) {
-    const prefix = `IPTVnator v${version}`;
+    const prefix = `StreamDock v${version}`;
 
     if (highlights.length === 0) {
         return `${prefix} released`;
@@ -84,7 +84,7 @@ function releaseUrl(version) {
 
 /** One blog post per minor version, same rule as the blog scaffold. */
 function blogUrl(version) {
-    return `${WEBSITE_URL}/blog/${releaseSlug(version)}-release-notes/`;
+    return `${WEBSITE_URL}/releases/tag/v${version}`;
 }
 
 /**
@@ -157,7 +157,7 @@ export function renderTelegramPost(notes, { version }) {
         const more = hiddenCount > 0 ? moreLine(hiddenCount) : null;
 
         return [
-            `🎉 IPTVnator v${version} is out!`,
+            `🎉 StreamDock v${version} is out!`,
             lines.join('\n'),
             more,
             footer,

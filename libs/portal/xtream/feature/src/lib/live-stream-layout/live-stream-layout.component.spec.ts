@@ -16,32 +16,33 @@ import {
     liveSidebarStateStorageKey,
     LiveLayoutSidebarStateService,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     FavoritesService,
     XtreamStore,
     XtreamUrlService,
-} from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/xtream/data-access';
 import {
     EpgArchiveDownloadService,
     EpgArchiveCopyService,
     EpgListViewComponent,
     EpgTimelineComponent,
-} from '@iptvnator/ui/epg';
+} from '@streamdock/ui/epg';
 import {
+    PLAYER_PROGRAMME_ACTION,
     type PlaybackFallbackRequest,
     WebPlayerViewComponent,
-} from '@iptvnator/ui/playback';
+} from '@streamdock/ui/playback';
 import {
     EpgItem,
     EpgProgram,
     ResolvedPortalPlayback,
-} from '@iptvnator/shared/interfaces';
-import { GridListComponent } from '@iptvnator/portal/shared/ui';
+} from '@streamdock/shared/interfaces';
+import { GridListComponent } from '@streamdock/portal/shared/ui';
 import { PortalChannelsListComponent } from '../portal-channels-list/portal-channels-list.component';
 import { LiveStreamLayoutComponent } from './live-stream-layout.component';
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
-import { createPlaybackSessionKey } from '@iptvnator/playback/util';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
+import { createPlaybackSessionKey } from '@streamdock/playback/util';
 import { liveHistoryTestCases } from './live-stream-layout-history.spec-data';
 
 import {
@@ -362,22 +363,24 @@ describe('LiveStreamLayoutComponent', () => {
         ).not.toBeNull();
     });
 
-    it('opens Android programme information only from its player button', () => {
+    it('exposes Android programme information to player settings without a video overlay', () => {
         fixture.destroy();
-        const runtime = TestBed.inject(RuntimeCapabilitiesService) as RuntimeCapabilitiesService & { isAndroid: boolean };
-        Object.defineProperty(runtime, 'isAndroid', { value: true, configurable: true });
+        const runtime = TestBed.inject(RuntimeCapabilitiesService) as RuntimeCapabilitiesService & { isMobileShell: boolean };
+        Object.defineProperty(runtime, 'isMobileShell', { value: true, configurable: true });
         localStorage.setItem(LIVE_EPG_PANEL_STATE_STORAGE_KEY, 'expanded');
         fixture = TestBed.createComponent(LiveStreamLayoutComponent);
         component = fixture.componentInstance;
         component.playLive(sampleChannel);
         fixture.detectChanges();
         expect(component.isLiveEpgPanelCollapsed()).toBe(true);
-        const toggle = fixture.nativeElement.querySelector('[data-test-id="mobile-programme-toggle"]') as HTMLButtonElement;
-        expect(toggle).not.toBeNull();
-        toggle.click();
+        expect(fixture.nativeElement.querySelector('[data-test-id="mobile-programme-toggle"]')).toBeNull();
+        const action = fixture.debugElement.injector.get(PLAYER_PROGRAMME_ACTION);
+        expect(action.available()).toBe(true);
+        action.toggle();
         fixture.detectChanges();
         expect(component.isLiveEpgPanelCollapsed()).toBe(false);
-        toggle.click();
+        expect(action.expanded()).toBe(true);
+        action.toggle();
         fixture.detectChanges();
         expect(component.isLiveEpgPanelCollapsed()).toBe(true);
         expect(localStorage.getItem(LIVE_EPG_PANEL_STATE_STORAGE_KEY)).toBe('expanded');

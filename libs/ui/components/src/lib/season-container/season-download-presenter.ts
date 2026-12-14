@@ -12,10 +12,10 @@ import {
     SeasonDownloadCoordinator,
     type EpisodeDownloadCandidate,
     type SeasonEpisodeDownloadAdapter,
-} from '@iptvnator/portal/shared/data-access';
-import { isEpisodeDownloadEligible } from '@iptvnator/portal/shared/util';
-import { XtreamSerieEpisode } from '@iptvnator/shared/interfaces';
-import { DownloadsService, type DownloadItem } from '@iptvnator/services';
+} from '@streamdock/portal/shared/data-access';
+import { isEpisodeDownloadEligible } from '@streamdock/portal/shared/util';
+import { XtreamSerieEpisode } from '@streamdock/shared/interfaces';
+import { DownloadsService, type DownloadItem } from '@streamdock/services';
 
 const EPISODE_DOWNLOAD_ACTIONS = {
     Blocked: 'blocked',

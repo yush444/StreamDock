@@ -30,8 +30,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltip } from '@angular/material/tooltip';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
-import { PlaylistActions } from '@iptvnator/m3u-state';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
+import { PlaylistActions } from '@streamdock/m3u-state';
 import { firstValueFrom } from 'rxjs';
 import {
     createXtreamConnectionTestState,
@@ -40,7 +40,7 @@ import {
     PlaylistStorageBackend,
     RuntimeCapabilitiesService,
     SettingsStore,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     createStalkerMacAddressValidator,
     normalizeStalkerIdentityValue,
@@ -50,12 +50,12 @@ import {
     PlaylistMeta,
     PlaylistMetaUpdate,
     validateEpgSourceReferenceControl,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     normalizeEpgUrls,
     resolvePlaylistEpgSourceState,
-} from '@iptvnator/shared/m3u-utils';
-import { PasswordVisibilityToggleDirective } from '@iptvnator/ui/components/password-visibility-toggle';
+} from '@streamdock/shared/m3u-utils';
+import { PasswordVisibilityToggleDirective } from '@streamdock/ui/components/password-visibility-toggle';
 import {
     hasStalkerConnectionChanged,
     omitStalkerConnection,
@@ -65,13 +65,13 @@ import {
     STALKER_PLAYLIST_CONNECTION_EDITOR,
     STALKER_PLAYLIST_CONNECTION_EDITOR_STATUS,
 } from './stalker-playlist-connection-editor.token';
-import { RevealDetailsDirective } from '@iptvnator/ui/components/reveal-details';
-import { provideFormFieldDefaults } from '@iptvnator/ui/components/form-field-defaults';
+import { RevealDetailsDirective } from '@streamdock/ui/components/reveal-details';
+import { provideFormFieldDefaults } from '@streamdock/ui/components/form-field-defaults';
 import {
     DialogFooterDirective,
     DialogFooterStartDirective,
     DialogShellComponent,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 
 type DesktopFileSaveBridge = Pick<
     typeof window.electron,

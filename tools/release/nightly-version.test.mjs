@@ -171,7 +171,7 @@ describe('applyNightlyPublishChannel', () => {
         const source = JSON.stringify(
             {
                 appId: 'x',
-                publish: [{ provider: 'github', owner: '4gray', repo: 'iptvnator' }],
+                publish: [{ provider: 'github', owner: 'yush444', repo: 'StreamDock' }],
                 mac: { target: ['dmg'] },
             },
             null,
@@ -185,8 +185,8 @@ describe('applyNightlyPublishChannel', () => {
             publish: [
                 {
                     provider: 'github',
-                    owner: '4gray',
-                    repo: 'iptvnator',
+                    owner: 'yush444',
+                    repo: 'StreamDock',
                     channel: 'nightly',
                 },
             ],

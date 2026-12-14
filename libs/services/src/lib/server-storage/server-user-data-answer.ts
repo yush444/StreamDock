@@ -1,7 +1,7 @@
 import type {
     ServerUserStateCurrent,
     ServerUserStateNamespace,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     entryKey,
     type PendingEntry,

@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -49,6 +52,17 @@ public final class MainActivity extends Activity {
     private boolean playbackKeepsScreenOn;
     private boolean activityVisible;
     private LocalStreamServer streamServer;
+    private String nativePlaybackSession;
+    private final BroadcastReceiver nativeProgress = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            try {
+                JSONObject value = new JSONObject(intent.getStringExtra("progress"));
+                if (!value.optString("session").equals(nativePlaybackSession)) return;
+                webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('streamdock-native-progress',{detail:" + value.toString() + "}))", null);
+                if (value.optBoolean("final")) nativePlaybackSession = null;
+            } catch (Exception ignored) { }
+        }
+    };
 
     private void updateScreenAwake() {
         if (activityVisible && playbackKeepsScreenOn)
@@ -77,6 +91,10 @@ public final class MainActivity extends Activity {
         webView = new WebView(this);
         root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
+        IntentFilter progressFilter = new IntentFilter(getPackageName() + ".PLAYBACK_PROGRESS");
+        if (android.os.Build.VERSION.SDK_INT >= 33)
+            registerReceiver(nativeProgress, progressFilter, Context.RECEIVER_NOT_EXPORTED);
+        else registerReceiver(nativeProgress, progressFilter);
         try { streamServer = new LocalStreamServer(CompatNetwork.client()); }
         catch (IOException unavailable) { showConnectionError("[AG] Yerel yayın köprüsü başlatılamadı."); }
 
@@ -183,6 +201,11 @@ public final class MainActivity extends Activity {
 
         @JavascriptInterface public void play(String url, String title,
             String headersJson, String token) {
+            playWithOptions(url, title, headersJson, "{}", token);
+        }
+
+        @JavascriptInterface public void playWithOptions(String url, String title,
+            String headersJson, String optionsJson, String token) {
             if (!bridgeToken.equals(token) || url == null || url.length() > 8192) return;
             Uri uri = Uri.parse(url);
             if (!("http".equalsIgnoreCase(uri.getScheme()) ||
@@ -195,6 +218,17 @@ public final class MainActivity extends Activity {
                 intent.putExtra("url", url);
                 intent.putExtra("title", title == null ? "" : title);
                 intent.putExtra("headers", headersJson == null ? "{}" : headersJson);
+                try {
+                    JSONObject options = new JSONObject(optionsJson == null ? "{}" : optionsJson);
+                    String session = options.optString("session");
+                    if (session.length() <= 100) {
+                        nativePlaybackSession = session;
+                        intent.putExtra("session", session);
+                    }
+                    double start = options.optDouble("startTime", 0);
+                    intent.putExtra("startTime", Double.isFinite(start) ? Math.max(0, start) : 0);
+                    intent.putExtra("isLive", options.optBoolean("isLive", true));
+                } catch (Exception ignored) { }
                 startActivity(intent);
             });
         }
@@ -430,6 +464,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        unregisterReceiver(nativeProgress);
         if (streamServer != null) try { streamServer.close(); } catch (IOException ignored) { }
         if (connectionErrorDialog != null) connectionErrorDialog.dismiss();
         webView.destroy();

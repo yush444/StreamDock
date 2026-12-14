@@ -5,7 +5,7 @@ import {
     Playlist,
     PlaylistMeta,
     PlaylistMetaUpdate,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 export const PlaylistActions = createActionGroup({
     source: 'Playlists',

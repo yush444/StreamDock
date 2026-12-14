@@ -3,12 +3,12 @@ import {
     type SourceDefinition,
     type SourceServerRequest,
     type SourceServerResponse,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     applySourceDefinition,
     sameSource,
     sourceFromPlaylist,
-} from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/shared/interfaces/source-definition';
 import {
     PlaylistWriteConflict,
     type PlaylistDocumentStore,

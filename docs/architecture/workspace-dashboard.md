@@ -35,14 +35,16 @@ Core implementation:
 
 ## Android home
 
-The native Android home puts saved-playlist/add-source cards first, then the
-Continue Watching rail, then Recently Added. It reuses the horizontal poster
-rail (touch scrolling and overflow controls) in portrait and landscape; desktop
-hero, live and discovery sections keep their existing desktop layout.
+The native Android home puts the Sources shortcut, active-playlist search and
+add-source action first, then Continue Watching and Recently Added. Phones
+use a labeled bottom navigation bar in portrait and landscape. Portrait
+opens saved playlists through Sources, while landscape displays them next
+to the add-source action. Continue Watching uses wide cards, and
+Recently Added uses poster cards. Both rows scroll horizontally.
 Continue Watching requires a positive stored playback position on Android and
 uses the existing completion/series-next-up rules, excluding live and
-zero-progress history. Both content rails retain their visibility settings and
-hide when empty. Recently Added combines Xtream films and series across sources
+zero-progress history. The Continue Watching rail shows a short empty state
+with a saved playlist and the rail enabled. Recently Added combines Xtream films and series across sources
 by provider timestamps; browser-backed runtimes read the selected Xtream data
 source, while SQLite-backed runtimes keep the indexed query.
 
@@ -493,7 +495,7 @@ all, and none inside the hero.
 5. Navigation state + deep-link targets come from the existing
    `getRecentItemLink()` / `getGlobalFavoriteLink()` / `getPlaylistLink()`
    helpers on `DashboardDataService` and reuse the workspace navigation
-   helpers in `@iptvnator/portal/shared/util`.
+   helpers in `@streamdock/portal/shared/util`.
 6. Xtream VOD and series detail pages opportunistically backfill
    `content.backdrop_url` when metadata exposes a backdrop, but that write
    must not refresh recently viewed ordering by itself.

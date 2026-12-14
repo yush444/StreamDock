@@ -1,7 +1,10 @@
 package dev.streamdock.player;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -25,6 +28,30 @@ import java.util.concurrent.TimeUnit;
 public final class PlayerActivity extends Activity {
     private ExoPlayer player;
     private PlayerView playerView;
+    private boolean resumeAfterStop;
+    private final Handler progressHandler = new Handler(Looper.getMainLooper());
+    private final Runnable reportProgress = new Runnable() {
+        @Override public void run() {
+            publishProgress(false);
+            progressHandler.postDelayed(this, 5000);
+        }
+    };
+
+    private void publishProgress(boolean last) {
+        if (player == null || getIntent().getBooleanExtra("isLive", true) ||
+            player.getDuration() <= 0 || player.getCurrentPosition() <= 0) return;
+        try {
+            JSONObject value = new JSONObject();
+            value.put("session", getIntent().getStringExtra("session"));
+            value.put("url", getIntent().getStringExtra("url"));
+            value.put("currentTime", player.getCurrentPosition() / 1000.0);
+            value.put("duration", player.getDuration() / 1000.0);
+            value.put("playing", player.isPlaying());
+            value.put("final", last);
+            sendBroadcast(new Intent(getPackageName() + ".PLAYBACK_PROGRESS")
+                .setPackage(getPackageName()).putExtra("progress", value.toString()));
+        } catch (Exception ignored) { }
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -69,9 +96,13 @@ public final class PlayerActivity extends Activity {
         String path = android.net.Uri.parse(url).getPath();
         if (path != null && path.toLowerCase().endsWith(".m3u8"))
             item.setMimeType(MimeTypes.APPLICATION_M3U8);
-        player.setMediaItem(item.build());
+        long startMs = state != null ? state.getLong("position", 0) :
+            (long) (getIntent().getDoubleExtra("startTime", 0) * 1000);
+        if (getIntent().getBooleanExtra("isLive", true)) player.setMediaItem(item.build());
+        else player.setMediaItem(item.build(), Math.max(0, startMs));
         player.prepare();
         player.play();
+        progressHandler.postDelayed(reportProgress, 1000);
     }
 
     static Map<String, String> readHeaders(String raw) {
@@ -93,11 +124,33 @@ public final class PlayerActivity extends Activity {
     }
 
     @Override protected void onStop() {
+        progressHandler.removeCallbacks(reportProgress);
+        publishProgress(isFinishing());
         if (playerView != null) playerView.setKeepScreenOn(false);
         if (player != null) {
-            player.release();
-            player = null;
+            resumeAfterStop = player.getPlayWhenReady();
+            player.pause();
         }
         super.onStop();
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (player != null) {
+            if (resumeAfterStop) player.play();
+            progressHandler.removeCallbacks(reportProgress);
+            progressHandler.postDelayed(reportProgress, 1000);
+        }
+    }
+
+    @Override protected void onDestroy() {
+        progressHandler.removeCallbacks(reportProgress);
+        if (player != null) { player.release(); player = null; }
+        super.onDestroy();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        if (player != null) state.putLong("position", player.getCurrentPosition());
+        super.onSaveInstanceState(state);
     }
 }

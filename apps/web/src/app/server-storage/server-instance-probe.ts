@@ -1,6 +1,6 @@
-import { RuntimeCapabilitiesService, takeSlowStart } from '@iptvnator/services';
-import type { ServerInstanceInfo } from '@iptvnator/shared/interfaces';
-import type { IptvnatorRuntimeConfig } from '../services/runtime-config';
+import { RuntimeCapabilitiesService, takeSlowStart } from '@streamdock/services';
+import type { ServerInstanceInfo } from '@streamdock/shared/interfaces';
+import type { StreamDockRuntimeConfig } from '../services/runtime-config';
 
 const PROBE_TIMEOUT_MS = 2_500;
 /** After a reload for a server that answered later: as long as requests. */
@@ -18,7 +18,7 @@ export type ServerInstanceProbe =
     | { readonly kind: 'server'; readonly instance: ServerInstanceInfo };
 
 export interface ServerInstanceProbeOptions {
-    readonly runtimeConfig?: IptvnatorRuntimeConfig;
+    readonly runtimeConfig?: StreamDockRuntimeConfig;
     readonly isElectron?: boolean;
     readonly fetchFn?: typeof fetch;
 }
@@ -32,7 +32,7 @@ export async function probeServerInstance(
     options: ServerInstanceProbeOptions = {}
 ): Promise<ServerInstanceProbe> {
     const runtimeConfig =
-        options.runtimeConfig ?? globalThis.window?.__IPTVNATOR_CONFIG__;
+        options.runtimeConfig ?? globalThis.window?.__STREAMDOCK_CONFIG__;
     // The capability service has no dependencies, so it works before
     // bootstrap and keeps one definition of the desktop runtime.
     const isElectron =

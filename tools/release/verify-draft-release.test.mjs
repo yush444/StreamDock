@@ -153,7 +153,7 @@ describe('parseVerifyArguments', () => {
         assert.deepEqual(parseVerifyArguments([]), {
             version: null,
             wait: true,
-            repo: '4gray/iptvnator',
+            repo: 'yush444/StreamDock',
         });
     });
 
@@ -189,7 +189,7 @@ describe('parseVerifyArguments', () => {
 });
 
 describe('runVerification', () => {
-    const options = { version: '0.24.0', wait: true, repo: '4gray/iptvnator' };
+    const options = { version: '0.24.0', wait: true, repo: 'yush444/StreamDock' };
 
     it('passes a complete draft and points at the manual next steps', async () => {
         const result = await runVerification(options, io());
@@ -286,7 +286,7 @@ describe('runVerification', () => {
             })
         );
 
-        assert.deepEqual(watched, [{ repo: '4gray/iptvnator', runId: 7 }]);
+        assert.deepEqual(watched, [{ repo: 'yush444/StreamDock', runId: 7 }]);
         assert.equal(result.exitCode, 0);
     });
 

@@ -2,16 +2,16 @@ import {
     PlaylistUpdateState,
     type Playlist,
     type SourceDefinition,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     applySourceDefinition,
     sourceFromPlaylist,
     sameSource,
-} from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/shared/interfaces/source-definition';
 import {
     createPlaylistObject,
     resolvePlaylistEpgSourceState,
-} from '@iptvnator/shared/m3u-utils';
+} from '@streamdock/shared/m3u-utils';
 import type { DataService } from '../data.service';
 
 export async function materializeSource(

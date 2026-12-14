@@ -31,7 +31,7 @@ The canonical renderer bridge type is
 
 Keep these surfaces in sync when adding or changing a preload method:
 
-1. `ElectronBridgeApi` in `@iptvnator/shared/interfaces`
+1. `ElectronBridgeApi` in `@streamdock/shared/interfaces`
 2. `apps/electron-backend/src/app/api/main.preload.ts`
 3. the owning `ipcMain.handle(...)` event module
 4. renderer capability checks or runtime bridge services that consume the method
@@ -286,7 +286,7 @@ certificates when the host-scoped UI path is not available.
 Settings, portal requests/responses, IPC trace payloads, and remote-request
 errors can contain provider credentials. Code at those boundaries must pass
 structured values through `redactSensitiveData` from
-`@iptvnator/shared/logging`, or through the portal `createLogger`/portal-debug
+`@streamdock/shared/logging`, or through the portal `createLogger`/portal-debug
 helpers that apply it. Do not send a raw settings object, request params,
 response, or `Error` directly to `console.*`.
 

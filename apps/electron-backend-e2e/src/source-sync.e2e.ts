@@ -13,7 +13,7 @@ import {
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createServer } from 'node:http';
-import type { SourceServerRequest } from '@iptvnator/shared/interfaces';
+import type { SourceServerRequest } from '@streamdock/shared/interfaces';
 import {
     closeElectronApp,
     launchElectronApp,
@@ -62,7 +62,7 @@ async function browserClient(page: Page, apiUrl: string, token = '') {
     await page.route('**/assets/app-config.js', (route) =>
         route.fulfill({
             contentType: 'application/javascript',
-            body: `window.__IPTVNATOR_CONFIG__ = ${JSON.stringify({ BACKEND_URL: apiUrl })};`,
+            body: `window.__STREAMDOCK_CONFIG__ = ${JSON.stringify({ BACKEND_URL: apiUrl })};`,
         })
     );
     if (token) {
@@ -542,7 +542,7 @@ test('authenticates the PWA and retains its isolated source cache while NAS is o
         await page.route('**/assets/app-config.js', (route) =>
             route.fulfill({
                 contentType: 'application/javascript',
-                body: `window.__IPTVNATOR_CONFIG__ = ${JSON.stringify({ BACKEND_URL: server.apiUrl })};`,
+                body: `window.__STREAMDOCK_CONFIG__ = ${JSON.stringify({ BACKEND_URL: server.apiUrl })};`,
             })
         );
         await page.goto(`${frontendUrl}/workspace/sources`);
@@ -745,7 +745,7 @@ test('imports original browser sources once and returns to the preserved local l
         await page.route('**/assets/app-config.js', (route) =>
             route.fulfill({
                 contentType: 'application/javascript',
-                body: 'window.__IPTVNATOR_CONFIG__ = {};',
+                body: 'window.__STREAMDOCK_CONFIG__ = {};',
             })
         );
         await page.goto(`${frontendUrl}/workspace/sources`);

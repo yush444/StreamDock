@@ -2,21 +2,53 @@
     data-test-id="android-home-sources"
     aria-labelledby="android-home-sources-heading"
 >
-    <img
-        class="streamdock-wordmark home-brand"
-        src="assets/brand/streamdock-wordmark-horizontal-transparent.png"
-        alt="StreamDock"
-    />
-    <h2 id="android-home-sources-heading">
+    <h2 id="android-home-sources-heading" class="visually-hidden">
         {{ 'WORKSPACE.SHELL.RAIL_SOURCES' | translate }}
     </h2>
+    <div class="home-top">
+        <img
+            class="streamdock-wordmark home-brand"
+            src="assets/brand/streamdock-wordmark-horizontal-transparent.png"
+            alt="StreamDock"
+        />
+        <a
+            routerLink="/workspace/sources"
+            class="home-sources-link"
+            data-test-id="android-home-manage-sources"
+        >
+            <mat-icon aria-hidden="true">layers</mat-icon>
+            {{ 'WORKSPACE.SHELL.RAIL_SOURCES' | translate }}
+        </a>
+    </div>
+    <form
+        class="home-search"
+        role="search"
+        (submit)="search($event, homeSearch.value)"
+    >
+        <input
+            #homeSearch
+            type="search"
+            [attr.aria-label]="
+                'WORKSPACE.SHELL.HOME_SEARCH_PLACEHOLDER' | translate
+            "
+            [placeholder]="
+                'WORKSPACE.SHELL.HOME_SEARCH_PLACEHOLDER' | translate
+            "
+        />
+        <button
+            type="submit"
+            [attr.aria-label]="'WORKSPACE.SHELL.RAIL_GLOBAL_SEARCH' | translate"
+        >
+            <mat-icon aria-hidden="true">search</mat-icon>
+        </button>
+    </form>
     <div class="home-sources-grid">
         @for (source of data.playlists(); track source._id) {
             <a
-                class="home-source-card"
+                class="home-source-card home-source-card--saved"
                 [routerLink]="data.getPlaylistLink(source)"
             >
-                <app-source-tile [playlist]="source" size="lg" />
+                <app-source-tile [playlist]="source" size="sm" />
                 <span class="home-source-card__text">
                     <span class="home-source-card__title">{{
                         source.title ||

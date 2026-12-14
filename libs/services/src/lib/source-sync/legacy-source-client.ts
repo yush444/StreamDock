@@ -1,4 +1,4 @@
-import { SERVER_USER_STATE_NAMESPACES } from '@iptvnator/shared/interfaces';
+import { SERVER_USER_STATE_NAMESPACES } from '@streamdock/shared/interfaces';
 
 /** Presence on this device, not a server read, establishes an upgrading client. */
 export function wasLegacySourceClient(instanceId: string): boolean {

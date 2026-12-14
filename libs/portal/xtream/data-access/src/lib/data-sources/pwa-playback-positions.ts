@@ -1,4 +1,4 @@
-import type { PlaybackPositionData } from '@iptvnator/shared/interfaces';
+import type { PlaybackPositionData } from '@streamdock/shared/interfaces';
 
 type Positions = Record<string, PlaybackPositionData[]>;
 

@@ -1,6 +1,6 @@
 import type BetterSqlite3 from 'better-sqlite3';
-import * as schema from '@iptvnator/shared/database/schema';
-import { getIptvnatorDatabasePath } from '@iptvnator/shared/database/path-utils';
+import * as schema from '@streamdock/shared/database/schema';
+import { getStreamDockDatabasePath } from '@streamdock/shared/database/path-utils';
 import { parentPort, workerData } from 'worker_threads';
 import type { AppDatabase } from '../database/database.types';
 import {
@@ -85,7 +85,7 @@ export async function getWorkerDatabase(): Promise<AppDatabase> {
         return db;
     }
 
-    const filePath = getIptvnatorDatabasePath();
+    const filePath = getStreamDockDatabasePath();
     sqlite = new Database(filePath, {
         verbose: isSqlTraceEnabled()
             ? (sql: string) => traceSqlStatement('sql-worker', sql)

@@ -1,8 +1,8 @@
 import {
     isExpectedPortalHttpStatus,
     PortalRequestFailure,
-} from '@iptvnator/shared/interfaces';
-import { redactSensitiveData } from '@iptvnator/shared/logging';
+} from '@streamdock/shared/interfaces';
+import { redactSensitiveData } from '@streamdock/shared/logging';
 import { isRendererApiTraceEnabled, trace } from '../services/debug-trace';
 import { formatPortalRequestError } from './portal-request-error.util';
 

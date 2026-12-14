@@ -16,9 +16,9 @@ import {
     createLogger,
     getSeriesQuickStartAction,
     inlineProgressPosition,
-} from '@iptvnator/portal/shared/util';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
-import { PlaybackPositionRuntimeBridgeService } from '@iptvnator/services';
+} from '@streamdock/portal/shared/util';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
+import { PlaybackPositionRuntimeBridgeService } from '@streamdock/services';
 import {
     ExternalPlayerName,
     ExternalPlayerSession,
@@ -26,18 +26,18 @@ import {
     ResolvedPortalPlayback,
     XtreamSerieDetails,
     XtreamSerieEpisode,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     SeasonContainerPlaybackToggleRequest,
     SeasonContainerSeriesPlaybackToggleRequest,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 import {
     getSeriesEpisodeMetadata,
     getSeriesPlaybackNavigation,
     inlineSeriesEpisodeState,
     type PlaybackFallbackRequest,
     type SeriesPlaybackEpisodeState,
-} from '@iptvnator/ui/playback';
+} from '@streamdock/ui/playback';
 import {
     injectXtreamRecentHistory,
     xtreamPlayedDetail,
@@ -298,10 +298,11 @@ export class SerialDetailsPlaybackService {
     handleInlineTimeUpdate(event: {
         currentTime: number;
         duration: number;
+        final?: boolean;
     }): void {
         const playback = this.inlinePlayback();
         const now = Date.now();
-        if (!playback?.contentInfo || now - this.lastSaveTime <= 15000) return;
+        if (!playback?.contentInfo || (!event.final && now - this.lastSaveTime <= 15000)) return;
         this.lastSaveTime = now;
         const position = inlineProgressPosition(playback.contentInfo, event);
         void this.savePosition(playback.contentInfo.playlistId, position);

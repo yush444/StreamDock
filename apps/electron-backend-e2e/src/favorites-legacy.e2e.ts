@@ -1,4 +1,4 @@
-import type { XtreamPendingRestoreState } from '@iptvnator/shared/interfaces';
+import type { XtreamPendingRestoreState } from '@streamdock/shared/interfaces';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {

@@ -4,7 +4,7 @@ import {
     type SourceServerRequest,
     type SourceServerResponse,
     type ServerInstanceInfo,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 type Send = (
     apiUrl: string,

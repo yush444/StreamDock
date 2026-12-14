@@ -3,7 +3,7 @@ import {
     ElectronBridgeWindowState,
     MACOS_TRAFFIC_LIGHTS_POSITION,
     WINDOW_STATE_CHANGED,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { join, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { rendererAppName, rendererAppPort } from './constants';

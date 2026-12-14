@@ -2,16 +2,20 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { Subject } from 'rxjs';
-import { PlaylistContextFacade } from '@iptvnator/playlist/shared/util';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
 import {
     PortalStatusType,
     XtreamContentInitBlockReason,
     XtreamPlaylistData,
     XtreamStore,
-} from '@iptvnator/portal/xtream/data-access';
-import { SourceActivityService } from '@iptvnator/services';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/xtream/data-access';
+import {
+    SourceActivityService,
+    RuntimeCapabilitiesService,
+} from '@streamdock/services';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { XtreamWorkspaceRouteSession } from './xtream-workspace-route-session.service';
+import { AndroidLiveCategorySession } from './android-live-category-session.service';
 
 const PLAYLIST_ID = 'playlist-1';
 const NEXT_PLAYLIST_ID = 'playlist-2';
@@ -69,6 +73,7 @@ function createDeferred<T>() {
 }
 
 describe('XtreamWorkspaceRouteSession', () => {
+    const runtime = { isMobileShell: false };
     const routerEvents = new Subject<NavigationEnd | NavigationStart>();
     const routeProvider = signal<'xtreams' | null>('xtreams');
     const routePlaylistId = signal<string | null>(PLAYLIST_ID);
@@ -102,6 +107,12 @@ describe('XtreamWorkspaceRouteSession', () => {
     };
 
     const xtreamStore = {
+        getCategoriesBySelectedType: () => [
+            { category_id: 7 },
+            { category_id: 8 },
+        ],
+        selectedContentType,
+        selectedCategoryId,
         currentPlaylist,
         playlistId,
         portalStatus,
@@ -202,6 +213,7 @@ describe('XtreamWorkspaceRouteSession', () => {
     };
 
     beforeEach(async () => {
+        runtime.isMobileShell = false;
         router.url = `/workspace/xtreams/${PLAYLIST_ID}/vod`;
         routeProvider.set('xtreams');
         routePlaylistId.set(PLAYLIST_ID);
@@ -250,6 +262,7 @@ describe('XtreamWorkspaceRouteSession', () => {
 
         await TestBed.configureTestingModule({
             providers: [
+                { provide: RuntimeCapabilitiesService, useValue: runtime },
                 XtreamWorkspaceRouteSession,
                 {
                     provide: PlaylistContextFacade,
@@ -265,6 +278,56 @@ describe('XtreamWorkspaceRouteSession', () => {
                 },
             ],
         });
+    });
+
+    it('returns to the last Android live category within the same app session', async () => {
+        runtime.isMobileShell = true;
+        xtreamStore.checkPortalStatus.mockResolvedValue('active');
+        router.url = `/workspace/xtreams/${PLAYLIST_ID}/live`;
+        TestBed.inject(XtreamWorkspaceRouteSession);
+        await flushEffects();
+        await flushEffects();
+        expect(selectedCategoryId()).toBeNull();
+
+        router.url = `/workspace/xtreams/${PLAYLIST_ID}/live/7`;
+        routerEvents.next(new NavigationEnd(1, router.url, router.url));
+        await flushEffects();
+        await flushEffects();
+        expect(selectedCategoryId()).toBe(7);
+
+        router.url = `/workspace/xtreams/${PLAYLIST_ID}/vod`;
+        routerEvents.next(new NavigationEnd(2, router.url, router.url));
+        await flushEffects();
+        await flushEffects();
+        router.url = `/workspace/xtreams/${PLAYLIST_ID}/live`;
+        routerEvents.next(new NavigationEnd(3, router.url, router.url));
+        await flushEffects();
+        await flushEffects();
+        expect(selectedCategoryId()).toBe(7);
+    });
+
+    it('keeps an explicit Android category deep link ahead of session memory', async () => {
+        runtime.isMobileShell = true;
+        xtreamStore.checkPortalStatus.mockResolvedValue('active');
+        TestBed.inject(AndroidLiveCategorySession).remember(PLAYLIST_ID, 7);
+        router.url = `/workspace/xtreams/${PLAYLIST_ID}/live/8`;
+        TestBed.inject(XtreamWorkspaceRouteSession);
+        await flushEffects();
+        expect(selectedCategoryId()).toBe(8);
+    });
+
+    it('falls back to categories when a remembered Android category is no longer visible', async () => {
+        runtime.isMobileShell = true;
+        xtreamStore.checkPortalStatus.mockResolvedValue('active');
+        TestBed.inject(AndroidLiveCategorySession).remember(PLAYLIST_ID, 55);
+        router.url = `/workspace/xtreams/${PLAYLIST_ID}/live`;
+        TestBed.inject(XtreamWorkspaceRouteSession);
+        await flushEffects();
+        await flushEffects();
+        expect(selectedCategoryId()).toBeNull();
+        expect(
+            TestBed.inject(AndroidLiveCategorySession).categoryFor(PLAYLIST_ID)
+        ).toBeNull();
     });
 
     it('initializes content for active import-driven routes', async () => {

@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
 import {
     XtreamApiService,
     XtreamUrlService,
-} from '@iptvnator/portal/xtream/data-access';
-import { StalkerSessionService } from '@iptvnator/portal/stalker/data-access';
-import { UnifiedCollectionItem } from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/xtream/data-access';
+import { StalkerSessionService } from '@streamdock/portal/stalker/data-access';
+import { UnifiedCollectionItem } from '@streamdock/portal/shared/util';
 import {
     DataService,
     PlaylistsService,
     SettingsStore,
-} from '@iptvnator/services';
-import { Playlist } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import { Playlist } from '@streamdock/shared/interfaces';
 import { of } from 'rxjs';
 import { StreamResolverService } from './stream-resolver.service';
 

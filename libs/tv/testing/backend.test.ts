@@ -5,7 +5,7 @@ import {
     checkBackend,
     discoveryCandidates,
     identifyBackend,
-} from '@iptvnator/tv/data-access';
+} from '@streamdock/tv/data-access';
 test('discovery stays in the actual private /24 or smaller subnet and never scans a public or unknown network', () => {
     const subnet = discoveryCandidates({
         ipAddress: '192.168.1.130',

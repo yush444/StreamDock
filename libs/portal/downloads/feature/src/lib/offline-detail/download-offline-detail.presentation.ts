@@ -1,9 +1,9 @@
-import type { DownloadItem } from '@iptvnator/services';
+import type { DownloadItem } from '@streamdock/services';
 import type {
     DownloadMetadataPerson,
     DownloadMetadataSnapshot,
     TmdbEnrichedCastMember,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type {
     DeepReadonly,
     DownloadOfflineDetail,

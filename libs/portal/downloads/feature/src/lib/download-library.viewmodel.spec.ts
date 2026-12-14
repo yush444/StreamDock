@@ -1,4 +1,4 @@
-import type { DownloadItem } from '@iptvnator/services';
+import type { DownloadItem } from '@streamdock/services';
 import {
     buildDownloadLibrary,
     compareDownloadIds,

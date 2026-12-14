@@ -1,7 +1,7 @@
 import type {
     PortalProvider,
     PortalRailSection,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 
 export type WorkspaceShellPageKind =
     | 'dashboard'

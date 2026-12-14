@@ -10,15 +10,15 @@ import { TranslateModule } from '@ngx-translate/core';
 import {
     PlaybackDiagnosticCode,
     PlaybackDiagnosticSource,
-} from '@iptvnator/playback/util';
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
-import { PlaybackHistoryGate } from '@iptvnator/playback/data-access';
+} from '@streamdock/playback/util';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
+import { PlaybackHistoryGate } from '@streamdock/playback/data-access';
 import {
     STORE_KEY,
     VideoPlayer,
     type ExternalPlayerSession,
-} from '@iptvnator/shared/interfaces';
-import { PORTAL_EXTERNAL_PLAYBACK } from '@iptvnator/portal/shared/util';
+} from '@streamdock/shared/interfaces';
+import { PORTAL_EXTERNAL_PLAYBACK } from '@streamdock/portal/shared/util';
 import { of } from 'rxjs';
 import {
     StubArtPlayerComponent,
@@ -90,7 +90,8 @@ describe('WebPlayerViewComponent playback history', () => {
         })
             .overrideComponent(WebPlayerViewComponent, {
                 set: {
-                    imports: [                        StubArtPlayerComponent,
+                    imports: [
+                        StubArtPlayerComponent,
                         StubEmbeddedMpvPlayerComponent,
                         StubFullscreenChannelPanelComponent,
                         StubHtmlVideoPlayerComponent,
@@ -121,6 +122,42 @@ describe('WebPlayerViewComponent playback history', () => {
 
         playTo(2);
         expect(commit).toHaveBeenCalledTimes(1);
+    });
+
+    it('rewinds an Android resume once and protects the saved point until the lead-in has played', async () => {
+        Object.defineProperty(
+            TestBed.inject(RuntimeCapabilitiesService),
+            'isMobileShell',
+            { value: true }
+        );
+        fixture.componentRef.setInput('startTime', 120);
+        fixture.componentRef.setInput('playback', {
+            streamUrl: 'https://example.com/movie.mp4',
+            title: 'Movie',
+            startTime: 120,
+            contentInfo: {
+                playlistId: 'p1',
+                contentXtreamId: 42,
+                contentType: 'vod',
+            },
+        });
+        fixture.componentRef.setInput('playbackSessionKey', 'vod:p1:42');
+        await render();
+        expect(fixture.componentInstance.effectiveStartTime()).toBe(115);
+        const saved = jest.fn();
+        fixture.componentInstance.timeUpdate.subscribe(saved);
+        vjs().timeUpdate.emit({ currentTime: 115, duration: 600 });
+        vjs().timeUpdate.emit({ currentTime: 119, duration: 600, final: true });
+        expect(saved).not.toHaveBeenCalled();
+        expect(fixture.componentInstance.effectiveStartTime()).toBe(115);
+        vjs().timeUpdate.emit({ currentTime: 120, duration: 600 });
+        expect(saved).toHaveBeenCalledTimes(1);
+        expect(fixture.componentInstance.effectiveStartTime()).toBe(120);
+        // Once the initial seek settled, a user's deliberate backward seek is valid.
+        vjs().timeUpdate.emit({ currentTime: 80, duration: 600 });
+        expect(saved).toHaveBeenLastCalledWith(
+            expect.objectContaining({ currentTime: 80 })
+        );
     });
 
     it('confirms by stream URL for writers that only know the link', () => {

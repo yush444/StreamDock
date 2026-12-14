@@ -7,12 +7,12 @@ import {
     signal,
     untracked,
 } from '@angular/core';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
 import {
     CrossPortalSimilarItem,
     CrossPortalSimilarService,
-} from '@iptvnator/services';
-import { normalizeTitleKeys } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import { normalizeTitleKeys } from '@streamdock/shared/interfaces';
 import {
     SimilarCatalogItem,
     matchRecommendationsToCatalog,

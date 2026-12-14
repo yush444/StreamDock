@@ -9,7 +9,7 @@ import {
     XTREAM_PRELOAD_PERFORMANCE_METHOD,
     XTREAM_PRELOAD_PERFORMANCE_SCHEMA_VERSION,
     XtreamCodeActions,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 import {
     DATABASE_REQUEST_IDENTITY_CAPTURE_STATE_KEY,

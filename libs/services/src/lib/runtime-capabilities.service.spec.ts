@@ -1,6 +1,21 @@
 import { RuntimeCapabilitiesService } from './runtime-capabilities.service';
 
 describe('RuntimeCapabilitiesService', () => {
+    it('uses mobile navigation on iOS without exposing Android playback', () => {
+        const ios = window as Window & { webkit?: unknown };
+        const previous = ios.webkit;
+        try {
+            ios.webkit = { messageHandlers: { streamDock: { postMessage: jest.fn() } } };
+            const runtime = new RuntimeCapabilitiesService();
+            expect(runtime.isMobileShell).toBe(true);
+            expect(runtime.isAndroid).toBe(false);
+            ios.webkit = { messageHandlers: {} };
+            expect(runtime.isMobileShell).toBe(false);
+        } finally {
+            if (previous === undefined) delete ios.webkit;
+            else ios.webkit = previous;
+        }
+    });
     it('identifies the Android playback bridge without treating a browser as native', () => {
         const android = window as Window & { AndroidBridge?: { play?: unknown } };
         const previous = android.AndroidBridge;

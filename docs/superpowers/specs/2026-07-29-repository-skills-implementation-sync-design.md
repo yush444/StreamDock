@@ -169,14 +169,14 @@ Descriptions will begin with `Use when...` and contain triggers only.
 
 ### Nx
 
-`iptvnator-nx-architecture` will add the current app/tool shape, the complete
+`streamdock-nx-architecture` will add the current app/tool shape, the complete
 type-direction summary, domain-boundary awareness, path/tag exceptions,
 buildable-package naming, target-aware validation discovery, max-lines policy,
 and quoted lint-glob guardrail.
 
 ### SQLite worker
 
-`iptvnator-sqlite-db-worker` will list the full ownership chain, distinguish
+`streamdock-sqlite-db-worker` will list the full ownership chain, distinguish
 worker-backed heavy operations from intentionally small main-thread handlers,
 name the cancellable-operation allowlist, explain `requestId` versus
 `operationId`, and require worker rebuild plus Electron restart before runtime
@@ -185,7 +185,7 @@ updated at the same time.
 
 ### Theme and UI
 
-`iptvnator-theme-style` and `iptvnator-ui-design` will use `--app-*` tokens as
+`streamdock-theme-style` and `streamdock-ui-design` will use `--app-*` tokens as
 the application-surface and selection contract. Material component mixins and
 component tokens remain valid for Material components. A `--mat-sys-*`
 reference outside that boundary must be verified as emitted and have a real

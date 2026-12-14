@@ -3,6 +3,7 @@ export * from './player-stream-stats.model';
 export * from './player-controls-defaults';
 export * from './subtitle-style';
 export * from './player-controls.component';
+export * from './player-programme-action';
 export * from './controls-menu-state';
 export * from './controls-subtitle-settings';
 export * from './controls-chrome-interactions';

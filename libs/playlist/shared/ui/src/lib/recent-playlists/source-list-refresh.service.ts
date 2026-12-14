@@ -2,8 +2,8 @@ import { Injectable, inject, signal } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { PlaylistActions } from '@iptvnator/m3u-state';
-import { createLogger } from '@iptvnator/portal/shared/util';
+import { PlaylistActions } from '@streamdock/m3u-state';
+import { createLogger } from '@streamdock/portal/shared/util';
 import {
     DatabaseService,
     DataService,
@@ -12,12 +12,12 @@ import {
     PlaylistRefreshService,
     RuntimeCapabilitiesService,
     SourceActivityService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     PLAYLIST_UPDATE,
     PlaylistMeta,
     PlaylistRefreshEvent,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     XtreamRefreshFlowService,
     type XtreamRefreshProgressReporter,

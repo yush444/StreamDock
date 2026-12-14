@@ -1,5 +1,5 @@
-import { resolveChannelEpgLookupKey } from '@iptvnator/m3u-state';
-import { Channel } from '@iptvnator/shared/interfaces';
+import { resolveChannelEpgLookupKey } from '@streamdock/m3u-state';
+import { Channel } from '@streamdock/shared/interfaces';
 
 export function resolveChannelLogo(
     channel: Channel | null | undefined,

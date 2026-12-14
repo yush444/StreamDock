@@ -22,20 +22,20 @@ import {
     switchMap,
     tap,
 } from 'rxjs';
-import { EpgService } from '@iptvnator/epg/data-access';
+import { EpgService } from '@streamdock/epg/data-access';
 import {
     epgProviderClockMs,
     isCatalogUnavailable,
     normalizeDashboardRailsSettings,
     type EpgProgram,
     type PortalActivityItem,
-} from '@iptvnator/shared/interfaces';
-import { SettingsStore } from '@iptvnator/services';
-import { normalizeEpgUrls } from '@iptvnator/shared/m3u-utils';
+} from '@streamdock/shared/interfaces';
+import { SettingsStore } from '@streamdock/services';
+import { normalizeEpgUrls } from '@streamdock/shared/m3u-utils';
 import {
     buildDashboardPortalLiveEpgKey,
     DashboardDataService,
-} from '@iptvnator/workspace/dashboard/data-access';
+} from '@streamdock/workspace/dashboard/data-access';
 import type { DashboardRailCard } from './dashboard-rail.component';
 import { DashboardLiveEpgClock } from './dashboard-live-epg-clock';
 import { DashboardPortalLiveEpgPresenter } from './dashboard-portal-live-epg.presenter';

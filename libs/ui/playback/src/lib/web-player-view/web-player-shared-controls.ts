@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { SettingsStore } from '@iptvnator/services';
+import { SettingsStore } from '@streamdock/services';
 import { WEB_PLAYER_SHARED_CONTROLS_ENABLED } from '../player-controls';
 import { androidPlaybackAvailable } from '../android-player-action/android-playback';
 

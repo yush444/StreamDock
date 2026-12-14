@@ -1,7 +1,7 @@
 import type {
     ElectronBridgeFavoriteReorderUpdate,
     XtreamFavoriteRemovalRef,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { migrateAppPlaylists } from '../database/operations/playlist-migration.operations';
 import { readStandaloneSources } from '../database/operations/standalone-sources.operations';
 import {
@@ -15,7 +15,7 @@ import type {
     VodSourcePin,
     XtreamBackupFavoriteItem,
     XtreamBackupRecentlyViewedItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type {
     DbOperationEvent,
     DbWorkerIncomingMessage,

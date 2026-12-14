@@ -4,8 +4,8 @@ import {
     backendUrl,
     checkBackend,
     discoverBackends,
-} from '@iptvnator/tv/data-access';
-import { LatestRequest, UserData } from '@iptvnator/tv/util';
+} from '@streamdock/tv/data-access';
+import { LatestRequest, UserData } from '@streamdock/tv/util';
 export function useBackend(
     data: UserData,
     ready: boolean,

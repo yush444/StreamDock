@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import type { ResolvedPortalPlayback } from '@iptvnator/shared/interfaces';
+import type { ResolvedPortalPlayback } from '@streamdock/shared/interfaces';
 import { createInlinePlaybackPositionWriter } from './inline-playback-position-writer';
 
 function playbackWithInfo(): ResolvedPortalPlayback {
@@ -27,6 +27,20 @@ function setup(initial: ResolvedPortalPlayback | null = playbackWithInfo()) {
 }
 
 describe('createInlinePlaybackPositionWriter', () => {
+    it('flushes the exact native closing position inside the normal throttle window', () => {
+        const { writer, save } = setup();
+        writer.handleTimeUpdate({ currentTime: 120, duration: 600 });
+        writer.handleTimeUpdate({
+            currentTime: 124.7,
+            duration: 600,
+            final: true,
+        });
+        expect(save).toHaveBeenLastCalledWith(
+            'playlist-1',
+            expect.objectContaining({ positionSeconds: 124 })
+        );
+        expect(save).toHaveBeenCalledTimes(2);
+    });
     afterEach(() => {
         jest.useRealTimers();
     });

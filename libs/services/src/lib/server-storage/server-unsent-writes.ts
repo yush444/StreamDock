@@ -2,7 +2,7 @@ import {
     isServerUserStateNamespace,
     SERVER_USER_STATE_NAMESPACES,
     type ServerUserStateNamespace,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type { UserDataStorage } from '../user-data-storage';
 import {
     markUnconfirmed,

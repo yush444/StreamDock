@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { runScenarioWorker } from './epg-scenario-worker';
 import { gzipSync } from 'node:zlib';
-import { getIptvnatorDatabasePath } from '@iptvnator/shared/database/path-utils';
-import { __databaseConnectionTestHooks } from '@iptvnator/shared/database';
+import { getStreamDockDatabasePath } from '@streamdock/shared/database/path-utils';
+import { __databaseConnectionTestHooks } from '@streamdock/shared/database';
 import { EpgDatabase } from '../epg-database';
 
 export type EpgImportScenario =
@@ -50,7 +50,7 @@ export async function runEpgImportScenario(
             throw new Error('Missing test server address');
         source = `http://127.0.0.1:${address.port}/guide.xml`;
     }
-    const sqlite = new Database(getIptvnatorDatabasePath());
+    const sqlite = new Database(getStreamDockDatabasePath());
     sqlite.pragma('journal_mode = WAL');
     const statements = __databaseConnectionTestHooks.createTableStatements;
     for (const sql of statements) {

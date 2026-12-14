@@ -6,9 +6,9 @@ import {
     XtreamContentInitBlockReason,
     XtreamPlaylistData,
     XtreamStore,
-} from '@iptvnator/portal/xtream/data-access';
-import { DataService } from '@iptvnator/services';
-import { CONNECTIVITY_GUARD_RESET } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/xtream/data-access';
+import { DataService } from '@streamdock/services';
+import { CONNECTIVITY_GUARD_RESET } from '@streamdock/shared/interfaces';
 import { XtreamCachedOfflineNoticeComponent } from './xtream-cached-offline-notice.component';
 
 describe('Xtream cached catalog status strip', () => {

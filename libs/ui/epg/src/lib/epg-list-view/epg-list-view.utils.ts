@@ -1,4 +1,4 @@
-import { EpgProgram } from '@iptvnator/shared/interfaces';
+import { EpgProgram } from '@streamdock/shared/interfaces';
 import { addDays } from 'date-fns';
 import { parseEpgDateKey } from '../epg-date';
 import {

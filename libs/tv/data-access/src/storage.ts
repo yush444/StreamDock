@@ -1,4 +1,4 @@
-import { initialData, hydrateUserData, UserData } from '@iptvnator/tv/util';
+import { initialData, hydrateUserData, UserData } from '@streamdock/tv/util';
 const DATABASE = 'iptvnator-tv-user-data';
 const VERSION = 1;
 export class UserDataStorage {

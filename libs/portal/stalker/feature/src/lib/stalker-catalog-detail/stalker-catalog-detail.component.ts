@@ -21,7 +21,7 @@ import {
     createLogger,
     createPendingPlaybackStart,
     resolveStalkerBackNavigation,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     createPortalFavoritesResource,
     createRefreshTrigger,
@@ -30,19 +30,19 @@ import {
     normalizeStalkerEntityId,
     StalkerSelectedVodItem,
     toggleStalkerVodFavorite,
-} from '@iptvnator/portal/stalker/data-access';
-import { VodDetailsComponent } from '@iptvnator/ui/playback';
+} from '@streamdock/portal/stalker/data-access';
+import { VodDetailsComponent } from '@streamdock/ui/playback';
 import {
     DownloadsService,
     PlaybackPositionRuntimeBridgeService,
     PlaylistsService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     ResolvedPortalPlayback,
     StalkerVodDetails,
     VodDetailsItem,
     createStalkerVodItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { StalkerCatalogFacadeService } from '../stalker-catalog-facade.service';
 import { StalkerSeriesViewComponent } from '../stalker-series-view/stalker-series-view.component';
 
@@ -54,7 +54,7 @@ import {
     createStalkerVodDetailActions,
     beginTrackedExternalLaunch,
 } from '../stalker-vod-detail-actions';
-import { createPlaybackSessionKey } from '@iptvnator/playback/util';
+import { createPlaybackSessionKey } from '@streamdock/playback/util';
 
 @Component({
     selector: 'app-stalker-catalog-detail',

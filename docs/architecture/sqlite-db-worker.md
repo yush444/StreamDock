@@ -94,7 +94,7 @@ small:
 
 Worker operations use the shared table contract in
 `libs/shared/database/src/lib/schema.ts`, imported by worker code through
-`@iptvnator/shared/database/schema`.
+`@streamdock/shared/database/schema`.
 
 ## Worker Architecture
 
@@ -854,8 +854,8 @@ renderer can actually paint the loading state instead of freezing.
 
 The worker build also aliases:
 
-1. `@iptvnator/shared/database/schema`
-2. `@iptvnator/shared/database/path-utils`
+1. `@streamdock/shared/database/schema`
+2. `@streamdock/shared/database/path-utils`
 
 These aliases avoid importing the shared database barrel from inside the worker,
 which would otherwise pull in runtime code that assumes the main Electron

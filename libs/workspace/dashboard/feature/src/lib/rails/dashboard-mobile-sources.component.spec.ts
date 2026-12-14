@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { signal } from '@angular/core';
-import { DashboardDataService } from '@iptvnator/workspace/dashboard/data-access';
-import { WORKSPACE_SHELL_ACTIONS } from '@iptvnator/workspace/shell/util';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
+import { DashboardDataService } from '@streamdock/workspace/dashboard/data-access';
+import { WORKSPACE_SHELL_ACTIONS } from '@streamdock/workspace/shell/util';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { DashboardMobileSourcesComponent } from './dashboard-mobile-sources.component';
 
 describe('DashboardMobileSourcesComponent', () => {
@@ -22,6 +23,10 @@ describe('DashboardMobileSourcesComponent', () => {
             ],
             providers: [
                 provideRouter([]),
+                {
+                    provide: PlaylistContextFacade,
+                    useValue: { activePlaylist: () => undefined },
+                },
                 {
                     provide: DashboardDataService,
                     useValue: {
@@ -46,7 +51,9 @@ describe('DashboardMobileSourcesComponent', () => {
 
     it('always offers adding a source, including an empty first launch', () => {
         fixture.detectChanges();
-        expect(fixture.nativeElement.querySelectorAll('a').length).toBe(0);
+        expect(
+            fixture.nativeElement.querySelectorAll('.home-source-card--saved')
+        ).toHaveLength(0);
         fixture.nativeElement
             .querySelector('[data-test-id="android-home-add-source"]')
             .click();
@@ -70,7 +77,7 @@ describe('DashboardMobileSourcesComponent', () => {
         ] as PlaylistMeta[]);
         fixture.detectChanges();
         const links = fixture.nativeElement.querySelectorAll(
-            'a'
+            '.home-source-card--saved'
         ) as NodeListOf<HTMLAnchorElement>;
         expect(links.length).toBe(2);
         expect(links[0].getAttribute('href')).toBe(
@@ -83,7 +90,32 @@ describe('DashboardMobileSourcesComponent', () => {
         );
         sources.set([]);
         fixture.detectChanges();
-        expect(fixture.nativeElement.querySelectorAll('a').length).toBe(0);
+        expect(
+            fixture.nativeElement.querySelectorAll('.home-source-card--saved')
+        ).toHaveLength(0);
         expect(fixture.nativeElement.querySelector('button')).not.toBeNull();
+    });
+
+    it('opens the selected source search with a trimmed query', () => {
+        const activeSource = {
+            _id: 'two',
+            serverUrl: 'https://private.example',
+        } as PlaylistMeta;
+        sources.set([{ _id: 'one' } as PlaylistMeta, activeSource]);
+        jest.spyOn(
+            TestBed.inject(PlaylistContextFacade),
+            'activePlaylist'
+        ).mockReturnValue(activeSource);
+        const navigate = jest
+            .spyOn(TestBed.inject(Router), 'navigate')
+            .mockResolvedValue(true);
+        fixture.detectChanges();
+        const search = fixture.nativeElement.querySelector('input');
+        search.value = ' demo film ';
+        search.form.dispatchEvent(new Event('submit', { cancelable: true }));
+        expect(navigate).toHaveBeenCalledWith(
+            ['/workspace', 'xtreams', 'two', 'search'],
+            { queryParams: { q: 'demo film' } }
+        );
     });
 });

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { SortBy, SortOrder, SortService } from './sort.service';
 
 const playlist = (

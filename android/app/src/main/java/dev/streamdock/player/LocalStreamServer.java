@@ -102,6 +102,9 @@ final class LocalStreamServer implements Closeable {
     private void forward(OutputStream output, HttpUrl target, String method,
         Map<String, String> incoming, StreamSession session) throws Exception {
         boolean responseStarted = false;
+        String originalPath = target.encodedPath().toLowerCase(Locale.ROOT);
+        boolean directTs = target.equals(session.source) && originalPath.endsWith(".ts");
+        boolean playlistRequest = originalPath.endsWith(".m3u8") || originalPath.endsWith(".m3u");
         for (int redirects = 0; redirects <= 10; redirects++) {
             Request.Builder request = new Request.Builder().url(target).method(method, null)
                 .header("Accept-Encoding", "identity");
@@ -136,8 +139,12 @@ final class LocalStreamServer implements Closeable {
                     if (body == null) { send(output, response.code(), mime, new byte[0], extra); return; }
                     String path = target.encodedPath().toLowerCase(Locale.ROOT);
                     String type = mime.toLowerCase(Locale.ROOT);
-                    boolean hls = type.contains("mpegurl") || path.endsWith(".m3u8") || path.endsWith(".m3u");
+                    boolean hls = playlistRequest || type.contains("mpegurl") || path.endsWith(".m3u8") || path.endsWith(".m3u");
                     boolean dash = type.contains("dash+xml") || path.endsWith(".mpd");
+                    if (response.code() == 200 && directTs && invalidTsResponse(response)) {
+                        send(output, 502, "text/plain", new byte[0], Collections.emptyMap());
+                        return;
+                    }
                     if (response.code() == 200 && (hls || dash)) {
                         byte[] manifest = readManifest(body.byteStream());
                         byte[] rewritten = hls ? StreamManifest.hls(manifest, target, session) :
@@ -164,6 +171,17 @@ final class LocalStreamServer implements Closeable {
             } finally { session.calls.remove(call); }
         }
         send(output, 502, "text/plain", "Stream redirect failed".getBytes(StandardCharsets.UTF_8), Collections.emptyMap());
+    }
+
+    // Inspect only a direct TS response, never a segment, key or byte range.
+    // Peeking leaves the stream intact and avoids waiting for the whole live body.
+    private static boolean invalidTsResponse(Response response) throws IOException {
+        byte[] first = response.peekBody(1).bytes();
+        if (first.length == 0) return true;
+        if (first[0] != '<' && first[0] != (byte) 0xef && !Character.isWhitespace(first[0])) return false;
+        String prefix = new String(response.peekBody(64).bytes(), StandardCharsets.UTF_8)
+            .replace("\uFEFF", "").trim().toLowerCase(Locale.ROOT);
+        return prefix.startsWith("<html") || prefix.startsWith("<!doctype html");
     }
 
     private static byte[] readManifest(InputStream stream) throws IOException {

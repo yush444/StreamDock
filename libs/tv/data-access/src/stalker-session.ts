@@ -2,13 +2,13 @@ import {
     StalkerAuthApi,
     buildStalkerEndpointCandidates,
     classifyStalkerProbeResponse,
-} from '@iptvnator/portal/stalker/client';
+} from '@streamdock/portal/stalker/client';
 import {
     isFullStalkerPortalPlaylist,
     isStalkerAuthFailureResponse,
     normalizeStalkerMacAddress,
-} from '@iptvnator/shared/interfaces';
-import { Source } from '@iptvnator/tv/util';
+} from '@streamdock/shared/interfaces';
+import { Source } from '@streamdock/tv/util';
 import { ProviderRequestError, ProviderTransport } from './transport';
 /** One source, one serialized repair. Credentials never leave this configured backend. */
 export class StalkerSession {

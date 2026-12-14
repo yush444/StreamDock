@@ -1,8 +1,8 @@
 import { Injector } from '@angular/core';
 import { Router } from '@angular/router';
-import { StalkerStore } from '@iptvnator/portal/stalker/data-access';
-import { ParentalLockService } from '@iptvnator/services';
-import { toParentalLockStalkerCategoryType } from '@iptvnator/shared/interfaces';
+import { StalkerStore } from '@streamdock/portal/stalker/data-access';
+import { ParentalLockService } from '@streamdock/services';
+import { toParentalLockStalkerCategoryType } from '@streamdock/shared/interfaces';
 import { STALKER_ROUTE } from './parental-lock-enforcement.service';
 
 /**

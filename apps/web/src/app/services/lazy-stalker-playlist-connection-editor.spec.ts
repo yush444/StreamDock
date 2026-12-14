@@ -3,11 +3,11 @@ import { TestBed } from '@angular/core/testing';
 import type {
     StalkerPlaylistConnectionEditor,
     StalkerPlaylistConnectionResult,
-} from '@iptvnator/playlist/shared/ui/stalker-connection-editor';
+} from '@streamdock/playlist/shared/ui/stalker-connection-editor';
 import type {
     PlaylistMeta,
     PlaylistMetaUpdate,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { LazyStalkerPlaylistConnectionEditor } from './lazy-stalker-playlist-connection-editor';
 
 const resolved: StalkerPlaylistConnectionResult = {

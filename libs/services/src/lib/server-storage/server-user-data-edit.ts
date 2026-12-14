@@ -3,7 +3,7 @@ import {
     SERVER_USER_STATE_NAMESPACES,
     type ServerUserStateNamespace,
     type ServerUserStateResponse,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     isViewHistory,
     itemKey,

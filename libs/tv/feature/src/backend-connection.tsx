@@ -1,4 +1,4 @@
-import { TvIcon } from '@iptvnator/tv/ui';
+import { TvIcon } from '@streamdock/tv/ui';
 import { TvModel } from './use-tv';
 import { HomeServer } from './home-server';
 export function BackendConnection({

@@ -1,7 +1,7 @@
 import type {
     DatabaseWorkerPerformancePhase,
     PerformancePhaseEvent,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 import {
     expectedXtreamWorkerRequestInventory,

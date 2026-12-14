@@ -48,7 +48,8 @@
                 [catchupAvailable]="isCatchupAvailable(item)"
                 [catchupDays]="catchupDays(item)"
                 [showFavoriteButton]="true"
-                [showProgramInfoButton]="true"
+                [showProgramInfoButton]="!simplifiedRows()"
+                [programmeSummaryOnly]="simplifiedRows()"
                 [showDetailsContextMenu]="supportsEpgMapping"
                 [isFavorite]="favorites.get(favoriteKeyFor(item)) ?? false"
                 (clicked)="playClicked.emit(item)"
@@ -69,7 +70,11 @@
             <h3 class="empty-state-title">
                 {{ 'CHANNELS.NO_CHANNELS_FOUND' | translate }}
             </h3>
-            @if (searchTermInput()) {
+            @if (favoritesOnly() && !searchTermInput()) {
+                <p class="empty-state-hint">
+                    {{ 'WORKSPACE.GLOBAL_FAVORITES.EMPTY_TITLE' | translate }}
+                </p>
+            } @else if (searchTermInput()) {
                 <p class="empty-state-hint">
                     {{ 'CHANNELS.TRY_DIFFERENT_SEARCH' | translate }}
                 </p>

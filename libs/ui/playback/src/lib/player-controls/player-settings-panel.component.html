@@ -19,6 +19,18 @@
 </div>
 
 <div class="player-settings__body">
+    @if (programme?.available()) {
+        <button
+            type="button"
+            class="player-settings__option player-settings__programme"
+            data-test-id="player-settings-programme"
+            [attr.aria-expanded]="programme!.expanded()"
+            (click)="closeRequested.emit(); programme!.toggle()"
+        >
+            <span>{{ 'EPG.CURRENT_PROGRAM' | translate }}</span>
+            <mat-icon aria-hidden="true">info_outline</mat-icon>
+        </button>
+    }
     @if (engines?.available()) {
         <section
             class="player-settings__group"

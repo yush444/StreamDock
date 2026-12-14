@@ -1,4 +1,4 @@
-import type { EmbeddedMpvSession } from '@iptvnator/shared/interfaces';
+import type { EmbeddedMpvSession } from '@streamdock/shared/interfaces';
 import {
     hasStreamStatsData,
     type PlayerStreamStats,

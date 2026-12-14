@@ -1,13 +1,13 @@
 import {
     PlaylistUpdateState,
     type Playlist,
-} from '@iptvnator/shared/interfaces';
-import { applySourceDefinition } from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/shared/interfaces';
+import { applySourceDefinition } from '@streamdock/shared/interfaces/source-definition';
 import {
     resolvePlaylistEpgSourceState,
     playlistRefreshMatchesSource,
     retainPlaylistRefreshSource,
-} from '@iptvnator/shared/m3u-utils';
+} from '@streamdock/shared/m3u-utils';
 import { inheritSourceRowSnapshot } from './source-sync/source-row-snapshot-context';
 
 /** Refresh owns parsed content; the current row owns connection and device activity. */

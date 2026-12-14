@@ -1,11 +1,11 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
 import {
     CrossPortalSimilarService,
     TmdbEnrichmentService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     injectXtreamDetailNavigation,
     type XtreamDetailNavigation,

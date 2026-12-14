@@ -8,6 +8,7 @@ import {
     effect,
     inject,
     signal,
+    untracked,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -28,25 +29,25 @@ import {
     type SimilarRailItem,
     VodMoreMenuComponent,
     scrollToCastCrewRow,
-} from '@iptvnator/ui/components';
-import { createLogger } from '@iptvnator/portal/shared/util';
+} from '@streamdock/ui/components';
+import { createLogger } from '@streamdock/portal/shared/util';
 import {
     registerContentMetadataBackfill,
     xtreamDetailContentMetadata,
     XtreamStore,
-} from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/xtream/data-access';
 import {
     type PlaybackFallbackRequest,
     PortalInlinePlayerComponent,
-} from '@iptvnator/ui/playback';
-import { DownloadsService, SettingsStore } from '@iptvnator/services';
+} from '@streamdock/ui/playback';
+import { DownloadsService, SettingsStore } from '@streamdock/services';
 import {
     normalizeXtreamVod,
     TmdbEnrichedCastMember,
     XtreamVodDetails,
     XtreamVodInfo,
     type ExternalPlayerName,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { injectXtreamDetailNavigation } from '../xtream-detail-navigation';
 import { VodDetailsPlaybackService } from './vod-details-playback.service';
 import { VodDetailsMultiSourceUiService } from './vod-details-multi-source-ui.service';
@@ -191,6 +192,24 @@ export class VodDetailsRouteComponent implements OnInit, OnDestroy {
      */
 
     constructor() {
+        // Only the explicit home playback handoff may start a movie on entry.
+        // Consume it before launching so history/re-renders cannot replay it.
+        effect(() => {
+            const request = window.history.state?.streamdockResume;
+            const playlistId = this.xtreamStore.currentPlaylist()?.id;
+            const contentId = this.selectedVodId();
+            const item = this.playableVodItem();
+            const position = this.playback.routePlaybackPosition();
+            if (!request || request.playlistId !== playlistId || request.contentId !== contentId ||
+                this.lastInitKey() !== `${playlistId}:${contentId}` ||
+                !item || !this.playback.positionLoaded() || !position ||
+                (position.playlistId != null && position.playlistId !== playlistId) ||
+                position.contentXtreamId !== contentId) return;
+            const state = { ...window.history.state };
+            delete state.streamdockResume;
+            window.history.replaceState(state, '');
+            untracked(() => void this.resumeVod(item));
+        });
         this.downloads.bind({ routeContentId: this.selectedVodId });
 
         this.similar.bind({

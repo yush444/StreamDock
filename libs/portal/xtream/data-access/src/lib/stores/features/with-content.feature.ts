@@ -11,12 +11,12 @@ import {
     XtreamLiveStream,
     XtreamSerieItem,
     XtreamVodStream,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     measureRendererPerformancePhase,
     RENDERER_PERFORMANCE_PHASE,
-} from '@iptvnator/shared/logging';
-import { createLogger } from '@iptvnator/portal/shared/util/logger';
+} from '@streamdock/shared/logging';
+import { createLogger } from '@streamdock/portal/shared/util/logger';
 import {
     DataService,
     DatabaseService,
@@ -26,7 +26,7 @@ import {
     SourceActivityService,
     XtreamPendingRestoreService,
     XtreamImportStatus,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     DbCategoryType,
     XTREAM_DATA_SOURCE,

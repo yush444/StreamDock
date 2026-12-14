@@ -10,21 +10,21 @@ import { NavigationEnd, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
-import { PlaylistContextFacade } from '@iptvnator/playlist/shared/util';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
 import {
     buildPortalRailLinks,
     PortalRailLink,
-} from '@iptvnator/portal/shared/util';
-import { selectAllPlaylistsMeta } from '@iptvnator/m3u-state';
+} from '@streamdock/portal/shared/util';
+import { selectAllPlaylistsMeta } from '@streamdock/m3u-state';
 import {
     injectTranslationTick,
     RuntimeCapabilitiesService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     parseWorkspaceShellRoute,
     WorkspacePortalContext,
     WorkspaceStartupPreferencesService,
-} from '@iptvnator/workspace/shell/util';
+} from '@streamdock/workspace/shell/util';
 import { getProviderFromPlaylist } from './helpers/workspace-shell-route-utils';
 import { translateRailLinks } from './helpers/workspace-shell-search-labels';
 

@@ -15,16 +15,17 @@ import {
     PlaybackDiagnosticCode,
     PlaybackDiagnosticSource,
     type PlaybackDiagnostic,
-} from '@iptvnator/playback/util';
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
+} from '@streamdock/playback/util';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
 import {
     type ExternalPlayerSession,
     STORE_KEY,
     VideoPlayer,
-} from '@iptvnator/shared/interfaces';
-import { PORTAL_EXTERNAL_PLAYBACK } from '@iptvnator/portal/shared/util';
-import { VodSourceRowComponent } from '@iptvnator/ui/components';
+} from '@streamdock/shared/interfaces';
+import { PORTAL_EXTERNAL_PLAYBACK } from '@streamdock/portal/shared/util';
+import { VodSourceRowComponent } from '@streamdock/ui/components';
 import { of } from 'rxjs';
+import { ErrorDetails, ErrorTypes } from 'hls.js';
 import { PlaybackDiagnosticPanelComponent } from '../playback-diagnostic-panel/playback-diagnostic-panel.component';
 import {
     StubArtPlayerComponent,
@@ -123,7 +124,8 @@ describe('WebPlayerViewComponent live format integration', () => {
         })
             .overrideComponent(WebPlayerViewComponent, {
                 set: {
-                    imports: [                        ClipboardModule,
+                    imports: [
+                        ClipboardModule,
                         MatButtonModule,
                         MatIconModule,
                         MatTooltipModule,
@@ -181,6 +183,49 @@ describe('WebPlayerViewComponent live format integration', () => {
         expect(component.visiblePlaybackDiagnostic()).not.toBeNull();
         component.handlePlaybackIssue(networkIssue('videojs'), oldBinding);
         expect(component.activeBinding()).toBe(tsBinding);
+    });
+
+    it('hands off started HTML5 HLS to advertised TS after fatal level parsing, then shows TS failure normally', async () => {
+        fixture.componentRef.setInput(
+            'playerOverride',
+            VideoPlayer.Html5Player
+        );
+        fixture.componentRef.setInput('playback', {
+            streamUrl: 'https://example.com/live.m3u8',
+            title: 'Live',
+            isLive: true,
+            liveAutoTsUrl: 'https://example.com/live.ts',
+        });
+        await render();
+        const player = fixture.debugElement.query(
+            By.directive(StubHtmlVideoPlayerComponent)
+        ).componentInstance as StubHtmlVideoPlayerComponent;
+        player.playbackStarted.emit();
+        player.playbackIssue.emit({
+            ...networkIssue('html5'),
+            source: PlaybackDiagnosticSource.Hls,
+            hls: {
+                engineType: ErrorTypes.NETWORK_ERROR,
+                engineDetails: ErrorDetails.LEVEL_PARSING_ERROR,
+                disposition: 'fatal',
+                stage: 'level',
+                failure: 'network',
+            },
+        });
+        await render();
+        expect(component.resolvedPlayback().streamUrl).toBe(
+            'https://example.com/live.ts'
+        );
+        expect(component.visiblePlaybackDiagnostic()).toBeNull();
+        component.handlePlaybackIssue(
+            { ...networkIssue('html5'), httpStatus: 403 },
+            currentBinding()
+        );
+        await render();
+        expect(component.resolvedPlayback().streamUrl).toBe(
+            'https://example.com/live.ts'
+        );
+        expect(component.visiblePlaybackDiagnostic()).not.toBeNull();
     });
 
     it('uses actual playing output to suppress fallback after playback starts', async () => {

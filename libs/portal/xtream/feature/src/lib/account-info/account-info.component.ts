@@ -13,18 +13,18 @@ import {
     XtreamAccountInfo,
     XtreamApiService,
     XtreamStore,
-} from '@iptvnator/portal/xtream/data-access';
-import { createLogger } from '@iptvnator/portal/shared/util';
-import { DataService, resetHostConnectivityGuard } from '@iptvnator/services';
+} from '@streamdock/portal/xtream/data-access';
+import { createLogger } from '@streamdock/portal/shared/util';
+import { DataService, resetHostConnectivityGuard } from '@streamdock/services';
 import {
     isHostConnectivityFastFailMessage,
     resolveXtreamPortalStatus,
     type XtreamAccountInfoDialogData,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     DialogHeaderEndDirective,
     DialogShellComponent,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 
 type AccountLoadState = 'loading' | 'ready' | 'error';
 

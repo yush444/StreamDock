@@ -1,7 +1,7 @@
 import {
     applyDefaultAutoSelectFamilyAttemptTimeout,
     AUTO_SELECT_FAMILY_ATTEMPT_TIMEOUT_FLAG,
-} from '@iptvnator/shared/host-health';
+} from '@streamdock/shared/host-health';
 import { closeGracefully } from './app/graceful-shutdown';
 import { createWebBackendApp } from './app/web-backend-app';
 import {
@@ -51,7 +51,7 @@ async function start(): Promise<void> {
     });
     const server = app.listen(port, () => {
         console.log(
-            `IPTVnator web backend listening on http://localhost:${port}`
+            `StreamDock web backend listening on http://localhost:${port}`
         );
     });
 

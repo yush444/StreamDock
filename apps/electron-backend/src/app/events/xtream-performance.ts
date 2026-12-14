@@ -9,7 +9,7 @@ import {
     XTREAM_MAIN_PERFORMANCE_PHASE_EVENT_CHANNEL,
     type PerformancePhaseEvent,
     type XtreamMainPerformancePhase,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { randomUUID } from 'node:crypto';
 import { channel, type Channel } from 'node:diagnostics_channel';
 import { performance } from 'node:perf_hooks';

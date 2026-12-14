@@ -126,8 +126,8 @@ describe('startup phase counting', () => {
 
         expect(result.counters).toEqual({});
         expect(result.lines).toEqual([
-            '[IPTVnator Trace][startup] bootstrap-app',
-            '[IPTVnator Trace][startup] deferred-events:start {"source":"did-start-loading"}',
+            '[StreamDock Trace][startup] bootstrap-app',
+            '[StreamDock Trace][startup] deferred-events:start {"source":"did-start-loading"}',
         ]);
     });
 });

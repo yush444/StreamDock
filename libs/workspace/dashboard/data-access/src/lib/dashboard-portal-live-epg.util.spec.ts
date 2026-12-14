@@ -1,7 +1,7 @@
 import type {
     EpgProgram,
     PortalActivityItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     buildDashboardPortalLiveEpgEntry,
     buildDashboardPortalLiveEpgKey,

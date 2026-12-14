@@ -4,12 +4,12 @@ import type {
     TmdbEnrichedCastMember,
     XtreamSerieEpisode,
     XtreamSerieEpisodeInfo,
-} from '@iptvnator/shared/interfaces';
-import type { StalkerSelectedVodItem } from '@iptvnator/portal/stalker/data-access';
+} from '@streamdock/shared/interfaces';
+import type { StalkerSelectedVodItem } from '@streamdock/portal/stalker/data-access';
 import {
     createMovieDownloadSnapshot,
     createSeriesEpisodeDownloadSnapshot,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 
 interface StalkerSeriesDownloadSnapshotInput {
     item: StalkerSelectedVodItem;

@@ -8,13 +8,13 @@ import {
     PORTAL_EXTERNAL_PLAYBACK,
     PORTAL_PLAYBACK_POSITIONS,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     buildStalkerSelectedVodItem,
     StalkerStore,
     StalkerEpisodeResolver,
-} from '@iptvnator/portal/stalker/data-access';
-import { TmdbEnrichmentService } from '@iptvnator/services';
+} from '@streamdock/portal/stalker/data-access';
+import { TmdbEnrichmentService } from '@streamdock/services';
 import { EMPTY, of } from 'rxjs';
 import { StalkerSeriesViewComponent } from './stalker-series-view.component';
 

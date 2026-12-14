@@ -1,8 +1,8 @@
 import type {
     PlaybackPositionData,
     XtreamSerieEpisode,
-} from '@iptvnator/shared/interfaces';
-import type { StalkerMappedEpisode } from '@iptvnator/portal/stalker/data-access';
+} from '@streamdock/shared/interfaces';
+import type { StalkerMappedEpisode } from '@streamdock/portal/stalker/data-access';
 import {
     clearStalkerSeriesPosition,
     reconcileStalkerSeriesPositions,

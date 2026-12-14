@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Source, Media, identity } from '@iptvnator/tv/util';
+import { Source, Media, identity } from '@streamdock/tv/util';
 import {
     ProviderTransport,
     ProviderRequestError,
     createProvider,
-} from '@iptvnator/tv/data-access';
-import { StalkerPagedCatalog } from '@iptvnator/portal/stalker/client';
-import { StalkerSession } from '@iptvnator/tv/data-access';
-import { stalkerEpisodes } from '@iptvnator/tv/data-access';
+} from '@streamdock/tv/data-access';
+import { StalkerPagedCatalog } from '@streamdock/portal/stalker/client';
+import { StalkerSession } from '@streamdock/tv/data-access';
+import { stalkerEpisodes } from '@streamdock/tv/data-access';
 class Transport extends ProviderTransport {
     calls: string[] = [];
     invalid = false;

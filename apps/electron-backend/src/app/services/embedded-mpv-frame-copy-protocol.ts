@@ -1,7 +1,7 @@
 import {
     EmbeddedMpvFrameSource,
     ResolvedPortalPlayback,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { joinMpvHeaderFields } from '../util/mpv-string-list.util';
 import type { NativeEmbeddedMpvSessionSnapshot } from './embedded-mpv-native.service';
 

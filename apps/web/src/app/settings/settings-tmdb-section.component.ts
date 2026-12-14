@@ -1,4 +1,4 @@
-import { AgeRatingPresentationService } from '@iptvnator/services/age-rating';
+import { AgeRatingPresentationService } from '@streamdock/services/age-rating';
 import {
     Component,
     inject,
@@ -16,10 +16,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TranslateModule } from '@ngx-translate/core';
-import { TmdbApiService, TmdbCacheService } from '@iptvnator/services';
-import type { TmdbCacheStats } from '@iptvnator/shared/interfaces';
+import { TmdbApiService, TmdbCacheService } from '@streamdock/services';
+import type { TmdbCacheStats } from '@streamdock/shared/interfaces';
 import { markSectionForCheckOnFormEvents } from './settings-section-form-render';
-import { provideFormFieldDefaults } from '@iptvnator/ui/components/form-field-defaults';
+import { provideFormFieldDefaults } from '@streamdock/ui/components/form-field-defaults';
 
 type TmdbKeyTestState = 'idle' | 'testing' | 'success' | 'error';
 

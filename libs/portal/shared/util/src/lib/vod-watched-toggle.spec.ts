@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { PlaybackPositionData } from '@iptvnator/shared/interfaces';
+import { PlaybackPositionData } from '@streamdock/shared/interfaces';
 import {
     buildWatchedVodPosition,
     resolvePortalSeriesWatchState,

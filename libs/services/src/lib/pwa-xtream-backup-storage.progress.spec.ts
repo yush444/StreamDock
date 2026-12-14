@@ -6,7 +6,7 @@ import {
 import type {
     XtreamPendingRestoreState,
     XtreamPlaylistBackupEntry,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 const state: XtreamPendingRestoreState = {
     favoritesRestoreId: 'import-1',

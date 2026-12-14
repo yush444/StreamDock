@@ -2,8 +2,8 @@ import type {
     ElectronBridgeFavoriteReorderUpdate,
     XtreamFavoriteRemovalRef,
     XtreamBackupFavoriteItem,
-} from '@iptvnator/shared/interfaces';
-import type { SourceProbeContext } from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
+import type { SourceProbeContext } from '@streamdock/shared/interfaces';
 import { contextBridge, ipcRenderer, webFrame, webUtils } from 'electron';
 import {
     APP_UPDATE_CHECK,
@@ -24,7 +24,7 @@ import {
     SOURCE_SYNC_REQUEST,
     SOURCE_SYNC_LOCAL_SOURCES,
     SOURCE_SYNC_RESUME,
-} from '@iptvnator/shared/interfaces/ipc-commands';
+} from '@streamdock/shared/interfaces/ipc-commands';
 import {
     attachEmbeddedMpvFrameView,
     detachEmbeddedMpvFrameView,
@@ -88,7 +88,7 @@ import type {
     StreamProbeHeaders,
     VodSourcePin,
     XtreamCategory,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     DEBUG_TRACE_EVENT_CHANNEL,
     isPerformanceCaptureEnabled,

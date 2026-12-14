@@ -1,4 +1,4 @@
-import { normalizeParentalLockRelockMinutes } from '@iptvnator/shared/interfaces';
+import { normalizeParentalLockRelockMinutes } from '@streamdock/shared/interfaces';
 import { SettingsStore } from '../settings-store.service';
 import { mirrorParentalLockEnabledSetting } from './parental-lock-bridge';
 

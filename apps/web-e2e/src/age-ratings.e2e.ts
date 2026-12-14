@@ -25,7 +25,7 @@ test.beforeEach(async ({ page }) => {
     await page.route('**/assets/app-config.js', (route) =>
         route.fulfill({
             contentType: 'application/javascript',
-            body: 'window.__IPTVNATOR_CONFIG__ = { BACKEND_URL: "http://localhost:3000" };',
+            body: 'window.__STREAMDOCK_CONFIG__ = { BACKEND_URL: "http://localhost:3000" };',
         })
     );
 });

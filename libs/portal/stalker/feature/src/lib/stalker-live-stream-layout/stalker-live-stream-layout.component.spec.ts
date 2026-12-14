@@ -3,23 +3,23 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { PortalEmptyStateComponent } from '@iptvnator/portal/shared/ui';
-import type { PlaybackFallbackRequest } from '@iptvnator/playback/util';
+import { PortalEmptyStateComponent } from '@streamdock/portal/shared/ui';
+import type { PlaybackFallbackRequest } from '@streamdock/playback/util';
 import {
     LIVE_EPG_PANEL_STATE_STORAGE_KEY,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     ACTIVE_EPG_FALLBACK_SIZE,
     StalkerStore,
-} from '@iptvnator/portal/stalker/data-access';
-import { EpgListViewComponent, EpgTimelineComponent } from '@iptvnator/ui/epg';
-import { AudioPlayerComponent } from '@iptvnator/ui/playback';
+} from '@streamdock/portal/stalker/data-access';
+import { EpgListViewComponent, EpgTimelineComponent } from '@streamdock/ui/epg';
+import { AudioPlayerComponent } from '@streamdock/ui/playback';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
     ChannelListItemComponent,
     ResizableDirective,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 import { MockPipe } from 'ng-mocks';
 import { of } from 'rxjs';
 import {
@@ -27,16 +27,16 @@ import {
     PlaylistsService,
     RuntimeCapabilitiesService,
     SettingsStore,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     ElectronBridgeApi,
     EpgItem,
     EpgProgram,
     ResolvedPortalPlayback,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { MatDialog } from '@angular/material/dialog';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
-import { WebPlayerViewComponent } from '@iptvnator/ui/playback';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
+import { WebPlayerViewComponent } from '@streamdock/ui/playback';
 import { StalkerLiveStreamLayoutComponent } from './stalker-live-stream-layout.component';
 import {
     StubAudioPlayerComponent,

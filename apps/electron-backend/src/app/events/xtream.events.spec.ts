@@ -3,7 +3,7 @@ import {
     CONNECTIVITY_GUARD_RESET,
     XTREAM_CANCEL_SESSION,
     buildHostConnectivityFastFailMessage,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 const registeredHandlers = new Map<string, (...args: unknown[]) => unknown>();
 const axiosMock = Object.assign(jest.fn(), {
@@ -45,8 +45,8 @@ jest.mock('./portal-debug.events', () => ({
 // The transport's connect observer, captured per request so a test can play
 // the panel that accepts the connection and then goes quiet.
 const mockConnectHooks: Array<() => void> = [];
-jest.mock('@iptvnator/shared/host-health', () => {
-    const actual = jest.requireActual('@iptvnator/shared/host-health');
+jest.mock('@streamdock/shared/host-health', () => {
+    const actual = jest.requireActual('@streamdock/shared/host-health');
     return {
         ...actual,
         observeAgentSocketConnections: jest.fn(

@@ -1732,8 +1732,8 @@
             "TOGGLE_MUTE": "Failed to toggle mute",
             "STATUS": "Failed to fetch remote status"
         },
-        "HEADER": "IPTVNator Remote Control",
-        "FOOTER": "IPTVNator Remote Control"
+        "HEADER": "StreamDock Remote Control",
+        "FOOTER": "StreamDock Remote Control"
     },
     "WORKSPACE": {
         "FAVORITES_ONLY": "Favorites only",
@@ -1783,6 +1783,7 @@
             "TMDB_RECOMMENDED_BECAUSE": "Because you watched {{title}}",
             "NO_HISTORY": "No items found for this filter.",
             "NO_HISTORY_HINT": "Your watching history will appear here once you start playing content from your playlists.",
+            "CONTINUE_WATCHING_EMPTY": "Unfinished movies and series appear here.",
             "XTREAM": "Xtream",
             "STALKER": "Stalker",
             "M3U": "M3U",
@@ -1843,6 +1844,9 @@
             "SEARCH_SOURCES_PLACEHOLDER": "Search sources (all playlists)...",
             "SEARCH_SETTINGS_PLACEHOLDER": "Search settings...",
             "SEARCH_GLOBAL_PLACEHOLDER": "Search all playlists...",
+            "HOME_SEARCH_PLACEHOLDER": "Search movies, series or channels",
+            "SEARCH_CATEGORY_PLACEHOLDER": "Search this category",
+            "FAVORITE_CHANNELS": "Favorite Channels",
             "SEARCH_PLAYLIST_PLACEHOLDER": "Search in this playlist...",
             "SEARCH_SECTION_PLACEHOLDER": "Search in this section...",
             "FILTER_SECTION_PLACEHOLDER": "Filter this section...",

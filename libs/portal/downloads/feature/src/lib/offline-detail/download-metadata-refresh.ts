@@ -1,5 +1,5 @@
-import { TMDB_DETAILS_CACHE_TTL_MS } from '@iptvnator/services';
-import type { DownloadMetadataSnapshot } from '@iptvnator/shared/interfaces';
+import { TMDB_DETAILS_CACHE_TTL_MS } from '@streamdock/services';
+import type { DownloadMetadataSnapshot } from '@streamdock/shared/interfaces';
 
 export const TMDB_REFRESH_STATE = {
     DISABLED: 'disabled',

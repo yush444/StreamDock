@@ -3,7 +3,7 @@ import type {
     ElectronBridgeApi,
     ElectronBridgeResult,
     Playlist,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { RuntimeCapabilitiesService } from './runtime-capabilities.service';
 import {
     sourceConnection,

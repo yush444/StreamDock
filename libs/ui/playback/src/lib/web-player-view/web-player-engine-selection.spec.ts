@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import type { ResolvedPortalPlayback } from '@iptvnator/shared/interfaces';
+import type { ResolvedPortalPlayback } from '@streamdock/shared/interfaces';
 import { PlayerEngineSelection } from '../player-controls/player-engine-selection';
 import { connectWebPlayerEngineSelection } from './web-player-engine-selection';
 import { openAndroidPlayback } from '../android-player-action/android-playback';

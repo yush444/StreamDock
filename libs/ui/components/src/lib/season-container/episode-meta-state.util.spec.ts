@@ -1,4 +1,4 @@
-import { XtreamSerieEpisode } from '@iptvnator/shared/interfaces';
+import { XtreamSerieEpisode } from '@streamdock/shared/interfaces';
 import {
     resolveEpisodeMetaState,
     usableStillUrl,

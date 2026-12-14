@@ -7,12 +7,12 @@ import {
     SettingsStore,
     TmdbEnrichmentService,
     type DownloadItem,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     createMovieDownloadSnapshot,
     createSeriesEpisodeDownloadSnapshot,
-} from '@iptvnator/portal/shared/util';
-import type { DownloadMetadataSnapshot } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/shared/util';
+import type { DownloadMetadataSnapshot } from '@streamdock/shared/interfaces';
 import {
     mapProviderToDownloadSnapshot,
     mergeSnapshotWithTmdb,

@@ -1,13 +1,13 @@
 import {
     sourceAuthorization,
     verifySourceInstance,
-} from '@iptvnator/services/source-sync/authorization';
+} from '@streamdock/services/source-sync/authorization';
 import {
     HttpClientTestingModule,
     HttpTestingController,
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { LazySnackBar } from '@iptvnator/services/lazy-snack-bar';
+import { LazySnackBar } from '@streamdock/services/lazy-snack-bar';
 import { SwUpdate } from '@angular/service-worker';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
@@ -20,22 +20,22 @@ import {
     type Playlist,
     STALKER_REQUEST,
     XTREAM_REQUEST,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     getStalkerRequestErrorStatus,
     isStalkerProbeTimeout,
-} from '@iptvnator/portal/stalker/data-access';
+} from '@streamdock/portal/stalker/data-access';
 import {
     clearServerAccessToken,
     ServerStorageStatusService,
     PlaylistsService,
     writeServerAccessToken,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import { PwaService } from './pwa.service';
 import {
     prepareSourceConnection,
     tokenKey,
-} from '@iptvnator/services/source-sync/connection';
+} from '@streamdock/services/source-sync/connection';
 
 describe('PwaService', () => {
     let http: HttpTestingController;
@@ -227,7 +227,7 @@ describe('PwaService', () => {
             service.sendIpcEvent(event, {
                 id: 'playlist-1',
                 url: 'https://provider.example/list.m3u',
-                userAgent: '  IPTVnator-Test/1.0  ',
+                userAgent: '  StreamDock-Test/1.0  ',
             });
             http.expectOne((req) =>
                 req.url.endsWith('/provider-targets')
@@ -235,14 +235,14 @@ describe('PwaService', () => {
             await new Promise((resolve) => setTimeout(resolve));
             const parse = http.expectOne((req) => req.url.endsWith('/parse'));
             expect(parse.request.params.get('userAgent')).toBe(
-                'IPTVnator-Test/1.0'
+                'StreamDock-Test/1.0'
             );
             expect(parse.request.headers.has('User-Agent')).toBe(false);
-            parse.flush({ _id: 'playlist-1', userAgent: 'IPTVnator-Test/1.0' });
+            parse.flush({ _id: 'playlist-1', userAgent: 'StreamDock-Test/1.0' });
             expect(TestBed.inject(Store).dispatch).toHaveBeenCalledWith(
                 expect.objectContaining({
                     playlist: expect.objectContaining({
-                        userAgent: 'IPTVnator-Test/1.0',
+                        userAgent: 'StreamDock-Test/1.0',
                     }),
                 })
             );
@@ -742,9 +742,9 @@ describe('PwaService', () => {
             },
             () => undefined
         );
-        window.__IPTVNATOR_CONFIG__ = { BACKEND_URL: '/' };
+        window.__STREAMDOCK_CONFIG__ = { BACKEND_URL: '/' };
         const atRoot = TestBed.runInInjectionContext(() => new PwaService());
-        delete window.__IPTVNATOR_CONFIG__;
+        delete window.__STREAMDOCK_CONFIG__;
         const originalFetch = globalThis.fetch;
         const fetchMock = jest.fn().mockResolvedValue({
             ok: true,

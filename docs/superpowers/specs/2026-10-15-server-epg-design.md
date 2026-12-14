@@ -120,14 +120,14 @@ Browser (PWA)                                          Docker container
 │   provider EPG via PwaService (3a)       │          │  ├ source registry (app_state + playlists)│
 └──────────────────────────────────────────┘          │  ├ scheduler (daily HH:MM, catch-up)     │
                                                       │  ├ import queue → worker thread          │
-                                                      │  │    @iptvnator/shared/epg-store        │
-                                                      │  └ queries   @iptvnator/shared/epg-store │
+                                                      │  │    @streamdock/shared/epg-store        │
+                                                      │  └ queries   @streamdock/shared/epg-store │
                                                       │ /data/databases/iptvnator.db (config)    │
                                                       │ /data/databases/epg.db       (EPG data)  │
                                                       └──────────────────────────────────────────┘
 ```
 
-### 6.1 Shared library `@iptvnator/shared/epg-store`
+### 6.1 Shared library `@streamdock/shared/epg-store`
 
 `libs/shared/epg-store` (tags `scope:shared`, `domain:shared-runtime`,
 `type:data-access`; Node only, lint keeps renderer projects from importing
@@ -208,8 +208,8 @@ storage and EPG are enabled. Every file stays under 300 lines.
 - **Seam (3b).** The EPG runtime backend is the EPG subset of the bridge
   API: `EpgRuntimeBackend`, a `Partial<Pick<ElectronBridgeApi, …>>` of the
   methods `EpgRuntimeBridgeService` and `EpgSourceSettingsService` call
-  (including `reconcileEpgSources`), in `@iptvnator/shared/interfaces`. The
-  token `EPG_RUNTIME_BACKEND` in the `@iptvnator/services` main barrel
+  (including `reconcileEpgSources`), in `@streamdock/shared/interfaces`. The
+  token `EPG_RUNTIME_BACKEND` in the `@streamdock/services` main barrel
   provides a getter for it; the default getter returns `window.electron`.
   A capability stays "the method is present", now checked on the backend
   instead of on `window.electron`, so every desktop flag keeps its value and
@@ -217,7 +217,7 @@ storage and EPG are enabled. Every file stays under 300 lines.
   and no mapping methods. `XtreamXmltvFallbackService`, `with-epg.feature`,
   `epg-queue.service` and `portal-channels-list` stop calling
   `window.electron` and use the bridge.
-- **Server backend (3d)**, in the `@iptvnator/services/server-storage`
+- **Server backend (3d)**, in the `@streamdock/services/server-storage`
   sub-entry, provided by `provideServerStorage()` when the instance reports
   `features.epg` (remembered with the instance, so an offline start knows
   it):
@@ -375,7 +375,7 @@ settings. New strings are translated in all locales.
 | --- | --- | --- | --- |
 | 3a | Provider EPG in the PWA: `supportsProviderEpg`, Xtream and Stalker gates, Settings → EPG display settings in the PWA, a browser check of Xtream catch-up (archive actions hidden in the PWA if it does not play), E2E, docs (`stalker-epg.md`, Xtream compatibility, PWA limitations). | — | yes |
 | 3b-1 | Renderer seam: `EpgRuntimeBackend` and `EPG_RUNTIME_BACKEND`, EPG capability flags checked on the backend, portal `window.electron` calls behind the bridge, `EpgSourceSettingsService` reconciling through the backend. No behavior change. | — | no |
-| 3b-2 | `@iptvnator/shared/epg-store`: pipeline and queries extracted (query service split), Electron on the library, streaming mode with a byte cap in `ValidatedHttpClient`. No behavior change. | #1941, #1946, #1947 (+#1800) merged | no |
+| 3b-2 | `@streamdock/shared/epg-store`: pipeline and queries extracted (query service split), Electron on the library, streaming mode with a byte cap in `ValidatedHttpClient`. No behavior change. | #1941, #1946, #1947 (+#1800) merged | no |
 | 3c | Server EPG in `web-backend`: `epg.db`, registry, scheduler, import queue and worker, `/v1/epg`, `features.epg`, shutdown hook, Docker env and docs. `IPTVNATOR_EPG` defaults to `off`. | 3b-2 | no |
 | 3d | PWA server mode: `ServerEpgBackend`, poller, server source list, Settings → EPG server view, `/parse` header EPG URLs, i18n, `@server-epg` E2E, docs; `IPTVNATOR_EPG` defaults to `on`. | 3b-1, 3c | yes |
 | 3e | Mapping in server mode: mappings in `iptvnator.db` shared by all devices, resolved before querying `epg.db`; mapping routes; Xtream and Stalker XMLTV through mappings. | 3d | yes |

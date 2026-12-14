@@ -44,7 +44,7 @@ export default defineConfig({
     ],
     resolve: {
         alias: Object.keys(paths)
-            .filter((k) => k.startsWith('@iptvnator/'))
+            .filter((k) => k.startsWith('@streamdock/'))
             // Vite matches the first prefix: a sub-entrypoint must precede
             // its parent barrel, regardless of tsconfig declaration order.
             .sort((a, b) => b.length - a.length)

@@ -250,8 +250,8 @@ function createSourceBindingFixture() {
     delete snapSourceRuntime.sourceBuildOrigin;
     delete snapSourceRuntime.stagedAt;
     const snapPayloads = {
-        'IPTVnator-amd64.snap': {
-            assetName: 'IPTVnator-amd64.snap',
+        'StreamDock-amd64.snap': {
+            assetName: 'StreamDock-amd64.snap',
             architecture: 'x64',
             markerOnly: false,
             manifest: {
@@ -269,8 +269,8 @@ function createSourceBindingFixture() {
                 sourceRuntime: snapSourceRuntime,
             },
         },
-        'IPTVnator-arm64.snap': {
-            assetName: 'IPTVnator-arm64.snap',
+        'StreamDock-arm64.snap': {
+            assetName: 'StreamDock-arm64.snap',
             architecture: 'arm64',
             markerOnly: true,
             manifest: null,
@@ -294,8 +294,8 @@ test('binds source metadata and checksums to every selected Snap before publicat
     t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
     const selection = {
         snapAssets: [
-            { id: 1, name: 'IPTVnator-amd64.snap' },
-            { id: 2, name: 'IPTVnator-arm64.snap' },
+            { id: 1, name: 'StreamDock-amd64.snap' },
+            { id: 2, name: 'StreamDock-arm64.snap' },
         ],
         sourceAsset: {
             id: 3,
@@ -372,8 +372,8 @@ test('publishes only a stable verified asset snapshot with an exact receipt', as
     fs.mkdirSync(downloadRoot);
     const selection = {
         snapAssets: [
-            { id: 1, name: 'IPTVnator-amd64.snap' },
-            { id: 2, name: 'IPTVnator-arm64.snap' },
+            { id: 1, name: 'StreamDock-amd64.snap' },
+            { id: 2, name: 'StreamDock-arm64.snap' },
         ],
         sourceAsset: {
             id: 3,
@@ -493,7 +493,7 @@ test('binds sealed inspection to the initially verified receipt across a mutuall
     fs.mkdirSync(downloadRoot);
     fs.mkdirSync(replacementRoot);
     const selection = {
-        snapAssets: [{ id: 1, name: 'IPTVnator-amd64.snap' }],
+        snapAssets: [{ id: 1, name: 'StreamDock-amd64.snap' }],
         sourceAsset: {
             id: 2,
             name: 'linux-frame-copy-runtime-sources.tar.xz',
@@ -603,7 +603,7 @@ test('removes a verified snapshot when an asset changes during inspection', asyn
     const verifiedRoot = path.join(temporaryRoot, 'verified');
     fs.mkdirSync(downloadRoot);
     const selection = {
-        snapAssets: [{ id: 1, name: 'IPTVnator-amd64.snap' }],
+        snapAssets: [{ id: 1, name: 'StreamDock-amd64.snap' }],
         sourceAsset: {
             id: 2,
             name: 'linux-frame-copy-runtime-sources.tar.xz',
@@ -670,7 +670,7 @@ test('fails closed for stale source identity, archive bytes, and x64 marker-only
     forgedSubmodules.sourceInspection.sourceIndex.sourcePackages =
         forgedSubmodules.sourceInspection.sourceRuntime.packages;
     forgedSubmodules.snapPayloads[
-        'IPTVnator-amd64.snap'
+        'StreamDock-amd64.snap'
     ].manifest.sourceRuntime = forgedSubmodules.sourceInspection.sourceRuntime;
     assert.throws(
         () =>
@@ -710,7 +710,7 @@ test('fails closed for stale source identity, archive bytes, and x64 marker-only
 
     const staleSnapPayloads = structuredClone(fixture.snapPayloads);
     staleSnapPayloads[
-        'IPTVnator-amd64.snap'
+        'StreamDock-amd64.snap'
     ].manifest.sourceRuntime.generatedAt = '2025-01-01T00:00:00.000Z';
     assert.throws(
         () =>
@@ -730,8 +730,8 @@ test('fails closed for stale source identity, archive bytes, and x64 marker-only
     );
 
     const markerOnlyX64 = structuredClone(fixture.snapPayloads);
-    markerOnlyX64['IPTVnator-amd64.snap'] = {
-        assetName: 'IPTVnator-amd64.snap',
+    markerOnlyX64['StreamDock-amd64.snap'] = {
+        assetName: 'StreamDock-amd64.snap',
         architecture: 'x64',
         markerOnly: true,
         manifest: null,
@@ -779,7 +779,7 @@ test('fails closed for stale source identity, archive bytes, and x64 marker-only
                     expectedRepositoryRevision: fixture.repositoryRevision,
                     sourceInspection: fixture.sourceInspection,
                     snapPayloads: [
-                        fixture.snapPayloads['IPTVnator-arm64.snap'],
+                        fixture.snapPayloads['StreamDock-arm64.snap'],
                     ],
                 },
                 {
@@ -798,10 +798,10 @@ test('fails closed for stale source identity, archive bytes, and x64 marker-only
                     expectedRepositoryRevision: fixture.repositoryRevision,
                     sourceInspection: fixture.sourceInspection,
                     snapPayloads: [
-                        fixture.snapPayloads['IPTVnator-amd64.snap'],
+                        fixture.snapPayloads['StreamDock-amd64.snap'],
                         {
-                            ...fixture.snapPayloads['IPTVnator-amd64.snap'],
-                            assetName: 'IPTVnator-second-amd64.snap',
+                            ...fixture.snapPayloads['StreamDock-amd64.snap'],
+                            assetName: 'StreamDock-second-amd64.snap',
                         },
                     ],
                 },
@@ -1242,7 +1242,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
     delete packagedSourceRuntime.sourceBuildOrigin;
     delete packagedSourceRuntime.stagedAt;
     const packagedManifest = {
-        ...fixture.snapPayloads['IPTVnator-amd64.snap'].manifest,
+        ...fixture.snapPayloads['StreamDock-amd64.snap'].manifest,
         sourceArchive,
         sourceRuntime: packagedSourceRuntime,
     };
@@ -1340,12 +1340,12 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
         schemaVersion: 1,
         errors: [],
     });
-    const snapPath = path.join(temporaryRoot, 'IPTVnator-amd64.snap');
+    const snapPath = path.join(temporaryRoot, 'StreamDock-amd64.snap');
     fs.writeFileSync(snapPath, 'synthetic Snap bytes');
     const staticValidationCalls = [];
     const snapPayload = sourceBindingHelper.inspectSnapPayload(
         snapPath,
-        { id: 1, name: 'IPTVnator-amd64.snap' },
+        { id: 1, name: 'StreamDock-amd64.snap' },
         {
             runCommand: (command, args) => {
                 assert.equal(command, 'unsquashfs');
@@ -1367,7 +1367,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
     );
     assert.deepEqual(snapPayload, {
         architecture: 'x64',
-        assetName: 'IPTVnator-amd64.snap',
+        assetName: 'StreamDock-amd64.snap',
         manifest: packagedManifest,
         markerOnly: false,
     });
@@ -1397,7 +1397,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
         () =>
             sourceBindingHelper.inspectSnapPayload(
                 snapPath,
-                { id: 1, name: 'IPTVnator-amd64.snap' },
+                { id: 1, name: 'StreamDock-amd64.snap' },
                 {
                     runCommand: (command, args) => {
                         assert.equal(command, 'unsquashfs');
@@ -1434,7 +1434,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
         () =>
             sourceBindingHelper.inspectSnapPayload(
                 snapPath,
-                { id: 1, name: 'IPTVnator-amd64.snap' },
+                { id: 1, name: 'StreamDock-amd64.snap' },
                 {
                     runCommand: (command, args) => {
                         assert.equal(command, 'unsquashfs');
@@ -1481,7 +1481,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
         () =>
             sourceBindingHelper.inspectSnapPayload(
                 snapPath,
-                { id: 1, name: 'IPTVnator-amd64.snap' },
+                { id: 1, name: 'StreamDock-amd64.snap' },
                 {
                     runCommand: (command, args) => {
                         assert.equal(command, 'unsquashfs');
@@ -1509,7 +1509,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
         () =>
             sourceBindingHelper.inspectSnapPayload(
                 snapPath,
-                { id: 1, name: 'IPTVnator-amd64.snap' },
+                { id: 1, name: 'StreamDock-amd64.snap' },
                 {
                     runCommand: (command, args) => {
                         assert.equal(command, 'unsquashfs');
@@ -1544,7 +1544,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
         () =>
             sourceBindingHelper.inspectSnapPayload(
                 snapPath,
-                { id: 1, name: 'IPTVnator-amd64.snap' },
+                { id: 1, name: 'StreamDock-amd64.snap' },
                 {
                     runCommand: (command, args) => {
                         assert.equal(command, 'unsquashfs');
@@ -1574,7 +1574,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
         () =>
             sourceBindingHelper.inspectSnapPayload(
                 snapPath,
-                { id: 1, name: 'IPTVnator-amd64.snap' },
+                { id: 1, name: 'StreamDock-amd64.snap' },
                 {
                     runCommand: (command, args) => {
                         assert.equal(command, 'unsquashfs');

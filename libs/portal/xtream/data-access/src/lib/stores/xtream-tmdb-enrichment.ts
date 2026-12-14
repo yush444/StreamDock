@@ -4,13 +4,13 @@ import {
     loadTmdbMergers,
     mergeEpisodesWithTmdb,
     tmdbSeasonPosterUrl,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     XtreamSerieDetails,
     XtreamVodDetails,
     getXtreamVodInfo,
     resolveEnrichmentSeasonNumber,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 /**
  * Async TMDB enrichment of the currently selected Xtream detail item.

@@ -8,7 +8,7 @@ import {
     ElectronBridgeAppUpdateReleaseNotes,
     ElectronBridgeAppUpdateReleaseNotesRequest,
     ElectronBridgeAppUpdateStatus,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { AppUpdateService } from '../services/app-update.service';
 
 export interface AppUpdateServiceContract {

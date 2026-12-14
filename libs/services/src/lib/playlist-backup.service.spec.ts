@@ -4,7 +4,7 @@ import {
     PlaylistBackupManifestV1,
     PLAYLIST_BACKUP_KIND,
     PLAYLIST_BACKUP_VERSION,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { PlaylistBackupError } from './playlist-backup.service';
 import { createPlaylistBackupService } from './playlist-backup.service.test-helpers';
 

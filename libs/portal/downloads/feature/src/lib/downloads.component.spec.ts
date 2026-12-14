@@ -18,13 +18,13 @@ import {
     PlaylistsService,
     type RecordingItem,
     RecordingsService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     PORTAL_SHELL_ACTIONS,
     PortalCollectionContextService,
-} from '@iptvnator/portal/shared/util';
-import type { Playlist, XtreamCategory } from '@iptvnator/shared/interfaces';
-import { DialogService } from '@iptvnator/ui/components';
+} from '@streamdock/portal/shared/util';
+import type { Playlist, XtreamCategory } from '@streamdock/shared/interfaces';
+import { DialogService } from '@streamdock/ui/components';
 import { BehaviorSubject, type Observable, Subject } from 'rxjs';
 import { DownloadLibraryNavigationService } from './download-library-navigation.service';
 import type { DownloadActionResult } from './download-actions';

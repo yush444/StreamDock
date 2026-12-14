@@ -1,8 +1,8 @@
 import type { StalkerRequestOptions } from './stalker-request-options';
 import { Injectable, inject } from '@angular/core';
-import { DataService, resetHostConnectivityGuard } from '@iptvnator/services';
-import { STALKER_REQUEST } from '@iptvnator/shared/interfaces';
-import { createLogger } from '@iptvnator/portal/shared/util';
+import { DataService, resetHostConnectivityGuard } from '@streamdock/services';
+import { STALKER_REQUEST } from '@streamdock/shared/interfaces';
+import { createLogger } from '@streamdock/portal/shared/util';
 import {
     StalkerPortalCredentials,
     StalkerProfileResponse,

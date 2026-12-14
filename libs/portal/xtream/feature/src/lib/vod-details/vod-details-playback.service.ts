@@ -14,12 +14,12 @@ import {
     createInlinePlaybackPositionWriter,
     createLogger,
     createPendingPlaybackStart,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     resolveXtreamVodPlaybackSource,
     XtreamStore,
-} from '@iptvnator/portal/xtream/data-access';
-import { PlaybackPositionRuntimeBridgeService } from '@iptvnator/services';
+} from '@streamdock/portal/xtream/data-access';
+import { PlaybackPositionRuntimeBridgeService } from '@streamdock/services';
 import {
     ExternalPlayerName,
     ExternalPlayerSession,
@@ -28,8 +28,8 @@ import {
     ResolvedPortalPlayback,
     XtreamVodDetails,
     XtreamVodInfo,
-} from '@iptvnator/shared/interfaces';
-import type { PlaybackFallbackRequest } from '@iptvnator/ui/playback';
+} from '@streamdock/shared/interfaces';
+import type { PlaybackFallbackRequest } from '@streamdock/ui/playback';
 import {
     closeRunningExternalSession,
     runningExternalSession,
@@ -265,6 +265,7 @@ export class VodDetailsPlaybackService {
     handleInlineTimeUpdate(event: {
         currentTime: number;
         duration: number;
+        final?: boolean;
     }): boolean {
         return this.positionWriter.handleTimeUpdate(event);
     }

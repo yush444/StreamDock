@@ -1,5 +1,5 @@
 export default {
-    displayName: '@iptvnator/shared/tmdb',
+    displayName: '@streamdock/shared/tmdb',
     preset: '../../../jest.preset.js',
     testEnvironment: 'node',
     transform: {

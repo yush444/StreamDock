@@ -1,4 +1,4 @@
-import { httpUrl } from '@iptvnator/tv/util';
+import { httpUrl } from '@streamdock/tv/util';
 export interface BackendInfo {
     url: string;
     pairing: boolean;
@@ -139,9 +139,9 @@ export async function localNetwork(
 /** At most one RFC1918 /24, narrowed further for smaller subnets. Never scan public addresses. */
 export function discoveryCandidates(network?: Network) {
     const candidates = [
-        'http://iptvnator.local:3333',
-        'http://iptvnator.local:3335',
-        'http://iptvnator.local:4333/api',
+        'http://streamdock.local:3333',
+        'http://streamdock.local:3335',
+        'http://streamdock.local:4333/api',
     ];
     const ip = network?.ipAddress?.split('.').map(Number);
     const mask = network?.netmask?.split('.').map(Number);

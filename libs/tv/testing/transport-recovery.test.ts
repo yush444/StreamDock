@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ProviderTransport } from '@iptvnator/tv/data-access';
-import type { Source } from '@iptvnator/tv/util';
+import { ProviderTransport } from '@streamdock/tv/data-access';
+import type { Source } from '@streamdock/tv/util';
 const source: Source = {
     id: 'test',
     provider: 'm3u',

@@ -1,12 +1,70 @@
 import type {
     PlaybackPositionData,
     PortalRecentItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     getRecentItemDetailNavigationState,
     getRecentItemNavigationState,
     getRecentItemResumeNavigation,
+    getRecentItemPlaybackNavigation,
 } from './dashboard-navigation.util';
+
+describe('Android Continue Watching playback navigation', () => {
+    it('addresses the saved movie copy with a scoped one-shot playback request', () => {
+        const target = getRecentItemPlaybackNavigation(
+            { ...recentSeries, type: 'movie', xtream_id: 42 },
+            episodePosition({ contentType: 'vod', contentXtreamId: 42 })
+        );
+        expect(target?.link).toEqual([
+            '/workspace',
+            'xtreams',
+            'xtream-C',
+            'vod',
+            '30',
+            '42',
+        ]);
+        expect(target?.state).toEqual(
+            expect.objectContaining({
+                streamdockResume: { playlistId: 'xtream-C', contentId: 42 },
+            })
+        );
+    });
+    it('retains the exact saved season, episode and parent series', () => {
+        const target = getRecentItemPlaybackNavigation(
+            recentSeries,
+            episodePosition()
+        );
+        expect(
+            (target?.state as RecentNavigationState).openCollectionDetailItem
+                ?.seriesResume
+        ).toEqual({
+            seriesXtreamId: 4000,
+            contentXtreamId: 4007,
+            seasonNumber: 3,
+            episodeNumber: 7,
+        });
+    });
+    it('does not auto-play finished, live or unstarted items', () => {
+        expect(
+            getRecentItemPlaybackNavigation(
+                recentSeries,
+                episodePosition({ positionSeconds: 1800 })
+            )
+        ).toBeNull();
+        expect(
+            getRecentItemPlaybackNavigation(
+                recentSeries,
+                episodePosition({ positionSeconds: 0 })
+            )
+        ).toBeNull();
+        expect(
+            getRecentItemPlaybackNavigation(
+                { ...recentSeries, type: 'live' },
+                episodePosition()
+            )
+        ).toBeNull();
+    });
+});
 
 const recentSeries: PortalRecentItem = {
     id: 200,

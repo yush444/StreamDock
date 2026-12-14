@@ -289,3 +289,63 @@ app-workspace-shell-context-sidebar {
         grid-row: 4;
     }
 }
+.workspace-shell > app-workspace-phone-nav {
+    display: none;
+}
+
+@media (max-width: 640px), (max-width: 1200px) and (orientation: landscape) {
+    :host(.android-phone-shell) {
+        .workspace-shell {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: var(--workspace-header-band) minmax(0, 1fr) auto
+                auto;
+        }
+
+        app-workspace-shell-rail {
+            display: none;
+        }
+
+        app-workspace-shell-header,
+        .workspace-body,
+        .workspace-now-playing,
+        app-workspace-phone-nav {
+            grid-column: 1;
+        }
+
+        app-workspace-shell-header {
+            grid-row: 1;
+        }
+
+        .workspace-body {
+            grid-row: 2;
+        }
+        .workspace-content-frame {
+            border-radius: 0;
+            box-shadow: none;
+
+            &::before {
+                display: none;
+            }
+        }
+
+        .workspace-now-playing {
+            grid-row: 3;
+        }
+
+        .workspace-shell > app-workspace-phone-nav {
+            display: block;
+            grid-row: 4;
+        }
+    }
+
+    :host(.android-home-shell),
+    :host(.android-live-shell) {
+        .workspace-shell {
+            grid-template-rows: 0 minmax(0, 1fr) auto auto;
+        }
+
+        app-workspace-shell-header {
+            display: none;
+        }
+    }
+}

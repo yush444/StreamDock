@@ -1,4 +1,4 @@
-import { buildHostConnectivityFastFailMessage } from '@iptvnator/shared/interfaces';
+import { buildHostConnectivityFastFailMessage } from '@streamdock/shared/interfaces';
 import {
     buildStalkerEndpointCandidates,
     classifyStalkerProbeResponse,

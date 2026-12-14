@@ -3,17 +3,17 @@ import { of } from 'rxjs';
 import {
     XtreamApiService,
     XtreamUrlService,
-} from '@iptvnator/portal/xtream/data-access';
-import { StalkerSessionService } from '@iptvnator/portal/stalker/data-access';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
+} from '@streamdock/portal/xtream/data-access';
+import { StalkerSessionService } from '@streamdock/portal/stalker/data-access';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
 import {
     DataService,
     PlaylistsService,
     RuntimeCapabilitiesService,
     SettingsStore,
-} from '@iptvnator/services';
-import { Playlist } from '@iptvnator/shared/interfaces';
-import { UnifiedCollectionItem } from '@iptvnator/portal/shared/util';
+} from '@streamdock/services';
+import { Playlist } from '@streamdock/shared/interfaces';
+import { UnifiedCollectionItem } from '@streamdock/portal/shared/util';
 import { StreamResolverService } from './stream-resolver.service';
 
 /**

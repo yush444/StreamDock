@@ -5,7 +5,7 @@ import {
     EmbeddedMpvBounds,
     EmbeddedMpvFrameSource,
     ResolvedPortalPlayback,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { isFrameCopyPlatformSupported } from './embedded-mpv-frame-copy-platform.util';
 import {
     applyHelperEvent,

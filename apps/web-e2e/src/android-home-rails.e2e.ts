@@ -1,12 +1,14 @@
 import { expect, test } from './fixtures';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { selectPlayer, serveClip } from './player-settings-panel.fixture';
 
 test.use({ hasTouch: true, isMobile: true, serviceWorkers: 'block' });
 
 test('@web Android home orders and scrolls unfinished and newly added film/series rails', async ({
     page,
 }, testInfo) => {
+    test.setTimeout(120_000);
     const catalog = JSON.parse(
         readFileSync(join(__dirname, 'fixtures/android-catalog.json'), 'utf8')
     );
@@ -23,10 +25,21 @@ test('@web Android home orders and scrolls unfinished and newly added film/serie
             last_modified: '1794000000',
         },
     ];
+    catalog.get_vod_info = {
+        info: { name: 'Film 1', duration_secs: 30 },
+        movie_data: { ...catalog.get_vod_streams[0], added: '1793476800' },
+    };
     await page.addInitScript(() => {
-        (window as Window & { AndroidBridge?: unknown }).AndroidBridge = {
+        const android = window as Window & {
+            AndroidBridge?: unknown;
+            __ANDROID_BRIDGE_TOKEN__?: string;
+        };
+        android.__ANDROID_BRIDGE_TOKEN__ = 'home-resume';
+        android.AndroidBridge = {
             play: () => undefined,
             registerTarget: () => 'catalog',
+            registerStream: () => 'http://127.0.0.1:4381/clip.webm',
+            releaseStream: () => undefined,
             setKeepScreenOn: () => undefined,
         };
     });
@@ -38,7 +51,10 @@ test('@web Android home orders and scrolls unfinished and newly added film/serie
             json: { action, payload: catalog[action] || [] },
         });
     });
+    await serveClip(page, 'http://127.0.0.1:4381');
     await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    await selectPlayer(page);
     await page.goto('/');
     await page
         .getByRole('button', { name: 'Add playlist', exact: true })
@@ -71,8 +87,9 @@ test('@web Android home orders and scrolls unfinished and newly added film/serie
         const positions = Array.from({ length: 14 }, (_, index) => ({
             contentXtreamId: 11 + index,
             contentType: 'vod',
-            positionSeconds: index === 1 ? 3600 : index === 2 ? 0 : 900,
-            durationSeconds: 3600,
+            positionSeconds:
+                index === 0 ? 18 : index === 1 ? 3600 : index === 2 ? 0 : 900,
+            durationSeconds: index === 0 ? 30 : 3600,
             updatedAt: viewedAt,
         }));
         localStorage.setItem(
@@ -184,4 +201,38 @@ test('@web Android home orders and scrolls unfinished and newly added film/serie
     await page.reload();
     await expect(continuing.locator('.rail__card')).toHaveCount(13);
     await expect(added.locator('.rail__card')).toHaveCount(15);
+
+    await continuing.getByText('Film 1', { exact: true }).click();
+    const video = page.locator('app-web-player-view video');
+    await expect
+        .poll(() =>
+            video.evaluate(
+                (el: HTMLVideoElement) =>
+                    el.readyState >= 2 &&
+                    el.currentTime >= 12.75 &&
+                    el.currentTime < 16
+            )
+        )
+        .toBe(true);
+    await video.evaluate((el: HTMLVideoElement) => {
+        el.currentTime = 23;
+    });
+    await expect
+        .poll(
+            async () =>
+                page.evaluate((playlistId) => {
+                    const positions = JSON.parse(
+                        localStorage.getItem('xtream-playback-positions') ||
+                            '{}'
+                    );
+                    return (
+                        positions[playlistId]?.find(
+                            (row: { contentXtreamId: number }) =>
+                                row.contentXtreamId === 11
+                        )?.positionSeconds ?? 0
+                    );
+                }, playlistId),
+            { timeout: 20000 }
+        )
+        .toBeGreaterThanOrEqual(23);
 });

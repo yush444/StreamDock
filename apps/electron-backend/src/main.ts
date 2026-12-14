@@ -53,7 +53,7 @@ countMainProcessSqlStatements(
 // Before the first portal, playlist or update request leaves this process.
 applyElectronNetworkDefaults((line) => {
     if (isStartupTraceEnabled()) {
-        console.log(`[IPTVnator Trace][startup] ${line}`);
+        console.log(`[StreamDock Trace][startup] ${line}`);
     }
 });
 

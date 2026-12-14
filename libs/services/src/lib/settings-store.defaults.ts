@@ -9,11 +9,13 @@ import {
     Theme,
     VideoPlayer,
     watchEmbeddedMpvSupport,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
+
+import { iosBridge } from './ios-bridge';
 
 /** Defaults and boot-time helpers of `SettingsStore`, split out for size. */
 export const DEFAULT_SETTINGS: Settings = {
-    player: VideoPlayer.VideoJs,
+    player: iosBridge() ? VideoPlayer.Html5Player : VideoPlayer.VideoJs,
     webPlayerSharedControls: true,
     playerAmbientMode: false,
     detailTrailerBackdrop: false,

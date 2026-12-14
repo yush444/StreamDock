@@ -11,8 +11,8 @@ import {
     type Playlist,
     type SourceDefinition,
     type SourceServerRequest,
-} from '@iptvnator/shared/interfaces';
-import { applySourceDefinition } from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/shared/interfaces';
+import { applySourceDefinition } from '@streamdock/shared/interfaces/source-definition';
 import { DataService } from '../data.service';
 import { PLAYLIST_DELETE_CLEANUP } from '../playlist-delete-cleanup.token';
 import { PlaylistStorageBackend } from '../playlist-storage-backend';

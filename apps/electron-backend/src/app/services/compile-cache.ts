@@ -72,7 +72,7 @@ export function resolveCompileCacheDirectory(
         return explicit;
     }
 
-    // Mirrors getElectronUserDataPath() in @iptvnator/shared/database, which
+    // Mirrors getElectronUserDataPath() in @streamdock/shared/database, which
     // profile bootstrap applies later. The entry cannot import that library
     // without loading the database stack ahead of the cache.
     const e2eDataDir = env.IPTVNATOR_E2E_DATA_DIR?.trim();

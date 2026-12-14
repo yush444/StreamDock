@@ -502,7 +502,7 @@ import { Component, input, output, signal } from '@angular/core';
 Import the store and rollout token:
 
 ```ts
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
 import { WEB_PLAYER_SHARED_CONTROLS } from '../player-controls';
 ```
 
@@ -577,7 +577,7 @@ Update the services import in
 `libs/ui/playback/src/lib/web-player-view/web-player-view.component.ts`:
 
 ```ts
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
 ```
 
 Import the rollout symbols:

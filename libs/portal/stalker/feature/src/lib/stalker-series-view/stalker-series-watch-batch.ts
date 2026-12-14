@@ -1,6 +1,6 @@
-import type { Logger } from '@iptvnator/portal/shared/util';
-import type { PlaybackPositionData } from '@iptvnator/shared/interfaces';
-import type { SeasonContainerSeriesPlaybackToggleRequest } from '@iptvnator/ui/components';
+import type { Logger } from '@streamdock/portal/shared/util';
+import type { PlaybackPositionData } from '@streamdock/shared/interfaces';
+import type { SeasonContainerSeriesPlaybackToggleRequest } from '@streamdock/ui/components';
 import { StalkerSeriesPositionPartialSaveError } from './stalker-series-position-compatibility';
 
 export interface StalkerWatchToggleFeedback {

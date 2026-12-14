@@ -4,7 +4,7 @@ import {
     SOURCE_SYNC_CONNECTION,
     SOURCE_SYNC_DISCONNECT,
     SOURCE_SYNC_REQUEST,
-} from '@iptvnator/shared/interfaces/ipc-commands';
+} from '@streamdock/shared/interfaces/ipc-commands';
 import {
     readSourceServerConfig,
     saveSourceServerConfig,
@@ -113,7 +113,7 @@ describe('native source transport and connection IPC', () => {
                 headers: {
                     Authorization: 'Bearer synthetic-nas-token',
                     'If-Match': '"old"',
-                    'X-IPTVnator-Instance-Id': 'nas',
+                    'X-StreamDock-Instance-Id': 'nas',
                 },
             }),
             {

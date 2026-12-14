@@ -9,7 +9,7 @@ import type {
     ServerInstanceInfo,
     ServerStorageStatusResponse,
     ServerUserStateResponse,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type { ServerStorage } from './server-storage';
 
 function app(

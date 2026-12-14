@@ -14,11 +14,11 @@ import { Home, CatalogScreen } from './screens';
 import { Detail } from './detail';
 import { useDetailSeason } from './use-detail-season';
 import { Live } from './live';
-import { Backdrop, TvIcon } from '@iptvnator/tv/ui';
+import { Backdrop, TvIcon } from '@streamdock/tv/ui';
 import { useMetadata } from './use-metadata';
 import { useSeriesContext } from './use-series-context';
 import { useSeriesDetails } from './use-series-details';
-import { mediaTitle } from '@iptvnator/tv/util';
+import { mediaTitle } from '@streamdock/tv/util';
 import { PersonPage } from './person-page';
 import type { FilmographyMemory } from './use-filmography-search';
 const navigation: [View, string][] = [

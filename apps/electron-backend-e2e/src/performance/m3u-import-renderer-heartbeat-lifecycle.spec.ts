@@ -1,5 +1,5 @@
 /* eslint-disable playwright/expect-expect -- This is a Node assertion-based lifecycle test. */
-import { RENDERER_PERFORMANCE_PHASE_HOOK_KEY } from '@iptvnator/shared/logging';
+import { RENDERER_PERFORMANCE_PHASE_HOOK_KEY } from '@streamdock/shared/logging';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { mkdtemp, rm } from 'node:fs/promises';

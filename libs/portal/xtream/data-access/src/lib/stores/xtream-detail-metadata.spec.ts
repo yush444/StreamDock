@@ -1,4 +1,4 @@
-import { XtreamSerieInfo, XtreamVodInfo } from '@iptvnator/shared/interfaces';
+import { XtreamSerieInfo, XtreamVodInfo } from '@streamdock/shared/interfaces';
 import {
     stripXtreamSerieInfoPlaceholders,
     stripXtreamVodInfoPlaceholders,

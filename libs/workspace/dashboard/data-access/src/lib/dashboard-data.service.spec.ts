@@ -5,19 +5,19 @@ import { TranslateService } from '@ngx-translate/core';
 import {
     selectAllPlaylistsMeta,
     selectPlaylistsLoadingFlag,
-} from '@iptvnator/m3u-state';
+} from '@streamdock/m3u-state';
 import { EMPTY, of, Subject } from 'rxjs';
-import { DatabaseService, PlaylistsService } from '@iptvnator/services';
+import { DatabaseService, PlaylistsService } from '@streamdock/services';
 import {
     PlaybackPositionData,
     Playlist,
     PlaylistMeta,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     PORTAL_PLAYBACK_POSITIONS,
     getOpenCollectionDetailItemState,
-} from '@iptvnator/portal/shared/util';
-import { XTREAM_DATA_SOURCE } from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/shared/util';
+import { XTREAM_DATA_SOURCE } from '@streamdock/portal/xtream/data-access';
 import {
     DashboardDataService,
     DashboardFavoriteItem,

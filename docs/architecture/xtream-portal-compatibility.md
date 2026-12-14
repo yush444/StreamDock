@@ -371,7 +371,7 @@ collection load.
 ## Connection Input
 
 Xtream server URLs are normalized through
-`normalizeXtreamServerUrl` from `@iptvnator/shared/interfaces`.
+`normalizeXtreamServerUrl` from `@streamdock/shared/interfaces`.
 
 Rules:
 
@@ -392,7 +392,7 @@ the normalized `serverUrl` plus trimmed credentials.
 ### Explicit protocol discovery
 
 Add and Edit source share `XtreamConnectionTestService` and form-owned
-`createXtreamConnectionTestState` (`@iptvnator/services`). The explicit
+`createXtreamConnectionTestState` (`@streamdock/services`). The explicit
 **Test HTTPS and HTTP** button has a visible, accessible pre-request notice
 that credentials may be sent over unencrypted HTTP. Clicking that action supplies
 `allowHttpFallback`; the service defaults it to false, so an ordinary programmatic
@@ -578,6 +578,9 @@ introduced. Unknown/empty formats and manual HLS/TS have no alternative.
 `WebPlayerLiveAutoFormat` may consume that alternative once per mounted logical
 live session, in the same selected web player, after an owned terminal network
 diagnostic with HTTP 4xx/5xx, before the native video element reports `playing`.
+A fatal HLS `levelParsingError` at the level stage may also consume that same
+single attempt after `playing`, without requiring an HTTP status. This narrow
+exception does not rearm the budget or change the selected engine.
 A successful manifest is not playback. HLS key/media/unknown-stage failures,
 DRM payloads, content-info VOD/episodes, and catch-up are excluded. Generic
 network failures, status zero, cancellation, timeouts without an HTTP response,

@@ -1,7 +1,7 @@
 import {
     EpgItem,
     parseXtreamServerLocalDateTime,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 /**
  * Raw EPG listing from API (before decoding)
  */

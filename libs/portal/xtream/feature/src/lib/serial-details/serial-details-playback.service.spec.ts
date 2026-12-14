@@ -1,18 +1,18 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { PlaybackHistoryGate } from '@iptvnator/playback/data-access';
+import { PlaybackHistoryGate } from '@streamdock/playback/data-access';
 import {
     PORTAL_EXTERNAL_PLAYBACK,
     PORTAL_PLAYBACK_POSITIONS,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
-import { PlaybackPositionRuntimeBridgeService } from '@iptvnator/services';
+} from '@streamdock/portal/shared/util';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
+import { PlaybackPositionRuntimeBridgeService } from '@streamdock/services';
 import type {
     ExternalPlayerSession,
     XtreamSerieEpisode,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     SerialDetailsPlaybackService,
     type XtreamSerieDetailsView,
@@ -138,6 +138,19 @@ afterEach(async () => {
 });
 
 describe('SerialDetailsPlaybackService page token', () => {
+    it('flushes the exact closing native position under the correct episode identity', () => {
+        const page = createPage();
+        page.inlinePlayback.set({ streamUrl: 'https://example.com/ep.mp4', title: 'Episode',
+            contentInfo: { playlistId: 'xtream-1', contentXtreamId: 1002,
+                contentType: 'episode', seriesXtreamId: 103, seasonNumber: 1, episodeNumber: 2 } });
+        page.handleInlineTimeUpdate({ currentTime: 120, duration: 600 });
+        page.handleInlineTimeUpdate({ currentTime: 124.7, duration: 600, final: true });
+        expect(savePlaybackPosition).toHaveBeenLastCalledWith('xtream-1', expect.objectContaining({
+            contentXtreamId: 1002, seriesXtreamId: 103, seasonNumber: 1, episodeNumber: 2,
+            positionSeconds: 124,
+        }));
+        expect(savePlaybackPosition).toHaveBeenCalledTimes(2);
+    });
     it('gives a recreated page of the same series a token of its own', () => {
         const first = createPage();
         const firstOwner = first.launchOwner();

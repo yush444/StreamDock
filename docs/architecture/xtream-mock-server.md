@@ -451,7 +451,7 @@ This scenario is reserved for release screenshots and marketing materials:
   the deterministic SVG fallback for their missing backdrops; the newest 20
   appear first in the VOD catalog
 - showcase metadata comes from the provider-neutral
-  `@iptvnator/shared/marketing-fixtures` catalog shared with the Stalker mock
+  `@streamdock/shared/marketing-fixtures` catalog shared with the Stalker mock
 - posters and backdrops are served from committed PNG files in
   `apps/xtream-mock-server/public/marketing/{poster,backdrop}/`
 - `tools/release/generate-marketing-artwork.ts` generates the PNGs with
@@ -594,7 +594,7 @@ in a detached process group of its own. The kill therefore reached only
 the next run fail with "…/health is already used" or, with
 `reuseExistingServer`, silently reuse a stale server. `node --import tsx` keeps
 the server a single process in Playwright's group. `TSX_TSCONFIG_PATH` stands in
-for the serve target's `--tsconfig` flag and is required for the `@iptvnator/*`
+for the serve target's `--tsconfig` flag and is required for the `@streamdock/*`
 path aliases. `project-config.spec.ts` pins which configs start which mock,
 and fails if any of them launches a mock through Nx or a new config starts one
 without being listed there. The `serve` targets remain the entry point

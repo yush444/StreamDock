@@ -2,7 +2,7 @@ import type { Signal } from '@angular/core';
 import type {
     PlaybackPositionData,
     ResolvedPortalPlayback,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 /**
  * Throttled persistence of the inline player's position.
@@ -39,7 +39,11 @@ export interface InlinePlaybackPositionWriter {
      * the same answer to carry a timecode across, and one latch has to serve
      * both or the two disagree about where playback is.
      */
-    handleTimeUpdate(event: { currentTime: number; duration: number }): boolean;
+    handleTimeUpdate(event: {
+        currentTime: number;
+        duration: number;
+        final?: boolean;
+    }): boolean;
     /** Clears the throttle and the resume latch for a new playback. */
     reset(): void;
 }
@@ -87,7 +91,7 @@ export function createInlinePlaybackPositionWriter(
             }
 
             const now = Date.now();
-            if (now - lastSaveTime <= throttleMs) {
+            if (!event.final && now - lastSaveTime <= throttleMs) {
                 return true;
             }
             lastSaveTime = now;

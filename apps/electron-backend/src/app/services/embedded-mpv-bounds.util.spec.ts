@@ -1,4 +1,4 @@
-import { EmbeddedMpvBounds } from '@iptvnator/shared/interfaces';
+import { EmbeddedMpvBounds } from '@streamdock/shared/interfaces';
 import {
     NativeViewBoundsContext,
     toNativeViewBounds,

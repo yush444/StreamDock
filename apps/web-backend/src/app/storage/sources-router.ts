@@ -2,13 +2,13 @@ import express, { Router, type Request, type Response } from 'express';
 import {
     type Playlist,
     type SourceDefinition,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     applySourceDefinition,
     sourceFromPlaylist,
     sourceFingerprint,
     validateSource,
-} from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/shared/interfaces/source-definition';
 import { matchesEtag } from './etag-match';
 import {
     deleteAllPlaylistsWithState,

@@ -3,12 +3,12 @@ import { TranslateModule } from '@ngx-translate/core';
 import {
     readServerAccessToken,
     writeServerAccessToken,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     SERVER_STORAGE_CONFIG,
     ServerApiError,
     ServerStorageSession,
-} from '@iptvnator/services/server-storage';
+} from '@streamdock/services/server-storage';
 import { REMEMBERED_SERVER_KEY } from './server-storage-start';
 import { ServerSignInComponent } from './server-sign-in.component';
 

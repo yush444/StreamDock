@@ -17,6 +17,7 @@ export * from './lib/playlists.service';
 export * from './lib/playlist-storage-backend';
 export * from './lib/portal-status.service';
 export * from './lib/runtime-capabilities.service';
+export * from './lib/ios-bridge';
 export * from './lib/settings-store.service';
 export * from './lib/sort.service';
 export * from './lib/tmdb';

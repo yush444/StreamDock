@@ -5,13 +5,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import {
     PORTAL_PLAYER,
     UnifiedCollectionItem,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     StreamResolverService,
     UnifiedRecentDataService,
-} from '@iptvnator/portal/shared/data-access';
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
-import { VideoPlayer } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/shared/data-access';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
+import { VideoPlayer } from '@streamdock/shared/interfaces';
 import { UnifiedLiveTabComponent } from './unified-live-tab.component';
 
 /**

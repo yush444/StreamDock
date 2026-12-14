@@ -140,7 +140,7 @@ describe('Electron app security helpers', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         delete process.env.ELECTRON_IS_DEV;
-        delete process.env.IPTVNATOR_ENABLE_EMBEDDED_MPV_EXPERIMENT;
+        delete process.env.STREAMDOCK_ENABLE_EMBEDDED_MPV_EXPERIMENT;
         delete process.env.IPTVNATOR_ENABLE_EMBEDDED_MPV_FRAME_COPY;
         mockIsEmbeddedMpvFeatureEnabled.mockReturnValue(false);
         mockIsFrameCopyRuntimeUsable.mockReturnValue(false);

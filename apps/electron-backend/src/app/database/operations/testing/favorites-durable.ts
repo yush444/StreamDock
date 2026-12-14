@@ -7,8 +7,8 @@ import { verifyUnlockedFavoriteDuplicate } from './favorites-locked-duplicate';
 import { verifyRestoredFavoriteSnapshot } from './favorites-restore-snapshot';
 import { createFavoriteTestCatalog } from './favorites-test-catalog';
 import { eq, sql } from 'drizzle-orm';
-import { closeDatabase, initDatabase } from '@iptvnator/shared/database';
-import * as schema from '@iptvnator/shared/database/schema';
+import { closeDatabase, initDatabase } from '@streamdock/shared/database';
+import * as schema from '@streamdock/shared/database/schema';
 import { setParentalLockActive } from '../../parental-lock-state';
 import {
     addFavorite,

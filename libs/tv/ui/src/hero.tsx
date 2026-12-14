@@ -1,4 +1,4 @@
-import { mediaTitle, type Media, type Progress } from '@iptvnator/tv/util';
+import { mediaTitle, type Media, type Progress } from '@streamdock/tv/util';
 export function Hero({
     item,
     open,

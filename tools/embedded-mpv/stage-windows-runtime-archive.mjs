@@ -225,13 +225,13 @@ function writeGeneratedManifest(destinationPath, archiveSha256) {
             : {}),
         ffmpeg: {
             licensePolicy:
-                'The upstream archive describes statically linked FFmpeg as LGPLv3; IPTVnator does not independently certify its complete static dependency closure.',
+                'The upstream archive describes statically linked FFmpeg as LGPLv3; StreamDock does not independently certify its complete static dependency closure.',
             configureFlags:
                 'Not embedded in the upstream binary archive; consult the pinned upstream build run.',
         },
         mpv: {
             licensePolicy:
-                'The upstream archive describes libmpv as LGPLv2.1+ with GPL-only features disabled; IPTVnator verifies only the checksum and required files.',
+                'The upstream archive describes libmpv as LGPLv2.1+ with GPL-only features disabled; StreamDock verifies only the checksum and required files.',
             mesonFlags:
                 'Not embedded in the upstream binary archive; consult the pinned upstream build run.',
         },

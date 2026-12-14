@@ -10,22 +10,22 @@ import {
     viewChild,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { PlaylistSwitcherComponent } from '@iptvnator/playlist/shared/ui';
-import type { PlaylistMeta } from '@iptvnator/shared/interfaces';
+import { PlaylistSwitcherComponent } from '@streamdock/playlist/shared/ui';
+import type { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ResizableDirective } from '@iptvnator/ui/components';
+import { ResizableDirective } from '@streamdock/ui/components';
 import {
     focusIfFocusLost,
     LiveLayoutSidebarStateService,
     PortalRailSection,
-} from '@iptvnator/portal/shared/util';
-import { StalkerStore } from '@iptvnator/portal/stalker/data-access';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/shared/util';
+import { StalkerStore } from '@streamdock/portal/stalker/data-access';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
 import {
     WorkspaceShellContextDrawerService,
     WorkspacePortalContext,
     WorkspaceShellContextPanel,
-} from '@iptvnator/workspace/shell/util';
+} from '@streamdock/workspace/shell/util';
 import { WorkspaceCollectionContextPanelComponent } from '../../../workspace-context-panel/workspace-collection-context-panel.component';
 import { WorkspaceContextPanelComponent } from '../../../workspace-context-panel/workspace-context-panel.component';
 import { WorkspaceSettingsContextPanelComponent } from '../../../workspace-context-panel/workspace-settings-context-panel.component';

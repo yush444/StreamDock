@@ -30,7 +30,7 @@ async function createAfterPackFixture(targets) {
             packager: {
                 executableName: 'iptvnator',
                 appInfo: {
-                    productName: 'IPTVnator',
+                    productName: 'StreamDock',
                 },
             },
         },
@@ -137,7 +137,7 @@ for (const targetName of ['appimage', 'deb', 'rpm', 'pacman', 'snap']) {
             await fs.readFile(fixture.executablePath, 'utf8'),
             createLoaderScript({
                 executableName: 'iptvnator',
-                productName: 'IPTVnator',
+                productName: 'StreamDock',
             })
         );
         assert.deepEqual(

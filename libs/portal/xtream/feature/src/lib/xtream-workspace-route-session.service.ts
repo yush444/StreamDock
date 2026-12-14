@@ -8,14 +8,18 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
-import { PlaylistContextFacade } from '@iptvnator/playlist/shared/util';
-import { PortalRailSection } from '@iptvnator/portal/shared/util';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
+import { PortalRailSection } from '@streamdock/portal/shared/util';
 import {
     XtreamCachedContentScope,
     PortalStatusType,
     XtreamStore,
-} from '@iptvnator/portal/xtream/data-access';
-import { SourceActivityService } from '@iptvnator/services';
+} from '@streamdock/portal/xtream/data-access';
+import {
+    RuntimeCapabilitiesService,
+    SourceActivityService,
+} from '@streamdock/services';
+import { AndroidLiveCategorySession } from './android-live-category-session.service';
 import {
     toXtreamPlaylistData,
     shouldBootstrapXtreamPlaylist,
@@ -121,6 +125,8 @@ export class XtreamWorkspaceRouteSession {
     private readonly router = inject(Router);
     private readonly xtreamStore = inject(XtreamStore);
     private readonly activity = inject(SourceActivityService);
+    private readonly runtime = inject(RuntimeCapabilitiesService);
+    private readonly liveCategorySession = inject(AndroidLiveCategorySession);
     /** Sources this sync loop holds busy, released when the loop settles. */
     private readonly heldSources = new Map<string, () => void>();
 
@@ -214,6 +220,16 @@ export class XtreamWorkspaceRouteSession {
     }
 
     private async syncRouteContext(): Promise<void> {
+        const syncRoutePath = getRoutePath(this.router.url);
+        if (
+            this.runtime.isMobileShell &&
+            this.xtreamStore.selectedContentType() === 'live'
+        ) {
+            this.liveCategorySession.remember(
+                this.xtreamStore.playlistId(),
+                this.xtreamStore.selectedCategoryId()
+            );
+        }
         const routeContext = this.playlistContext.syncFromUrl(this.router.url);
         const playlistId =
             routeContext.provider === 'xtreams'
@@ -308,6 +324,31 @@ export class XtreamWorkspaceRouteSession {
             canUseCachedContent,
             cacheScope
         );
+        // A removed, hidden or newly locked category must not leave a
+        // restored root trapped in an empty channel rail. Explicit links
+        // continue through the existing category route guard.
+        if (
+            this.runtime.isMobileShell &&
+            section === 'live' &&
+            playlistId &&
+            getRoutePath(this.router.url) === syncRoutePath &&
+            getXtreamRouteCategoryId(this.router.url, section) === null
+        ) {
+            const restored = this.xtreamStore.selectedCategoryId();
+            if (
+                restored !== null &&
+                !this.xtreamStore
+                    .getCategoriesBySelectedType()
+                    .some(
+                        (category) =>
+                            Number(category.category_id ?? category.id) ===
+                            restored
+                    )
+            ) {
+                this.liveCategorySession.forget(playlistId);
+                this.xtreamStore.setSelectedCategory(null);
+            }
+        }
     }
 
     private syncRouteState(
@@ -337,7 +378,20 @@ export class XtreamWorkspaceRouteSession {
             return section;
         }
 
-        this.xtreamStore.setSelectedCategory(routeCategoryId);
+        const categoryId =
+            this.runtime.isMobileShell && section === 'live'
+                ? (routeCategoryId ??
+                  this.liveCategorySession.categoryFor(
+                      this.xtreamStore.playlistId()
+                  ))
+                : routeCategoryId;
+        this.xtreamStore.setSelectedCategory(categoryId);
+        if (this.runtime.isMobileShell && section === 'live') {
+            this.liveCategorySession.remember(
+                this.xtreamStore.playlistId(),
+                categoryId
+            );
+        }
 
         return section;
     }

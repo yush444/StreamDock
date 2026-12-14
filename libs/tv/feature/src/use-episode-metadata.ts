@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
-import { TvMetadata } from '@iptvnator/tv/data-access';
-import { Media } from '@iptvnator/tv/util';
+import { TvMetadata } from '@streamdock/tv/data-access';
+import { Media } from '@streamdock/tv/util';
 
 /** Season requests share the selection's client/cache and cannot publish across navigation. */
 export function useEpisodeMetadata(

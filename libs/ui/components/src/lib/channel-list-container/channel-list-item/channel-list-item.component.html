@@ -58,6 +58,7 @@
                     <div class="epg-title">
                         {{ program.title }}
                     </div>
+                    @if (!programmeSummaryOnly()) {
                     <div class="epg-timeline">
                         <span class="epg-time">{{
                             programDisplayMs(
@@ -80,6 +81,7 @@
                             ) | date: 'HH:mm'
                         }}</span>
                     </div>
+                    }
                 } @else if (!isRadio()) {
                     <div class="epg-placeholder">
                         {{ 'EPG.NO_PROGRAM_INFO' | translate }}

@@ -2,9 +2,9 @@ import { inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { PlaylistActions } from '@iptvnator/m3u-state';
-import { PlaylistsService } from '@iptvnator/services';
-import { SourceSyncService } from '@iptvnator/services/source-sync';
+import { PlaylistActions } from '@streamdock/m3u-state';
+import { PlaylistsService } from '@streamdock/services';
+import { SourceSyncService } from '@streamdock/services/source-sync';
 
 export function initializeSourceSync(): Promise<void> {
     const store = inject(Store);

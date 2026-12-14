@@ -2,8 +2,8 @@ import {
     TmdbEnrichmentService,
     extractYear,
     loadTmdbMergers,
-} from '@iptvnator/services';
-import { StalkerVodInfo, TmdbMediaType } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import { StalkerVodInfo, TmdbMediaType } from '@streamdock/shared/interfaces';
 import { StalkerVodSource } from '../models';
 import {
     firstNonBlankStalkerIdText,

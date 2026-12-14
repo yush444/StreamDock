@@ -8,16 +8,16 @@ import {
     hydrateUserData,
     LatestRequest,
     Source,
-} from '@iptvnator/tv/util';
+} from '@streamdock/tv/util';
 import {
     UserDataRepository,
     createProvider,
     ProviderTransport,
-} from '@iptvnator/tv/data-access';
+} from '@streamdock/tv/data-access';
 import {
     XtreamClient,
     resolveXtreamVodPlaybackSource,
-} from '@iptvnator/portal/xtream/client';
+} from '@streamdock/portal/xtream/client';
 const source: Source = {
     id: 'a',
     provider: 'xtream',

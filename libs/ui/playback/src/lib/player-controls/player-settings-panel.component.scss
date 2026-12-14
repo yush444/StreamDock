@@ -252,6 +252,13 @@
     color: var(--pc-text-secondary, #9aa3b2);
 }
 
+.player-settings__option.player-settings__programme {
+    flex: 0 0 auto;
+    justify-content: space-between;
+    min-height: 44px;
+    background: var(--pc-chip-bg, rgba(255, 255, 255, 0.06));
+}
+
 .player-settings__option:hover,
 .player-settings__option:focus-visible {
     background: var(--pc-hover, rgba(255, 255, 255, 0.1));

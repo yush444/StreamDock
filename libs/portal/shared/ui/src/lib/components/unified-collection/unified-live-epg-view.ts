@@ -4,31 +4,31 @@ import {
     getM3uArchiveDays,
     getM3uCatchupWindowEndSeconds,
     isM3uCatchupPlaybackSupported,
-} from '@iptvnator/shared/m3u-utils';
-import { ResolvedLiveCollectionDetail } from '@iptvnator/portal/shared/data-access';
+} from '@streamdock/shared/m3u-utils';
+import { ResolvedLiveCollectionDetail } from '@streamdock/portal/shared/data-access';
 import {
     LiveEpgPanelState,
     persistLiveEpgPanelState,
     restoreLiveEpgPanelState,
     UnifiedCollectionItem,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     EpgDateNavigationDirection,
     getTodayEpgDateKey,
     shiftEpgDateKey,
-} from '@iptvnator/ui/epg';
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
+} from '@streamdock/ui/epg';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
 import {
     Channel,
     EpgItem,
     EpgProgram,
     EpgViewMode,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     buildCatchupTimelineSegments,
     type PlayerTimelineSegment,
-} from '@iptvnator/ui/playback';
-import { LiveEpgPanelSummary } from '@iptvnator/ui/shared-portals';
+} from '@streamdock/ui/playback';
+import { LiveEpgPanelSummary } from '@streamdock/ui/shared-portals';
 import {
     getLiveEpgPanelSummary,
     toEpgProgram,

@@ -2,9 +2,9 @@ import {
     StalkerContentTypes,
     type StalkerVodSource,
     stalkerWithheldRowKey,
-} from '@iptvnator/portal/stalker/data-access';
-import type { ParentalLockService } from '@iptvnator/services';
-import { ALL_CATEGORIES_WITHHELD } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/stalker/data-access';
+import type { ParentalLockService } from '@streamdock/services';
+import { ALL_CATEGORIES_WITHHELD } from '@streamdock/shared/interfaces';
 
 export type StalkerSearchContentType = 'vod' | 'series';
 

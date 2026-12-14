@@ -76,7 +76,7 @@ UIDs continue to use stream URLs so saved favorites ordering remains compatible.
 Temporary portal URLs, catch-up URLs, headers, DRM data, and alternative source
 payloads are transport details and must not change this logical identity. A
 content or episode change must produce a different key. The serialized key is
-created with `createPlaybackSessionKey()` from `@iptvnator/playback/util` so
+created with `createPlaybackSessionKey()` from `@streamdock/playback/util` so
 delimiter-bearing provider IDs remain unambiguous.
 
 The key is host-owned and stable only for the logical selection represented by
@@ -324,7 +324,7 @@ Favorite (`vod-details-watched.service.ts`), Stalker a labelled button
 inside the shared `app-vod-details` component, wired by the routed
 catalog detail and by the collection inline detail (Favorites / Recent).
 Both hosts delegate to `createVodWatchedToggle()` in
-`@iptvnator/portal/shared/util`:
+`@streamdock/portal/shared/util`:
 
 - **Marking** writes a full-progress `vod` position row — the same shape
   playback leaves behind, so catalog badges, the dashboard and the
@@ -491,7 +491,7 @@ Every detail host therefore keeps these rules:
   own are left alone. With instance reuse off, a second detached player would
   otherwise start beside the first. Stalker hosts use
   `replaceOwnedExternalSession` from
-  `@iptvnator/portal/shared/util`; the Xtream pages use
+  `@streamdock/portal/shared/util`; the Xtream pages use
   `closeRunningExternalSession` with the same outcome rules.
 - **Unconfirmed teardown cancels the launch.** A live session without a
   closer, or a close that rejects, leaves the running player in place and
@@ -508,7 +508,7 @@ Every detail host therefore keeps these rules:
 - **Pending starts are owner-scoped.** A start still resolving holds the
   actions of its own title only: another title shown by the reused page is
   not blocked by it. Movie hosts track starts with
-  `createPendingPlaybackStart` (`@iptvnator/portal/shared/util`): only the
+  `createPendingPlaybackStart` (`@streamdock/portal/shared/util`): only the
   latest start may clear the flag, and `isPendingFor(owner)` answers for one
   owner. The Stalker movie hosts, whose starts wait on a portal round trip,
   also `retire(owner)` when the selection leaves it, so a start that never
@@ -616,13 +616,13 @@ applies when the host starts the next playback.
 Video.js, HTML5, and ArtPlayer
 report native media errors, hls.js errors, Video.js/VHS errors, Shaka errors,
 mpegts.js errors, and HLS manifest codec metadata into the DOM-free classifiers
-exported by `@iptvnator/playback/util`.
+exported by `@streamdock/playback/util`.
 
 The canonical recovery flow is:
 
 ```text
 engine public error
-  -> sanitized PlaybackDiagnostic (@iptvnator/playback/util)
+  -> sanitized PlaybackDiagnostic (@streamdock/playback/util)
   -> recommendPlaybackRecovery(context)
   -> ranked maximum-three action model
   -> WebPlayerView session-local user action
@@ -819,7 +819,7 @@ truncated label or clipped content.
 URL extension metadata is filtered before diagnostics and player selection use it. Web script extensions such as `.php` are not shown as stream containers; explicit media query metadata such as `extension=ts` or `format=m3u8` is preferred when present.
 
 The HTML5 player and ArtPlayer choose their source engine from one URL rule,
-`resolvePlaybackUrlSourceKind()` in `@iptvnator/playback/util`, which maps the
+`resolvePlaybackUrlSourceKind()` in `@streamdock/playback/util`, which maps the
 normalized media extension to `dash` (`mpd`), `hls` (`m3u8`/`m3u`), `mpegts`
 (`ts`, `m2ts`, and extension-less proxy/script URLs) or `native` (every other
 container: `mkv`, `webm`, `mp4`, `avi`, `mov`, `m4v`, audio files). hls.js
@@ -1283,7 +1283,7 @@ its stream has really played, so a stream that fails straight away never
 reaches history.
 
 - Writers do not persist on selection. They hand the write to
-  `PlaybackHistoryGate` (`@iptvnator/playback/data-access`) with
+  `PlaybackHistoryGate` (`@streamdock/playback/data-access`) with
   `defer(target, commit)`, where the target is what the playback will be
   known by: the host's `playbackSessionKey` (M3U) and/or stream URLs. The Stalker resolver defers
   by the resolved (possibly temporary) link; the persisted row still stores

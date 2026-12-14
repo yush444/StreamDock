@@ -1,6 +1,6 @@
-import type { UserDataStorage } from '@iptvnator/services';
-import { PwaXtreamBackupStorage } from '@iptvnator/services/pwa-xtream-backup-storage';
-import type { XtreamPendingRestoreState } from '@iptvnator/shared/interfaces';
+import type { UserDataStorage } from '@streamdock/services';
+import { PwaXtreamBackupStorage } from '@streamdock/services/pwa-xtream-backup-storage';
+import type { XtreamPendingRestoreState } from '@streamdock/shared/interfaces';
 
 /** Load backup persistence only for a restore, sharing the initial import contract. */
 export function restorePwaXtreamUserData(

@@ -1,8 +1,8 @@
 import {
     PlaylistUpdateState,
     type SourceDefinition,
-} from '@iptvnator/shared/interfaces';
-import { applySourceDefinition } from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/shared/interfaces';
+import { applySourceDefinition } from '@streamdock/shared/interfaces/source-definition';
 import type { DataService } from '../data.service';
 import { materializeSource } from './source-materializer';
 

@@ -12,30 +12,30 @@ import {
     isXtreamAccountPlaylist,
     normalizeDashboardRailsSettings,
     playlistDisplayLabel,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-import { isPortalPlaybackWatched } from '@iptvnator/portal/shared/util';
+import { isPortalPlaybackWatched } from '@streamdock/portal/shared/util';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
     EmptyStateComponent,
     PlaylistInfoComponent,
     PlaylistRefreshActionService,
-} from '@iptvnator/playlist/shared/ui';
+} from '@streamdock/playlist/shared/ui';
 import {
     WORKSPACE_SHELL_ACTIONS,
     WorkspacePlaylistType,
-} from '@iptvnator/workspace/shell/util';
-import { DialogService } from '@iptvnator/ui/components';
-import { PlaylistActions } from '@iptvnator/m3u-state';
+} from '@streamdock/workspace/shell/util';
+import { DialogService } from '@streamdock/ui/components';
+import { PlaylistActions } from '@streamdock/m3u-state';
 import {
     PlaylistDeleteActionService,
     RuntimeCapabilitiesService,
     SettingsStore,
     injectTranslationTick,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     DashboardDataService,
     DashboardFavoriteItem,
@@ -48,7 +48,7 @@ import {
     DashboardTrendingService,
     GlobalRecentItem,
     resolveSourceExpiryBadge,
-} from '@iptvnator/workspace/dashboard/data-access';
+} from '@streamdock/workspace/dashboard/data-access';
 import { createDashboardRailSkeletons } from './dashboard-rail-skeletons';
 import { connectDashboardTmdbRails } from './dashboard-tmdb-rails';
 import { DashboardRailComponent } from './dashboard-rail.component';
@@ -57,7 +57,7 @@ import type {
     DashboardRailCard,
     DashboardRailActionSelection,
 } from './dashboard-rail.component';
-import type { PlaylistMeta } from '@iptvnator/shared/interfaces';
+import type { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { DashboardPortalLiveEpgPresenter } from './dashboard-portal-live-epg.presenter';
 import { DashboardHeroComponent } from './dashboard-hero.component';
 import { DashboardMobileSourcesComponent } from './dashboard-mobile-sources.component';
@@ -104,7 +104,7 @@ import type {
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         '[class.rails-page-host--empty]':
-            '!isAndroid && ready() && !hasPlaylists()',
+            '!isMobileShell && ready() && !hasPlaylists()',
     },
     providers: [
         DashboardLiveEpgClock,
@@ -138,7 +138,7 @@ export class WorkspaceDashboardRailsComponent {
     readonly ready = this.data.dashboardReady;
     readonly xtreamPlaylistCount = this.data.xtreamPlaylistCount;
     readonly isElectron = this.runtime.isElectron;
-    readonly isAndroid = this.runtime.isAndroid;
+    readonly isMobileShell = this.runtime.isMobileShell;
 
     readonly skeletonRails = SKELETON_RAILS;
     readonly liveRailTitleKeyForSource = liveRailTitleKeyForSource;
@@ -153,7 +153,7 @@ export class WorkspaceDashboardRailsComponent {
             .filter(isContinueWatchingRecentItem)
             .filter(
                 (item) =>
-                    !this.isAndroid || this.data.hasStartedPlaybackForItem(item)
+                    !this.isMobileShell || this.data.hasStartedPlaybackForItem(item)
             )
             .slice(0, RAIL_ITEM_LIMIT)
             .map((item) => this.toRecentCard(item));
@@ -480,6 +480,7 @@ export class WorkspaceDashboardRailsComponent {
     private toRecentCard(item: GlobalRecentItem): DashboardRailCard {
         const position = this.data.getPlaybackPositionForItem(item);
         const watchProgress = playbackProgressPercent(position);
+        const resume = this.isMobileShell ? this.data.getRecentItemPlaybackNavigation(item) : null;
         const episodeBadge = buildDashboardEpisodeBadge(
             item,
             position,
@@ -495,11 +496,10 @@ export class WorkspaceDashboardRailsComponent {
             epgLookupKey: item.epg_lookup_key,
             epgPlaylistId: item.playlist_id,
             liveEpgSourceKey: buildDashboardPortalLiveEpgKey(item),
-            link: this.data.getRecentItemLink(item),
-            // Default click is detail-only for every card — an in-progress
-            // series no longer auto-plays on click (issue #1441); resuming
-            // moved to the ⋮ menu below. The hero CTA keeps the resume state.
-            state: this.data.getRecentItemDetailNavigationState(item),
+            link: resume?.link ?? this.data.getRecentItemLink(item),
+            // Android resumes the saved movie or exact episode on tap.
+            // Desktop stays detail-only (issue #1441), with Resume in ⋮.
+            state: resume?.state ?? this.data.getRecentItemDetailNavigationState(item),
             watchProgress,
             episodeBadge,
             // What still separates one card from the next: where in the

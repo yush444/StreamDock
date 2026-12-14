@@ -1,4 +1,4 @@
-import type { PairingState } from '@iptvnator/tv/data-access';
+import type { PairingState } from '@streamdock/tv/data-access';
 export function PhoneReview({
     state,
     busy,

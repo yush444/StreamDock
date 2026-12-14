@@ -1,4 +1,4 @@
-import { TmdbRecommendation } from '@iptvnator/shared/interfaces';
+import { TmdbRecommendation } from '@streamdock/shared/interfaces';
 import {
     buildCatalogTitleIndex,
     lookupCatalogTitle,

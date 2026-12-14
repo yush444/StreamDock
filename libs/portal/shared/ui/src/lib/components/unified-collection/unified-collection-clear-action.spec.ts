@@ -4,9 +4,9 @@ import { TranslateService } from '@ngx-translate/core';
 import {
     CollectionMode,
     UnifiedCollectionDataService,
-} from '@iptvnator/portal/shared/data-access';
-import { UnifiedCollectionItem } from '@iptvnator/portal/shared/util';
-import { ConfirmDialogData, DialogService } from '@iptvnator/ui/components';
+} from '@streamdock/portal/shared/data-access';
+import { UnifiedCollectionItem } from '@streamdock/portal/shared/util';
+import { ConfirmDialogData, DialogService } from '@streamdock/ui/components';
 import { createClearCollectionAction } from './unified-collection-clear-action';
 
 const recentItem: UnifiedCollectionItem = {

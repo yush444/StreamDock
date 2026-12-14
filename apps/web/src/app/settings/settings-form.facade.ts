@@ -1,4 +1,4 @@
-import { normalizeAgeRatingCountry } from '@iptvnator/shared/interfaces/age-rating';
+import { normalizeAgeRatingCountry } from '@streamdock/shared/interfaces/age-rating';
 import {
     DestroyRef,
     inject,
@@ -8,17 +8,17 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormArray, FormBuilder } from '@angular/forms';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
 import {
     EpgSourceReconciliationError,
     RuntimeCapabilitiesService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     CoverSize,
     EpgViewMode,
     Language,
     Theme,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { SettingsSnackbarService } from './settings-snackbar.service';
 import { SettingsStore } from '../services/settings-store.service';
 import { SettingsService } from '../services/settings.service';

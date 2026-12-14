@@ -8,7 +8,7 @@ import {
 import {
     PlaybackPositionData,
     XtreamSerieEpisode,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { resolveAutoSelectedSeason } from './season-auto-select.util';
 
 export interface SeasonAutoSelectSources {

@@ -336,7 +336,7 @@ dead source must never stall startup (issue #931):
   `autoRefresh`, `favorites`, `userAgent`) onto the freshly parsed playlist.
 - Playlist URLs frequently carry Xtream-style `username`/`password` query parameters,
   so refresh logging goes through `redactSensitiveData()` from
-  `@iptvnator/shared/logging`.
+  `@streamdock/shared/logging`.
 
 ### Refresh Cancellation Performance Regression
 
@@ -803,7 +803,7 @@ wherever a guide exists, the browser PWA's provider guides included.
 
 Both components stay presentation-focused; the reusable, view-agnostic pieces
 (shared by the timeline and the list) are split out and re-exported from
-`@iptvnator/ui/epg`:
+`@streamdock/ui/epg`:
 
 - `epg-timeline.utils.ts` (axis/blocks/date helpers) + `epg-timeline-render.util.ts`
   (short-programme tiers, grouping, zoom bounds) — the ribbon geometry.
@@ -946,7 +946,7 @@ action is reachable whichever view the setting selects.
 Some M3U providers declare XMLTV sources in the playlist header instead of
 requiring the user to add them in Settings. The importer extracts EPG URLs from
 `#EXTM3U` header attributes `x-tvg-url`, `url-tvg`, and `tvg-url` in
-`@iptvnator/shared/m3u-utils`, then stores the normalized, deduplicated
+`@streamdock/shared/m3u-utils`, then stores the normalized, deduplicated
 candidates on `Playlist.detectedEpgUrls`.
 
 `Playlist.epgUrls` is the enabled playlist-scoped subset used for automatic
@@ -1253,7 +1253,7 @@ so two layers guard it:
   until `epg.events.ts` installs the persisted one, so a missing wiring fails
   closed. This mirrors `save-file-dialog` → `write-file` for playlist exports.
 
-### EpgService (`@iptvnator/epg/data-access`)
+### EpgService (`@streamdock/epg/data-access`)
 
 ```typescript
 class EpgService {
@@ -1318,7 +1318,7 @@ class EpgService {
 - The shared EPG UI only shows the archive replay badge when the host confirms
   that the selected M3U channel has a playable replay scheme. Archive days
   alone are not enough.
-- M3U catch-up support is resolved in `@iptvnator/shared/m3u-utils` from channel metadata and
+- M3U catch-up support is resolved in `@streamdock/shared/m3u-utils` from channel metadata and
   the archived program start time.
 - Supported replay precedence:
     1. `catchup.source` if it is an HTTP(S) URL. IPTVNator rewrites or appends
@@ -1521,7 +1521,7 @@ player in settings.
    URLs, malformed values) are preserved as `supported: false` — never a
    throw.
 3. The typed result lands on `Channel.drm` (`ChannelDrm` in
-   `@iptvnator/shared/interfaces`), travels through
+   `@streamdock/shared/interfaces`), travels through
    `ResolvedPortalPlayback.drm` into `WebPlayerViewComponent`'s synthetic
    channel, and reaches the engine. Persistence is free for newly imported or
    refreshed playlists (playlist JSON blob / IndexedDB object). Playlists
@@ -1949,7 +1949,7 @@ no URL or credential). A result kept for an edited address or account is
 ignored, and the next check starts the history over. Deleting a source or
 resetting the library clears its entry. The Sources page keeps every
 library source checked while it is open (`keepSourcesChecked`), so a status
-filter never hides the sources it is waiting for. See the [UI guidelines](iptvnator-ui-guidelines.md#network-source-indicators-electron).
+filter never hides the sources it is waiting for. See the [UI guidelines](streamdock-ui-guidelines.md#network-source-indicators-electron).
 
 Checks are demand-driven, never a startup readiness barrier: four at a time,
 two per origin, shared between surfaces. Known results remain visible during

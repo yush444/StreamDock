@@ -9,7 +9,7 @@ import {
     type ServerUserStateNamespace,
     type ServerUserStateResponse,
     withExplicitStalkerPortalFlag,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     combineRecentViews,
     combineUserData,

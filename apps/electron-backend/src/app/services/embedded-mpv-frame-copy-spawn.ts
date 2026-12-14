@@ -1,4 +1,4 @@
-import { EmbeddedMpvBounds } from '@iptvnator/shared/interfaces';
+import { EmbeddedMpvBounds } from '@streamdock/shared/interfaces';
 import { createLinuxFrameCopyHelperLaunch } from './embedded-mpv-frame-copy-runtime';
 import type {
     EmbeddedMpvFrameCopyRuntimeMode,

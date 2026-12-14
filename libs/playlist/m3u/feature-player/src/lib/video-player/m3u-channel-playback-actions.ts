@@ -1,5 +1,5 @@
-import { ChannelActions } from '@iptvnator/m3u-state';
-import { Channel } from '@iptvnator/shared/interfaces';
+import { ChannelActions } from '@streamdock/m3u-state';
+import { Channel } from '@streamdock/shared/interfaces';
 
 export function createM3uChannelPlaybackRequest(channel: Channel) {
     return ChannelActions.setActiveChannel({

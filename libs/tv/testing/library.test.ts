@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { initialData, type Source } from '@iptvnator/tv/util';
+import { initialData, type Source } from '@streamdock/tv/util';
 import {
     librarySource,
     sourceDocument,
@@ -9,8 +9,8 @@ import {
     ServerLibrary,
     createProvider,
     ProviderTransport,
-} from '@iptvnator/tv/data-access';
-import type { Playlist } from '@iptvnator/shared/interfaces';
+} from '@streamdock/tv/data-access';
+import type { Playlist } from '@streamdock/shared/interfaces';
 const doc = (fields: Partial<Playlist> = {}): Playlist => ({
     _id: 'server-1',
     title: 'Library',

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule } from '@ngx-translate/core';
-import { ServerStorageStatusService } from '@iptvnator/services';
+import { ServerStorageStatusService } from '@streamdock/services';
 import { WorkspaceShellServerBannerComponent } from './workspace-shell-server-banner.component';
 
 const instance = {

@@ -13,15 +13,15 @@ import {
     FavoritesActions,
     PlaylistActions,
     selectPlaylistEntities,
-} from '@iptvnator/m3u-state';
+} from '@streamdock/m3u-state';
 import {
     measureRendererPerformancePhase,
     RENDERER_PERFORMANCE_PHASE,
-} from '@iptvnator/shared/logging';
+} from '@streamdock/shared/logging';
 import { filter, firstValueFrom, map, Subscription, take } from 'rxjs';
-import { PlaylistContextFacade } from '@iptvnator/playlist/shared/util';
-import { PlaylistsService } from '@iptvnator/services';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
+import { PlaylistsService } from '@streamdock/services';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 
 type M3uLoadedSection = 'all' | 'groups';
 

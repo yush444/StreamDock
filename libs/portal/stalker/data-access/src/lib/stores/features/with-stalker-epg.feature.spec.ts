@@ -4,13 +4,13 @@ import {
     DataService,
     EpgSourceSettingsService,
     RuntimeCapabilitiesService,
-} from '@iptvnator/services';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
-import { EpgItem, Playlist } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
+import { EpgItem, Playlist } from '@streamdock/shared/interfaces';
 import { StalkerSessionService } from '../../stalker-session.service';
 import { withStalkerEpg } from './with-stalker-epg.feature';
 
-jest.mock('@iptvnator/portal/shared/util', () => ({
+jest.mock('@streamdock/portal/shared/util', () => ({
     createLogger: () => ({
         debug: jest.fn(),
         info: jest.fn(),

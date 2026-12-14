@@ -1,0 +1,59 @@
+:host {
+    display: block;
+    min-width: 0;
+    background: var(--app-shell-bg);
+    border-top: 1px solid var(--app-separator);
+}
+
+.phone-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 3px 2px max(3px, env(safe-area-inset-bottom));
+}
+
+.phone-nav :is(a, button) {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 56px;
+    padding: 4px 2px;
+    background: transparent;
+    border: 0;
+    color: var(--app-body-color);
+    text-align: center;
+    text-decoration: none;
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &.selected {
+        color: var(--app-selection-text-color);
+        background: var(--app-selection-surface);
+        border-radius: 12px;
+    }
+}
+
+.phone-nav :is(a, button):focus-visible {
+    outline: 2px solid var(--app-focus-ring);
+    outline-offset: -2px;
+}
+
+@media (orientation: landscape) {
+    .phone-nav :is(a, button) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+
+        mat-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            font-size: 20px;
+        }
+    }
+}

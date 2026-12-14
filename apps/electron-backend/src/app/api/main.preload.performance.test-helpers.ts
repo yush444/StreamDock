@@ -4,7 +4,7 @@ import type {
     PlaylistRefreshPayload,
     PreloadPerformanceMarker,
     XtreamPreloadPerformanceMarker,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 export const PRELOAD_ENVIRONMENT = {
     PERF_CAPTURE: 'IPTVNATOR_PERF_CAPTURE',

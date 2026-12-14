@@ -12,13 +12,13 @@ import {
     SeasonDownloadCoordinator,
     type EpisodeDownloadCandidate,
     type SeasonEpisodeDownloadAdapter,
-} from '@iptvnator/portal/shared/data-access';
-import { XtreamSerieEpisode } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/shared/data-access';
+import { XtreamSerieEpisode } from '@streamdock/shared/interfaces';
 import {
     DownloadsService,
     type DownloadItem,
     type DownloadStartInput,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { of } from 'rxjs';

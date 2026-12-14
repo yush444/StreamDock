@@ -17,45 +17,45 @@ import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
-import { PlaylistActions, selectAllPlaylistsMeta } from '@iptvnator/m3u-state';
-import { dialogSize } from '@iptvnator/ui/components';
+import { PlaylistActions, selectAllPlaylistsMeta } from '@streamdock/m3u-state';
+import { dialogSize } from '@streamdock/ui/components';
 import {
     SourceStatusService,
     sourceStatusBucket,
-} from '@iptvnator/portal/shared/data-access';
+} from '@streamdock/portal/shared/data-access';
 import {
     isLiveExternalPlayerSession,
     PORTAL_EXTERNAL_PLAYBACK,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     PlaylistRefreshActionService,
     RecentPlaylistsComponent,
     SourceCleanupDialogComponent,
     SourceRemovalService,
-} from '@iptvnator/playlist/shared/ui';
+} from '@streamdock/playlist/shared/ui';
 import {
     filterSources,
     SourceBucketOf,
     SourcesViewStateService,
-} from '@iptvnator/playlist/shared/util';
+} from '@streamdock/playlist/shared/util';
 import {
     injectTranslationTick,
     RuntimeCapabilitiesService,
     SortService,
     SourceActivityService,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     PlaylistUpdateState,
     sourceHealthType,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     MenuItemRadioCheckDirective,
     MenuItemRadioDirective,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 import {
     WORKSPACE_SHELL_ACTIONS,
     WorkspacePlaylistType,
-} from '@iptvnator/workspace/shell/util';
+} from '@streamdock/workspace/shell/util';
 import {
     isSortOptionActive,
     SOURCE_SORT_OPTIONS,

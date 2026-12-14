@@ -3,9 +3,9 @@ import {
     EpgItem,
     EpgProgram,
     epgProviderClockMs,
-} from '@iptvnator/shared/interfaces';
-import { createLogger } from '@iptvnator/portal/shared/util/logger';
-import { EpgSourceSettingsService, SettingsStore } from '@iptvnator/services';
+} from '@streamdock/shared/interfaces';
+import { createLogger } from '@streamdock/portal/shared/util/logger';
+import { EpgSourceSettingsService, SettingsStore } from '@streamdock/services';
 
 type ElectronEpgBridge = {
     getChannelPrograms?: (channelId: string) => Promise<EpgProgram[]>;

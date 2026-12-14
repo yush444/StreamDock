@@ -1,5 +1,5 @@
-import type { Playlist } from '@iptvnator/shared/interfaces';
-import type { createLogger } from '@iptvnator/portal/shared/util';
+import type { Playlist } from '@streamdock/shared/interfaces';
+import type { createLogger } from '@streamdock/portal/shared/util';
 import { StalkerWatchdogController } from './stalker-watchdog.controller';
 
 describe('StalkerWatchdogController', () => {

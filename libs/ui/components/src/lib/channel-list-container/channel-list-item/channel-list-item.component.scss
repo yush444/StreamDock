@@ -309,6 +309,15 @@
     }
 }
 
+:host-context(.android-live-shell) .channel-list-item.active {
+    color: var(--app-selection-text-color);
+
+    .epg-title,
+    .epg-time {
+        opacity: 1;
+    }
+}
+
 @container (max-width: 360px) {
     .channel-list-item {
         gap: 10px;

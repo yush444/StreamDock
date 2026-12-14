@@ -8,7 +8,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { safeStorage } from 'electron';
-import { getIptvnatorDataRoot } from '@iptvnator/shared/database/path-utils';
+import { getStreamDockDataRoot } from '@streamdock/shared/database/path-utils';
 import {
     activateSourceServerProfile,
     clearSourceServerConfig,
@@ -29,8 +29,8 @@ jest.mock('electron', () => ({
         ),
     },
 }));
-jest.mock('@iptvnator/shared/database/path-utils', () => ({
-    getIptvnatorDataRoot: jest.fn(),
+jest.mock('@streamdock/shared/database/path-utils', () => ({
+    getStreamDockDataRoot: jest.fn(),
 }));
 
 describe('source-server connection persistence', () => {
@@ -42,7 +42,7 @@ describe('source-server connection persistence', () => {
     };
     beforeEach(() => {
         directory = mkdtempSync(join(tmpdir(), 'iptvnator-source-config-'));
-        (getIptvnatorDataRoot as jest.Mock).mockReturnValue(directory);
+        (getStreamDockDataRoot as jest.Mock).mockReturnValue(directory);
         (safeStorage.isEncryptionAvailable as jest.Mock).mockReturnValue(true);
     });
     afterEach(() => {

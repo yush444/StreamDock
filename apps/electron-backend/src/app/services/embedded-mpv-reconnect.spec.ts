@@ -1,4 +1,4 @@
-import type { ResolvedPortalPlayback } from '@iptvnator/shared/interfaces';
+import type { ResolvedPortalPlayback } from '@streamdock/shared/interfaces';
 import { EmbeddedMpvSessionGoneError } from './embedded-mpv-session-errors';
 import {
     createEmbeddedMpvReconnectState,

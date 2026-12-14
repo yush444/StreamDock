@@ -8,8 +8,8 @@ import {
     MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
 import { TranslateModule } from '@ngx-translate/core';
-import { ParentalLockRelockMinutes } from '@iptvnator/shared/interfaces';
-import { provideFormFieldDefaults } from '@iptvnator/ui/components/form-field-defaults';
+import { ParentalLockRelockMinutes } from '@streamdock/shared/interfaces';
+import { provideFormFieldDefaults } from '@streamdock/ui/components/form-field-defaults';
 
 @Component({
     selector: 'app-settings-parental-lock-section',

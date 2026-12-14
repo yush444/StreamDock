@@ -20,8 +20,8 @@ import {
     WorkspaceCommandGroup,
     WorkspaceCommandSelection,
     WorkspaceResolvedCommandItem,
-} from '@iptvnator/portal/shared/util';
-import { foldSearchText } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/shared/util';
+import { foldSearchText } from '@streamdock/shared/interfaces';
 
 export interface WorkspaceCommandPaletteData {
     commands: WorkspaceResolvedCommandItem[];

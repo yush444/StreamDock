@@ -1,8 +1,8 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule } from '@ngx-translate/core';
-import type { Playlist } from '@iptvnator/shared/interfaces';
-import { SourceSyncService } from '@iptvnator/services/source-sync';
+import type { Playlist } from '@streamdock/shared/interfaces';
+import { SourceSyncService } from '@streamdock/services/source-sync';
 import { SettingsServerSectionComponent } from './settings-server-section.component';
 
 const readLocalSourcesForImport = jest.fn();

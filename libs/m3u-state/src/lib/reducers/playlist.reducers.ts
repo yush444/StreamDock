@@ -1,10 +1,10 @@
 import { on } from '@ngrx/store';
-import { Channel, Playlist } from '@iptvnator/shared/interfaces';
+import { Channel, Playlist } from '@streamdock/shared/interfaces';
 import {
     resolvePlaylistEpgSourceState,
     playlistRefreshMatchesSource,
     retainPlaylistRefreshSource,
-} from '@iptvnator/shared/m3u-utils';
+} from '@streamdock/shared/m3u-utils';
 import { PlaylistActions } from '../actions';
 import { playlistsAdapter } from '../playlists.state';
 import { PlaylistState } from '../state';

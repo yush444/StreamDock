@@ -72,7 +72,7 @@ test('@web Android movies and series survive portrait/landscape rotation', async
     }
 });
 
-test('@web Android home shows sources and add-source in portrait and landscape', async ({
+test('@web Android home provides portrait navigation, search and landscape source cards', async ({
     page,
 }, testInfo) => {
     await page.goto('/workspace/dashboard');
@@ -80,15 +80,46 @@ test('@web Android home shows sources and add-source in portrait and landscape',
     const source = sources.getByRole('link', { name: /Test Playlist/ });
     const add = sources.locator('[data-test-id="android-home-add-source"]');
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(source).toBeVisible();
+    await expect(source).toBeHidden();
     await expect(add).toBeVisible();
-    let sourceBox = (await source.boundingBox())!;
-    let addBox = (await add.boundingBox())!;
-    expect(addBox.y).toBeGreaterThanOrEqual(sourceBox.y + sourceBox.height);
+    await expect(
+        sources.locator('[data-test-id="android-home-manage-sources"]')
+    ).toBeVisible();
+    const nav = page.locator('[data-test-id="android-phone-nav"]');
+    await expect(nav.getByRole('link')).toHaveCount(4);
+    await expect(
+        nav.getByRole('link', { name: 'Home', exact: true })
+    ).toHaveAttribute('aria-current', 'page');
+    await nav.getByRole('button', { name: 'More', exact: true }).click();
+    await expect(
+        page.getByRole('menuitem', { name: 'Settings' })
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(
+        page.getByText('Continue Watching', { exact: true })
+    ).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath('home-portrait.png') });
+    const search = sources.getByRole('searchbox');
+    await search.fill('Demo Film');
+    await search.press('Enter');
+    await expect(page).toHaveURL(/xtreams.*search\?q=Demo(?:%20|\+)Film/);
+    await expect(page.getByText('Demo Film', { exact: true })).toBeVisible();
+    await nav.getByRole('link', { name: 'Home', exact: true }).click();
     await page.setViewportSize({ width: 915, height: 412 });
-    sourceBox = (await source.boundingBox())!;
-    addBox = (await add.boundingBox())!;
+    await expect(
+        nav.getByRole('link', { name: 'Home', exact: true })
+    ).toHaveAttribute('aria-current', 'page');
+    await expect(nav).toBeVisible();
+    await expect(page.locator('app-workspace-shell-rail')).toBeHidden();
+    await expect(page.locator('app-workspace-shell-header')).toBeHidden();
+    await nav.getByRole('button', { name: 'More', exact: true }).click();
+    await expect(
+        page.getByRole('menuitem', { name: 'Settings' })
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(source).toBeVisible();
+    const sourceBox = (await source.boundingBox())!;
+    const addBox = (await add.boundingBox())!;
     expect(Math.abs(addBox.y - sourceBox.y)).toBeLessThan(2);
     expect(addBox.x).toBeGreaterThan(sourceBox.x);
     await page.screenshot({ path: testInfo.outputPath('home-landscape.png') });
@@ -98,9 +129,13 @@ test('@web Android home shows sources and add-source in portrait and landscape',
     });
     await expect(source).toBeVisible();
     await expect(add).toBeVisible();
-    await page.screenshot({ path: testInfo.outputPath('home-landscape-dark.png') });
+    await page.screenshot({
+        path: testInfo.outputPath('home-landscape-dark.png'),
+    });
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.screenshot({ path: testInfo.outputPath('home-portrait-dark.png') });
+    await page.screenshot({
+        path: testInfo.outputPath('home-portrait-dark.png'),
+    });
     await page.setViewportSize({ width: 915, height: 412 });
     await add.click();
     await expect(page.getByRole('dialog')).toBeVisible();

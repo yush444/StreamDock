@@ -5,12 +5,12 @@ import {
     type,
     withMethods,
 } from '@ngrx/signals';
-import { createLogger } from '@iptvnator/portal/shared/util';
-import { DataService } from '@iptvnator/services';
+import { createLogger } from '@streamdock/portal/shared/util';
+import { DataService } from '@streamdock/services';
 import {
     PlaylistMeta,
     StalkerPortalActions,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { StalkerVodSource } from '../../models';
 import { StalkerPortalRepairService } from '../../stalker-portal-repair.service';
 import { StalkerSessionService } from '../../stalker-session.service';

@@ -1,4 +1,4 @@
-import type { ExternalPlayerName } from '@iptvnator/shared/interfaces';
+import type { ExternalPlayerName } from '@streamdock/shared/interfaces';
 import {
     InlinePlaybackPlayer,
     PlaybackDiagnosticCode,

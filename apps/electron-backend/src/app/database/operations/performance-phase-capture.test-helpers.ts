@@ -1,7 +1,7 @@
 import type {
     XtreamDatabasePerformancePhase,
     PerformancePhaseMetadata,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type { DatabaseOperationPerformancePhaseCapture } from './performance-phase-capture';
 
 export interface RecordedOperationPhase {

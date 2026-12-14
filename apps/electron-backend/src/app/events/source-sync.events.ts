@@ -4,18 +4,18 @@ import {
     type ServerInstanceInfo,
     type SourceServerRequest,
     type SourceServerResponse,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     normalizeSourceServerUrl,
     validateSource,
-} from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/shared/interfaces/source-definition';
 import {
     SOURCE_SYNC_CONNECTION,
     SOURCE_SYNC_CONFIGURE,
     SOURCE_SYNC_DISCONNECT,
     SOURCE_SYNC_REQUEST,
     SOURCE_SYNC_RESUME,
-} from '@iptvnator/shared/interfaces/ipc-commands';
+} from '@streamdock/shared/interfaces/ipc-commands';
 import {
     readSourceServerConfig,
     saveSourceServerConfig,
@@ -68,7 +68,7 @@ export async function sourceServerRequest(
                 validateStatus: () => true,
                 headers: {
                     ...(instanceId
-                        ? { 'X-IPTVnator-Instance-Id': instanceId }
+                        ? { 'X-StreamDock-Instance-Id': instanceId }
                         : {}),
                     ...(token && request.operation !== 'instance'
                         ? { Authorization: `Bearer ${token}` }

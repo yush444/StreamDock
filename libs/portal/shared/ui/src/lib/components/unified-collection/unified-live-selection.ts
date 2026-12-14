@@ -1,16 +1,16 @@
-import { isCatalogUnavailable } from '@iptvnator/shared/interfaces';
+import { isCatalogUnavailable } from '@streamdock/shared/interfaces';
 import { inject, WritableSignal } from '@angular/core';
 import {
     ResolvedLiveCollectionDetail,
     StreamResolverService,
     UnifiedRecentDataService,
-} from '@iptvnator/portal/shared/data-access';
+} from '@streamdock/portal/shared/data-access';
 import {
     PORTAL_PLAYER,
     UnifiedCollectionItem,
-} from '@iptvnator/portal/shared/util';
-import { PlaybackHistoryGate } from '@iptvnator/playback/data-access';
-import { ElectronStreamHeadersService } from '@iptvnator/ui/playback';
+} from '@streamdock/portal/shared/util';
+import { PlaybackHistoryGate } from '@streamdock/playback/data-access';
+import { ElectronStreamHeadersService } from '@streamdock/ui/playback';
 import { UnifiedLiveTimeshift } from './unified-live-catchup';
 import { createUnifiedLivePlaybackSessionKey } from './unified-live-playback-session-key';
 import { UnifiedLiveSelectionGeneration } from './unified-live-selection-generation';

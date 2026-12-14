@@ -1,10 +1,11 @@
-import type { InlinePlaybackPlayer } from '@iptvnator/playback/util';
+import type { InlinePlaybackPlayer } from '@streamdock/playback/util';
 import {
     androidPlaybackAvailable,
     openAndroidPlayback,
+    type AndroidPlaybackOptions,
 } from '../android-player-action/android-playback';
 import type { PlayerEngineSelection } from '../player-controls/player-engine-selection';
-import type { ResolvedPortalPlayback } from '@iptvnator/shared/interfaces';
+import type { ResolvedPortalPlayback } from '@streamdock/shared/interfaces';
 
 export function connectWebPlayerEngineSelection(
     selection: PlayerEngineSelection,
@@ -13,6 +14,7 @@ export function connectWebPlayerEngineSelection(
         switchPlayer: (id: InlinePlaybackPlayer) => void;
         playback: () => ResolvedPortalPlayback;
         title: () => string;
+        nativeOptions?: () => AndroidPlaybackOptions;
     }
 ): void {
     selection.connect({
@@ -31,7 +33,8 @@ export function connectWebPlayerEngineSelection(
                 openAndroidPlayback(
                     playback.streamUrl,
                     context.title(),
-                    playback
+                    playback,
+                    context.nativeOptions?.()
                 );
             } else {
                 context.switchPlayer(id);

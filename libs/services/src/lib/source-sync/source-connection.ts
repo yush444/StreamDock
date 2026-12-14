@@ -2,7 +2,7 @@ import {
     SOURCE_SYNC_CAPABILITY,
     type SourceServerConnection,
     type ServerInstanceInfo,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 export const CONNECTION_KEY = 'iptvnator:source-server';
 export const DISABLED_KEY = 'iptvnator:source-server-disabled';

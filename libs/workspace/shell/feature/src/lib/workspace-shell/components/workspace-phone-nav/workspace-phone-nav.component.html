@@ -1,0 +1,51 @@
+<nav
+    class="phone-nav"
+    data-test-id="android-phone-nav"
+    [attr.aria-label]="'PORTALS.SIDEBAR.MAIN' | translate"
+>
+    <a
+        routerLink="/workspace/dashboard"
+        routerLinkActive="selected"
+        ariaCurrentWhenActive="page"
+    >
+        <mat-icon aria-hidden="true">home</mat-icon>
+        <span>{{ 'PORTALS.ERROR_VIEW.HOME' | translate }}</span>
+    </a>
+    @for (tab of destinations(); track tab.key) {
+        @if (tab.enabled) {
+            <a
+                [routerLink]="tab.path"
+                routerLinkActive="selected"
+                ariaCurrentWhenActive="page"
+            >
+                <mat-icon aria-hidden="true">{{ tab.icon }}</mat-icon>
+                <span>{{ tab.label | translate }}</span>
+            </a>
+        } @else {
+            <a [routerLink]="tab.path">
+                <mat-icon aria-hidden="true">{{ tab.icon }}</mat-icon>
+                <span>{{ tab.label | translate }}</span>
+            </a>
+        }
+    }
+    <button
+        type="button"
+        [matMenuTriggerFor]="more"
+        data-test-id="phone-more-menu"
+    >
+        <mat-icon aria-hidden="true">more_horiz</mat-icon>
+        <span>{{ 'SHOW_MORE' | translate }}</span>
+    </button>
+</nav>
+<mat-menu #more="matMenu" yPosition="above">
+    @for (link of moreLinks(); track link.path.join('/')) {
+        <a mat-menu-item [routerLink]="link.path">
+            <mat-icon aria-hidden="true">{{ link.icon }}</mat-icon>
+            <span>{{ link.tooltip }}</span>
+        </a>
+    }
+    <a mat-menu-item routerLink="/workspace/settings">
+        <mat-icon aria-hidden="true">settings</mat-icon>
+        <span>{{ 'WORKSPACE.SHELL.RAIL_SETTINGS' | translate }}</span>
+    </a>
+</mat-menu>

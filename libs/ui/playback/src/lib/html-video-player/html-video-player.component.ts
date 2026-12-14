@@ -17,14 +17,15 @@ import {
 } from '@angular/core';
 import Hls, { type ErrorData, type ManifestParsedData } from 'hls.js';
 import mpegts from 'mpegts.js';
-import { type Channel, createDevLogger } from '@iptvnator/shared/interfaces';
+import { iosBridge } from '@streamdock/services';
+import { type Channel, createDevLogger } from '@streamdock/shared/interfaces';
 import { releaseVideoPictureInPicture } from '../player-controls/web-video-picture-in-picture-lifecycle';
 import {
     InlinePlaybackPlayer,
     PlaybackDiagnostic,
     PlaybackSourceKind,
     resolvePlaybackUrlSourceKind,
-} from '@iptvnator/playback/util';
+} from '@streamdock/playback/util';
 import {
     type LegacyPlayerShortcuts,
     PlayerControlsComponent,
@@ -268,6 +269,7 @@ export class HtmlVideoPlayerComponent implements OnInit, OnChanges, OnDestroy {
                 this.handlePlayOperation();
             } else if (
                 sourceKind !== PlaybackSourceKind.Native &&
+                !(iosBridge() && this.videoPlayer.nativeElement.canPlayType('application/vnd.apple.mpegurl')) &&
                 Hls &&
                 Hls.isSupported()
             ) {

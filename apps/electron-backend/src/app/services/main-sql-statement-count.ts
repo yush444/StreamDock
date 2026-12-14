@@ -1,7 +1,7 @@
 import {
     setDatabaseConnectionObserver,
     type DatabaseConnectionObserver,
-} from '@iptvnator/shared/database/connection-observer';
+} from '@streamdock/shared/database/connection-observer';
 import { countSqlStatementExecutions } from '../workers/database-worker-sql-statement-count';
 import { PERFORMANCE_COUNTER } from './performance-counters';
 import type { PerformanceCounterRegistry } from './performance-counters';

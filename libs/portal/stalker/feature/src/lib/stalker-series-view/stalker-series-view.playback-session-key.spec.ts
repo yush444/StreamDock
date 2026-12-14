@@ -8,15 +8,15 @@ import {
     PORTAL_EXTERNAL_PLAYBACK,
     PORTAL_PLAYBACK_POSITIONS,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     StalkerStore,
     StalkerEpisodeResolver,
     type StalkerMappedEpisode,
     type StalkerVodSource,
-} from '@iptvnator/portal/stalker/data-access';
-import { TmdbEnrichmentService } from '@iptvnator/services';
-import type { ResolvedPortalPlayback } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/stalker/data-access';
+import { TmdbEnrichmentService } from '@streamdock/services';
+import type { ResolvedPortalPlayback } from '@streamdock/shared/interfaces';
 import { StalkerSeriesViewComponent } from './stalker-series-view.component';
 import { STALKER_SERIES_DOWNLOAD_MODES } from './stalker-series-download.adapter';
 import { createStalkerEpisodePlaybackSessionKey } from './stalker-episode-playback-session-key';

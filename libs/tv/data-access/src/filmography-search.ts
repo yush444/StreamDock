@@ -3,9 +3,9 @@ import {
     titleYearsCompatible,
     extractYear,
     extractSeasonFromTitle,
-} from '@iptvnator/shared/interfaces';
-import { ActorFilmographyCredit } from '@iptvnator/shared/tmdb';
-import { Kind, Media, ProviderClient } from '@iptvnator/tv/util';
+} from '@streamdock/shared/interfaces';
+import { ActorFilmographyCredit } from '@streamdock/shared/tmdb';
+import { Kind, Media, ProviderClient } from '@streamdock/tv/util';
 
 export type FilmographyMatch =
     | { status: 'found'; item: Media }

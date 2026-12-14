@@ -10,7 +10,7 @@ import {
     ElectronBridgeAppUpdateReleaseNotes,
     ElectronBridgeAppUpdateReleaseNotesRequest,
     ElectronBridgeAppUpdateStatus,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { AppUpdateFeedTarget, applyAppUpdateChannel } from './app-update-feed';
 import {
     CachedGitHubRelease,
@@ -193,7 +193,7 @@ export class AppUpdateService {
             ((url, init) => fetch(url, init) as Promise<ReleaseFetchResponse>);
         this.catalogs = new AppUpdateReleaseCatalogs(
             releaseFetcher,
-            `iptvnator/${this.currentVersion}`
+            `streamdock/${this.currentVersion}`
         );
         this.status = {
             currentVersion: this.currentVersion,

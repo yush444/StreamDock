@@ -9,11 +9,11 @@ import {
 import {
     type PlaybackDiagnostic,
     resolvePlaybackUrlSourceKind,
-} from '@iptvnator/playback/util';
+} from '@streamdock/playback/util';
 import {
     type ResolvedPortalPlayback,
     VideoPlayer,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 /** One source-format attempt per mounted logical live session, never an engine switch. */
 export class WebPlayerLiveAutoFormat {
@@ -92,11 +92,30 @@ export class WebPlayerLiveAutoFormat {
         const source = this.deps.playback();
         const state = this.state();
         const status = issue.httpStatus;
+        const fatalPlaylistParsingFailure =
+            issue.code === 'network-error' &&
+            issue.source === 'hls' &&
+            issue.hls?.disposition === 'fatal' &&
+            ((state.started &&
+                issue.hls.stage === 'level' &&
+                issue.hls.engineDetails === 'levelParsingError') ||
+                (!state.started &&
+                    status === 200 &&
+                    issue.hls.stage === 'manifest' &&
+                    issue.hls.engineDetails === 'manifestParsingError'));
+        const initialHttpFailure =
+            !state.started &&
+            issue.code === 'network-error' &&
+            status !== undefined &&
+            status >= 400 &&
+            status <= 599 &&
+            // Key/license requests must never cause a format downgrade.
+            (!issue.hls ||
+                ['manifest', 'level', 'segment'].includes(issue.hls.stage));
         if (
             this.destroyed ||
             !this.deps.autoEnabled() ||
             state.attempted ||
-            state.started ||
             !this.deps.sessionKey() ||
             !source?.liveAutoTsUrl ||
             source.isLive !== true ||
@@ -105,13 +124,7 @@ export class WebPlayerLiveAutoFormat {
             this.deps.player() === VideoPlayer.EmbeddedMpv ||
             resolvePlaybackUrlSourceKind(source.streamUrl) !== 'hls' ||
             resolvePlaybackUrlSourceKind(source.liveAutoTsUrl) !== 'mpegts' ||
-            issue.code !== 'network-error' ||
-            status === undefined ||
-            status < 400 ||
-            status > 599 ||
-            // Key/license requests must never cause a format downgrade.
-            (issue.hls &&
-                !['manifest', 'level', 'segment'].includes(issue.hls.stage))
+            !(initialHttpFailure || fatalPlaylistParsingFailure)
         )
             return false;
         this.state.set({ ...state, attempted: true, pending: true });

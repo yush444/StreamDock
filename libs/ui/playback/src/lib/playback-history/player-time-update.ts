@@ -9,4 +9,6 @@ export interface PlayerTimeUpdate {
      * by an engine that cannot tell.
      */
     readonly playing?: boolean;
+    /** Native activity is closing; persist this last sample without throttling. */
+    readonly final?: boolean;
 }

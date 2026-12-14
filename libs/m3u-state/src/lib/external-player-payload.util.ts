@@ -2,8 +2,8 @@ import {
     Channel,
     PlaylistMeta,
     VideoPlayer,
-} from '@iptvnator/shared/interfaces';
-import { isDashChannel } from '@iptvnator/shared/m3u-utils';
+} from '@streamdock/shared/interfaces';
+import { isDashChannel } from '@streamdock/shared/m3u-utils';
 
 export type ExternalPlayerHeaderFallback = Pick<
     PlaylistMeta,

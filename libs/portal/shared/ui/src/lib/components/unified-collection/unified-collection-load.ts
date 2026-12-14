@@ -10,12 +10,12 @@ import { Store } from '@ngrx/store';
 import {
     selectAllPlaylistsMeta,
     selectPlaylistsLoadingFlag,
-} from '@iptvnator/m3u-state';
+} from '@streamdock/m3u-state';
 import {
     CollectionLoadRequest,
     CollectionMode,
-} from '@iptvnator/portal/shared/data-access';
-import { CollectionScope } from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/data-access';
+import { CollectionScope } from '@streamdock/portal/shared/util';
 
 /**
  * Re-load the collection whenever what it should contain changes: its mode,

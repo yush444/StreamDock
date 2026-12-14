@@ -1,7 +1,7 @@
 import type {
     ElectronRecordingItem,
     RecordingProgramSnapshot,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { desc, eq } from 'drizzle-orm';
 import { ipcMain, shell } from 'electron';
 import { stat, unlink } from 'node:fs/promises';
@@ -195,7 +195,7 @@ ipcMain.handle('RECORDINGS_STOP', async (_event, recordingId: number) => {
             row.ownerPid !== process.pid
         ) {
             return {
-                error: 'Recording belongs to another IPTVnator instance',
+                error: 'Recording belongs to another StreamDock instance',
                 success: false,
             };
         }

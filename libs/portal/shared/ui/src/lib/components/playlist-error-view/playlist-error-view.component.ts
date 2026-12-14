@@ -11,15 +11,15 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { PlaylistActions } from '@iptvnator/m3u-state';
-import { PlaylistInfoComponent } from '@iptvnator/playlist/shared/ui';
-import { PlaylistContextFacade } from '@iptvnator/playlist/shared/util';
+import { PlaylistActions } from '@streamdock/m3u-state';
+import { PlaylistInfoComponent } from '@streamdock/playlist/shared/ui';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
 import {
     PlaylistDeleteActionService,
     SourceActivityService,
-} from '@iptvnator/services';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
-import { DialogService } from '@iptvnator/ui/components';
+} from '@streamdock/services';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
+import { DialogService } from '@streamdock/ui/components';
 
 @Component({
     selector: 'app-playlist-error-view',

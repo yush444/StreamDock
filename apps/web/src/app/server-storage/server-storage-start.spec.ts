@@ -1,4 +1,4 @@
-import type { ServerInstanceInfo } from '@iptvnator/shared/interfaces';
+import type { ServerInstanceInfo } from '@streamdock/shared/interfaces';
 import {
     REMEMBERED_SERVER_KEY,
     resolveServerStorageStart,

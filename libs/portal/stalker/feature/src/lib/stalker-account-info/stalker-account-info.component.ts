@@ -15,22 +15,22 @@ import {
     normalizeStoredStalkerAccountInfo,
     StalkerAccountInfoService,
     StalkerAccountSnapshot,
-} from '@iptvnator/portal/stalker/data-access';
-import { createLogger } from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/stalker/data-access';
+import { createLogger } from '@streamdock/portal/shared/util';
 import {
     DataService,
     PlaylistsService,
     resetHostConnectivityGuard,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import {
     isHostConnectivityFastFailMessage,
     PlaylistMeta,
     type StalkerAccountInfoDialogData,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     DialogHeaderEndDirective,
     DialogShellComponent,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 
 type AccountLoadState = 'loading' | 'ready' | 'error';
 

@@ -1,6 +1,6 @@
 import { eq, inArray } from 'drizzle-orm';
-import * as schema from '@iptvnator/shared/database/schema';
-import type { VodSourcePin } from '@iptvnator/shared/interfaces';
+import * as schema from '@streamdock/shared/database/schema';
+import type { VodSourcePin } from '@streamdock/shared/interfaces';
 import type { AppDatabase } from '../database.types';
 
 /**

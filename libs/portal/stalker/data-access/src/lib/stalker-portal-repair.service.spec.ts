@@ -1,16 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { of, Subject, throwError } from 'rxjs';
-import type { Playlist } from '@iptvnator/shared/interfaces';
-import { PlaylistsService } from '@iptvnator/services';
+import type { Playlist } from '@streamdock/shared/interfaces';
+import { PlaylistsService } from '@streamdock/services';
 import {
     PlaylistMeta,
     buildHostConnectivityFastFailMessage,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { StalkerPortalDiscoveryService } from './stalker-portal-discovery.service';
 import { StalkerPortalRepairService } from './stalker-portal-repair.service';
 import { StalkerSessionService } from './stalker-session.service';
 
-jest.mock('@iptvnator/portal/shared/util', () => ({
+jest.mock('@streamdock/portal/shared/util', () => ({
     createLogger: () => ({
         debug: jest.fn(),
         info: jest.fn(),

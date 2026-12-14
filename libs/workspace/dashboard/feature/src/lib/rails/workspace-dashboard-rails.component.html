@@ -1,6 +1,6 @@
 <section
     class="rails-page"
-    [class.rails-page--empty]="!isAndroid && ready() && !hasPlaylists()"
+    [class.rails-page--empty]="!isMobileShell && ready() && !hasPlaylists()"
     data-test-id="dashboard-page"
 >
     <!-- The page's one stable h1: the rail already names the page, and the
@@ -8,16 +8,18 @@
     <h1 class="visually-hidden" data-test-id="dashboard-page-heading">
         {{ 'WORKSPACE.SHELL.RAIL_DASHBOARD' | translate }}
     </h1>
-    @if (isAndroid) {
+    @if (isMobileShell) {
         <lib-dashboard-mobile-sources />
     }
 
-    @if (isAndroid && hasPlaylists()) {
+    @if (isMobileShell && hasPlaylists()) {
         @if (
             dashboardRails().continueWatching &&
             continueWatchingCards().length > 0
         ) {
             <lib-dashboard-rail
+                data-mobile-resume
+                aspectRatio="16 / 9"
                 [label]="'WORKSPACE.DASHBOARD.CONTINUE_WATCHING' | translate"
                 [items]="continueWatchingCards()"
                 [totalCount]="continueWatchingCards().length"
@@ -31,8 +33,14 @@
             dashboardRails().continueWatching && !data.continueWatchingSettled()
         ) {
             <lib-dashboard-rail-skeleton
+                aspectRatio="16 / 9"
                 testId="dashboard-recent-content-rail-skeleton"
             />
+        } @else if (dashboardRails().continueWatching) {
+            <section class="mobile-continue-empty" aria-labelledby="mobile-continue-heading">
+                <h2 id="mobile-continue-heading">{{ 'WORKSPACE.DASHBOARD.CONTINUE_WATCHING' | translate }}</h2>
+                <p>{{ 'WORKSPACE.DASHBOARD.CONTINUE_WATCHING_EMPTY' | translate }}</p>
+            </section>
         }
         @if (
             dashboardRails().xtreamRecentlyAdded &&
@@ -56,14 +64,14 @@
         }
     }
     @if (data.playlistsLoaded() && !hasPlaylists()) {
-        @if (!isAndroid) {
+        @if (!isMobileShell) {
             <app-empty-state
                 [type]="'welcome-dashboard'"
                 [showElectronOnlyValueProps]="isElectron"
                 (addPlaylistClicked)="onAddPlaylist($event)"
             />
         }
-    } @else if (!isAndroid) {
+    } @else if (!isMobileShell) {
         <!-- Hero: rotating cinematic banner. Renders its own skeleton while
              the first history load runs, and nothing when there is nothing
              to feature. Each block below renders as soon as ITS data is
@@ -160,7 +168,7 @@
 
         <!-- Sources rail -->
         @if (
-            !isAndroid &&
+            !isMobileShell &&
             dashboardRails().recentSources &&
             sourceCards().length > 0
         ) {

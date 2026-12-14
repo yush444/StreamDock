@@ -22,20 +22,20 @@ import { provideRouterStore, routerReducer } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { PlaylistEffects, playlistReducer } from '@iptvnator/m3u-state';
+import { PlaylistEffects, playlistReducer } from '@streamdock/m3u-state';
 import { NgxIndexedDBModule } from 'ngx-indexed-db';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import {
     PORTAL_EXTERNAL_PLAYBACK,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util/tokens';
-import { STALKER_PLAYLIST_CONNECTION_EDITOR } from '@iptvnator/playlist/shared/ui/stalker-connection-editor';
-import { provideXtreamDataSource } from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/shared/util/tokens';
+import { STALKER_PLAYLIST_CONNECTION_EDITOR } from '@streamdock/playlist/shared/ui/stalker-connection-editor';
+import { provideXtreamDataSource } from '@streamdock/portal/xtream/data-access';
 import {
     provideParentalLockPlaylistCleanup,
     DataService,
-} from '@iptvnator/services';
-import { dbConfig } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import { dbConfig } from '@streamdock/shared/interfaces';
 import { getInitialLanguage } from './app-language-preference';
 import { storeDevtoolsProviders } from '../environments/store-devtools.providers';
 import { routes } from './app.routes';

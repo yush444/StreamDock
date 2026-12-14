@@ -1,7 +1,7 @@
 import type {
     SourceServerRequest,
     SourceServerResponse,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { SourceServerTransport } from './source-server-transport';
 
 it('keeps profile verification isolated when an older connection probe finishes late', async () => {

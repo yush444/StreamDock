@@ -6,12 +6,12 @@ import {
     type PortalPlaybackPositions,
     type PortalPlayer,
     createPendingPlaybackStart,
-} from '@iptvnator/portal/shared/util';
-import type { PlaybackFallbackRequest } from '@iptvnator/ui/playback';
+} from '@streamdock/portal/shared/util';
+import type { PlaybackFallbackRequest } from '@streamdock/ui/playback';
 import {
     PlaybackPositionData,
     ResolvedPortalPlayback,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type { PendingExternalLaunch } from './stalker-vod-detail-actions';
 
 interface StalkerVodPlaybackControllerConfig {

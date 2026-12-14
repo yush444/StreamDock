@@ -1,8 +1,8 @@
-import { applyApiMetadata } from '@iptvnator/portal/shared/data-access';
+import { applyApiMetadata } from '@streamdock/portal/shared/data-access';
 import {
     unambiguousCategoryLanguage,
     type VodSourceCandidate,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import type { VodMultiSourceMovie } from './vod-multi-source-identity';
 
 /**

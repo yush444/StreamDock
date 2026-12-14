@@ -3,14 +3,14 @@ import { ActivatedRoute, Router } from '@angular/router';
 import {
     createDiscoverFacetNavigation,
     type DiscoverFacetNavigation,
-} from '@iptvnator/portal/shared/util';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/shared/util';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
 import {
     CrossPortalSimilarItem,
     CrossPortalSimilarService,
     TmdbEnrichmentService,
-} from '@iptvnator/services';
-import type { TmdbEnrichedCastMember } from '@iptvnator/shared/interfaces';
+} from '@streamdock/services';
+import type { TmdbEnrichedCastMember } from '@streamdock/shared/interfaces';
 import type { SimilarCatalogItem } from './tmdb-similar.util';
 
 /** Where an Xtream movie or series details page can send the viewer. */

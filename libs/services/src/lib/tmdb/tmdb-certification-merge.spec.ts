@@ -4,7 +4,7 @@ import {
     type XtreamVodInfo,
     type XtreamSerieInfo,
     type StalkerVodInfo,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     mergeVodInfoWithTmdb,
     mergeSerieInfoWithTmdb,

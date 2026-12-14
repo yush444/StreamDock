@@ -244,12 +244,12 @@ export default [
                     paths: legacyBareAliases.map((name) => ({
                         name,
                         message:
-                            'Use the scoped @iptvnator/* path alias instead of the legacy bare alias.',
+                            'Use the scoped @streamdock/* path alias instead of the legacy bare alias.',
                     })),
                     patterns: legacyBareAliases.map((name) => ({
                         group: [`${name}/*`],
                         message:
-                            'Use the scoped @iptvnator/* path alias instead of the legacy bare alias.',
+                            'Use the scoped @streamdock/* path alias instead of the legacy bare alias.',
                     })),
                 },
             ],
@@ -292,8 +292,8 @@ export default [
                         'electron',
                         'electron/*',
                         'node:*',
-                        '@iptvnator/services',
-                        '@iptvnator/portal/*/data-access',
+                        '@streamdock/services',
+                        '@streamdock/portal/*/data-access',
                     ],
                 },
             ],

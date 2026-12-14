@@ -1,8 +1,8 @@
-import type { IXtreamDataSource } from '@iptvnator/portal/xtream/data-access';
+import type { IXtreamDataSource } from '@streamdock/portal/xtream/data-access';
 import type {
     PlaylistMeta,
     PortalAddedItem,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 type AddedKind = 'all' | 'vod' | 'series';
 type ContentKind = 'movie' | 'series';

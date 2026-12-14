@@ -9,13 +9,13 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { type Playlist } from '@iptvnator/shared/interfaces';
-import { sourceFromPlaylist } from '@iptvnator/shared/interfaces/source-definition';
-import { getIptvnatorDataRoot } from '@iptvnator/shared/database/path-utils';
+import { type Playlist } from '@streamdock/shared/interfaces';
+import { sourceFromPlaylist } from '@streamdock/shared/interfaces/source-definition';
+import { getStreamDockDataRoot } from '@streamdock/shared/database/path-utils';
 import { readStandaloneSources } from './standalone-sources.operations';
 
-jest.mock('@iptvnator/shared/database/path-utils', () => ({
-    getIptvnatorDataRoot: jest.fn(),
+jest.mock('@streamdock/shared/database/path-utils', () => ({
+    getStreamDockDataRoot: jest.fn(),
 }));
 
 describe('read-only import from an original SQLite profile', () => {
@@ -24,7 +24,7 @@ describe('read-only import from an original SQLite profile', () => {
     beforeEach(() => {
         directory = mkdtempSync(join(tmpdir(), 'iptvnator-original-sources-'));
         filename = join(directory, 'databases', 'iptvnator.db');
-        (getIptvnatorDataRoot as jest.Mock).mockReturnValue(directory);
+        (getStreamDockDataRoot as jest.Mock).mockReturnValue(directory);
     });
     afterEach(() => rmSync(directory, { recursive: true, force: true }));
 

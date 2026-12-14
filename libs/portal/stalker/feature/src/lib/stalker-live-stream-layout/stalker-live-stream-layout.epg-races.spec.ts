@@ -4,19 +4,19 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, of } from 'rxjs';
-import { EpgRuntimeBridgeService } from '@iptvnator/epg/data-access';
+import { EpgRuntimeBridgeService } from '@streamdock/epg/data-access';
 import {
     LiveLayoutSidebarStateService,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
-import { StalkerStore } from '@iptvnator/portal/stalker/data-access';
+} from '@streamdock/portal/shared/util';
+import { StalkerStore } from '@streamdock/portal/stalker/data-access';
 import {
     PlaylistsService,
     RuntimeCapabilitiesService,
     SettingsStore,
-} from '@iptvnator/services';
-import type { EpgItem, EpgProgram } from '@iptvnator/shared/interfaces';
-import { ElectronStreamHeadersService } from '@iptvnator/ui/playback';
+} from '@streamdock/services';
+import type { EpgItem, EpgProgram } from '@streamdock/shared/interfaces';
+import { ElectronStreamHeadersService } from '@streamdock/ui/playback';
 import { StalkerLiveStreamLayoutComponent } from './stalker-live-stream-layout.component';
 
 /**

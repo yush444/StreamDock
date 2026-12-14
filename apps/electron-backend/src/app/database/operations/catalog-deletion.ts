@@ -1,5 +1,5 @@
 import { eq, inArray, sql, type SQL } from 'drizzle-orm';
-import * as schema from '@iptvnator/shared/database/schema';
+import * as schema from '@streamdock/shared/database/schema';
 import type { AppDatabase } from '../database.types';
 import {
     checkpointOperation,

@@ -15,16 +15,16 @@ import {
     Router,
 } from '@angular/router';
 import { filter, firstValueFrom } from 'rxjs';
-import { PlaylistContextFacade } from '@iptvnator/playlist/shared/util';
-import { PortalRailSection } from '@iptvnator/portal/shared/util';
+import { PlaylistContextFacade } from '@streamdock/playlist/shared/util';
+import { PortalRailSection } from '@streamdock/portal/shared/util';
 import {
     StalkerContentType,
     StalkerStore,
-} from '@iptvnator/portal/stalker/data-access';
-import { PlaylistsService } from '@iptvnator/services';
-import { SourceSyncService } from '@iptvnator/services/source-sync';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
-import { SOURCE_CONNECTION_FIELDS } from '@iptvnator/shared/interfaces/source-definition';
+} from '@streamdock/portal/stalker/data-access';
+import { PlaylistsService } from '@streamdock/services';
+import { SourceSyncService } from '@streamdock/services/source-sync';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
+import { SOURCE_CONNECTION_FIELDS } from '@streamdock/shared/interfaces/source-definition';
 
 @Injectable()
 export class StalkerWorkspaceRouteSession {

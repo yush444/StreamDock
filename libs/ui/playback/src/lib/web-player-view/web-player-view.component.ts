@@ -22,10 +22,10 @@ import {
     type PlaybackDiagnosticCode,
     type PlaybackFallbackRequest,
     type PlaybackRecommendationTarget,
-} from '@iptvnator/playback/util';
-import { PORTAL_EXTERNAL_PLAYBACK } from '@iptvnator/portal/shared/util';
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
-import { PlaybackHistoryGate } from '@iptvnator/playback/data-access';
+} from '@streamdock/playback/util';
+import { PORTAL_EXTERNAL_PLAYBACK } from '@streamdock/portal/shared/util';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
+import { PlaybackHistoryGate } from '@streamdock/playback/data-access';
 import {
     VideoPlayer,
     type Channel,
@@ -33,7 +33,7 @@ import {
     type RecordingStoppedEvent,
     type ResolvedPortalPlayback,
     type VodSourceDescriptor,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { ArtPlayerComponent } from '../art-player/art-player.component';
 import { PlayerEngineSelection } from '../player-controls/player-engine-selection';
 import { connectWebPlayerEngineSelection } from './web-player-engine-selection';
@@ -142,13 +142,20 @@ export class WebPlayerViewComponent implements OnDestroy {
         new WebPlayerApplicationHandoffCoordinator(
             inject(ElectronStreamHeadersService),
             this.recoverySession,
-            (playback, binding) => this.handlePlaybackIssue(
-                classifyNativePlaybackIssue(
-                    { code: 2, message: 'Android stream transport unavailable' },
-                    createPlaybackSourceMetadata({ url: playback.streamUrl, player: binding.target })
-                ),
-                binding
-            )
+            (playback, binding) =>
+                this.handlePlaybackIssue(
+                    classifyNativePlaybackIssue(
+                        {
+                            code: 2,
+                            message: 'Android stream transport unavailable',
+                        },
+                        createPlaybackSourceMetadata({
+                            url: playback.streamUrl,
+                            player: binding.target,
+                        })
+                    ),
+                    binding
+                )
         );
 
     readonly streamUrl = input.required<string>();
@@ -285,10 +292,14 @@ export class WebPlayerViewComponent implements OnDestroy {
     readonly recommendations = this.recovery.recommendations;
     readonly effectiveStartTime = computed(() =>
         this.recoverySession.resumeStartTime(
-            this.startTime(),
+            this.runtime.isMobileShell
+                ? Math.max(0, this.startTime() - 5)
+                : this.startTime(),
             this.resolvedIsLive()
         )
     );
+    private resumeGuardRevision: symbol | null = null;
+    private resumeGuardSettled = false;
     readonly playbackInteractionEnabled = computed(
         () => this.visiblePlaybackDiagnostic() === null
     );
@@ -335,6 +346,21 @@ export class WebPlayerViewComponent implements OnDestroy {
             },
             playback: this.resolvedPlayback,
             title: this.title,
+            nativeOptions: () => {
+                const ownership = this.renderedApplications()[0];
+                const source = this.playbackSourceRevisionToken();
+                return {
+                    startTime: this.effectiveStartTime(),
+                    isLive: this.resolvedIsLive(),
+                    onProgress: (event) => {
+                        if (
+                            ownership &&
+                            source === this.playbackSourceRevisionToken()
+                        )
+                            this.handleTimeUpdate(event, ownership);
+                    },
+                };
+            },
         });
         effect(() => {
             const session = this.externalPlayback?.activeSession() ?? null;
@@ -429,6 +455,24 @@ export class WebPlayerViewComponent implements OnDestroy {
             return;
         }
 
+        // Replaying the five-second lead-in is not new progress. Until the
+        // original saved point is reached, keep it intact across quick exits.
+        if (this.runtime.isMobileShell && !ownership.isLive) {
+            const revision = this.playbackSourceRevisionToken();
+            if (this.resumeGuardRevision !== revision) {
+                this.resumeGuardRevision = revision;
+                this.resumeGuardSettled = false;
+            }
+            if (!this.resumeGuardSettled) {
+                if (
+                    (!(event.duration > 0) ||
+                        this.startTime() < event.duration) &&
+                    event.currentTime < this.startTime()
+                )
+                    return;
+                this.resumeGuardSettled = true;
+            }
+        }
         this.recoverySession.recordTimeUpdate(event, ownership.isLive);
         this.historyConfirmation.record(event.currentTime, event.playing);
         this.timeUpdate.emit(event);

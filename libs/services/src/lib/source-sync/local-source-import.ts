@@ -1,4 +1,4 @@
-import type { Playlist } from '@iptvnator/shared/interfaces';
+import type { Playlist } from '@streamdock/shared/interfaces';
 
 export async function readLocalSourcesForImport(): Promise<Playlist[]> {
     if (window.electron?.sourceSyncLocalSources)

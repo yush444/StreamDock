@@ -4,14 +4,14 @@ import {
     formatDurationLabel,
     playbackProgressPercent,
     type ExternalPlaybackButtonLabel,
-} from '@iptvnator/portal/shared/util';
-import type { CrossPortalSimilarItem } from '@iptvnator/services';
+} from '@streamdock/portal/shared/util';
+import type { CrossPortalSimilarItem } from '@streamdock/services';
 import {
     VideoPlayer,
     type ExternalPlayerName,
     type NormalizedVodMeta,
-} from '@iptvnator/shared/interfaces';
-import type { DetailActionButtonState } from '@iptvnator/ui/components';
+} from '@streamdock/shared/interfaces';
+import type { DetailActionButtonState } from '@streamdock/ui/components';
 import {
     buildCastMembers,
     buildCountryChips,

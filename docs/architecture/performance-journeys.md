@@ -1444,7 +1444,7 @@ export carries the module's whole code: providing
 form-field chunk on the initial path, although every form field renders in a
 lazy route or dialog. Angular Material therefore stays off the startup path by
 construction, with the rules and guards in the
-[UI guidelines](iptvnator-ui-guidelines.md#material-off-the-startup-path):
+[UI guidelines](streamdock-ui-guidelines.md#material-off-the-startup-path):
 form-field defaults are provided per component (#1928), services created with
 the app resolve `MatDialog` through `LazyMatDialog` and open toasts through
 `LazySnackBar`, the panels the shell mounts on every launch defer their

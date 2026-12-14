@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sql } from 'drizzle-orm';
-import { IPTVNATOR_DATA_DIR_ENV } from '@iptvnator/shared/database';
+import { IPTVNATOR_DATA_DIR_ENV } from '@streamdock/shared/database';
 import { openServerDatabase } from './server-database';
 import { ServerPlaylistRepository } from './server-playlist-repository';
 import { m3uDocument } from './server-storage.spec-helpers';

@@ -4,14 +4,14 @@ import { TranslateService } from '@ngx-translate/core';
 import {
     StalkerStore,
     stalkerCategoryLabelText,
-} from '@iptvnator/portal/stalker/data-access';
-import { XtreamStore } from '@iptvnator/portal/xtream/data-access';
+} from '@streamdock/portal/stalker/data-access';
+import { XtreamStore } from '@streamdock/portal/xtream/data-access';
 import {
     RuntimeCapabilitiesService,
     injectTranslationTick,
-} from '@iptvnator/services';
-import { WorkspaceSearchCapability } from '@iptvnator/workspace/shell/util';
-import { SettingsSearchService } from '@iptvnator/workspace/shell/util/settings-search';
+} from '@streamdock/services';
+import { WorkspaceSearchCapability } from '@streamdock/workspace/shell/util';
+import { SettingsSearchService } from '@streamdock/workspace/shell/util/settings-search';
 import {
     SEARCH_LOADED_ONLY_STATUS,
     SEARCH_PLAYLIST_PLACEHOLDER,

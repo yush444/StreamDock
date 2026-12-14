@@ -10,13 +10,13 @@ import {
     type TmdbMovieDetails,
     type TmdbTvDetails,
     type XtreamContent,
-} from '@iptvnator/services';
+} from '@streamdock/services';
 import type {
     DownloadMetadataSnapshot,
     Playlist,
     StalkerPortalItem,
-} from '@iptvnator/shared/interfaces';
-import type { DownloadItem } from '@iptvnator/services';
+} from '@streamdock/shared/interfaces';
+import type { DownloadItem } from '@streamdock/services';
 import type { DownloadOfflineDetail } from './download-offline-detail.viewmodel';
 import { DownloadOfflineMetadataService } from './download-offline-metadata.service';
 

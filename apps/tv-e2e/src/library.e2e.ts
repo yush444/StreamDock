@@ -6,7 +6,7 @@ import {
     type APIRequestContext,
 } from '@playwright/test';
 import { addSource, backend, nav, stalker, start, xtream } from './helpers';
-import type { UserData } from '@iptvnator/tv/util';
+import type { UserData } from '@streamdock/tv/util';
 const server = tvOrigins.library;
 const headers = { Authorization: 'Bearer tv-library-test' };
 const libraryDocument = (id: string, fields: Record<string, unknown> = {}) => ({
@@ -78,7 +78,7 @@ test('source replacement leaves stale details and keeps new playback under the r
             password: 'pass1',
         });
     await start(page);
-    await page.getByLabel('IPTVnator backend URL').fill(backend);
+    await page.getByLabel('StreamDock backend URL').fill(backend);
     await page.getByRole('button', { name: 'Check and connect' }).click();
     await connect(page);
     await nav(page, 'Sources');
@@ -139,7 +139,7 @@ test('library removal of the active source resets Live categories for the replac
         macAddress: '00:1a:79:00:00:03',
     });
     await start(page);
-    await page.getByLabel('IPTVnator backend URL').fill(backend);
+    await page.getByLabel('StreamDock backend URL').fill(backend);
     await page.getByRole('button', { name: 'Check and connect' }).click();
     await connect(page);
     await nav(page, 'Sources');

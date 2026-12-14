@@ -271,7 +271,7 @@ function createSystemPayload({
     const root = fs.mkdtempSync(
         path.join(os.tmpdir(), 'iptvnator-verifier-layout-')
     );
-    const appDir = path.join(root, 'opt', 'IPTVnator');
+    const appDir = path.join(root, 'opt', 'StreamDock');
     const resourceDir = path.join(appDir, 'resources');
     const nativeDir = path.join(
         resourceDir,
@@ -342,15 +342,15 @@ function successfulProbeRunner() {
 }
 
 test('detects every supported Linux package payload format', () => {
-    assert.equal(detectLinuxArtifactFormat('IPTVnator.AppImage'), 'appimage');
-    assert.equal(detectLinuxArtifactFormat('IPTVnator.deb'), 'deb');
-    assert.equal(detectLinuxArtifactFormat('IPTVnator.rpm'), 'rpm');
-    assert.equal(detectLinuxArtifactFormat('IPTVnator.pacman'), 'pacman');
-    assert.equal(detectLinuxArtifactFormat('IPTVnator.pkg.tar.zst'), 'pacman');
-    assert.equal(detectLinuxArtifactFormat('IPTVnator.snap'), 'snap');
-    assert.equal(detectLinuxArtifactFormat('IPTVnator.flatpak'), 'flatpak');
+    assert.equal(detectLinuxArtifactFormat('StreamDock.AppImage'), 'appimage');
+    assert.equal(detectLinuxArtifactFormat('StreamDock.deb'), 'deb');
+    assert.equal(detectLinuxArtifactFormat('StreamDock.rpm'), 'rpm');
+    assert.equal(detectLinuxArtifactFormat('StreamDock.pacman'), 'pacman');
+    assert.equal(detectLinuxArtifactFormat('StreamDock.pkg.tar.zst'), 'pacman');
+    assert.equal(detectLinuxArtifactFormat('StreamDock.snap'), 'snap');
+    assert.equal(detectLinuxArtifactFormat('StreamDock.flatpak'), 'flatpak');
     assert.throws(
-        () => detectLinuxArtifactFormat('IPTVnator.tar.gz'),
+        () => detectLinuxArtifactFormat('StreamDock.tar.gz'),
         /Unsupported Linux package artifact/
     );
 });
@@ -428,7 +428,7 @@ test('extracts every payload format with argument arrays and no shell', () => {
         if (command === 'ostree' && args[0] === 'refs') {
             return {
                 status: 0,
-                stdout: 'app/com.fourgray.iptvnator/x86_64/stable\n',
+                stdout: 'app/dev.streamdock.player/x86_64/stable\n',
                 stderr: '',
             };
         }
@@ -437,12 +437,12 @@ test('extracts every payload format with argument arrays and no shell', () => {
 
     try {
         for (const [format, fileName] of [
-            ['appimage', 'IPTVnator.AppImage'],
-            ['deb', 'IPTVnator.deb'],
-            ['rpm', 'IPTVnator.rpm'],
-            ['pacman', 'IPTVnator.pacman'],
-            ['snap', 'IPTVnator.snap'],
-            ['flatpak', 'IPTVnator.flatpak'],
+            ['appimage', 'StreamDock.AppImage'],
+            ['deb', 'StreamDock.deb'],
+            ['rpm', 'StreamDock.rpm'],
+            ['pacman', 'StreamDock.pacman'],
+            ['snap', 'StreamDock.snap'],
+            ['flatpak', 'StreamDock.flatpak'],
         ]) {
             const artifactPath = path.join(root, fileName);
             const destination = path.join(root, `${format}-payload`);
@@ -484,7 +484,7 @@ test('extracts every payload format with argument arrays and no shell', () => {
         );
         assert.deepEqual(invocations[1].args.slice(0, 2), [
             '--extract',
-            path.join(root, 'IPTVnator.deb'),
+            path.join(root, 'StreamDock.deb'),
         ]);
         assert.deepEqual(invocations[2].args.slice(0, 2), [
             '--extract',
@@ -507,8 +507,8 @@ test('gives unsquashfs a fresh destination for every AppImage and Snap extractio
     const root = fs.mkdtempSync(
         path.join(os.tmpdir(), 'iptvnator-verifier-unsquashfs-')
     );
-    const appImagePath = path.join(root, 'IPTVnator.AppImage');
-    const snapPath = path.join(root, 'IPTVnator.snap');
+    const appImagePath = path.join(root, 'StreamDock.AppImage');
+    const snapPath = path.join(root, 'StreamDock.snap');
     const appImageDestination = path.join(root, 'appimage-payload');
     const snapDestination = path.join(root, 'snap-payload');
     fs.writeFileSync(
@@ -564,7 +564,7 @@ test('initializes a user-checkout OSTree repository before importing Flatpak bun
     const root = fs.mkdtempSync(
         path.join(os.tmpdir(), 'iptvnator-verifier-flatpak-repo-')
     );
-    const artifactPath = path.join(root, 'IPTVnator.flatpak');
+    const artifactPath = path.join(root, 'StreamDock.flatpak');
     const destination = path.join(root, 'flatpak-payload');
     const invocations = [];
     let initializedRepository = null;
@@ -599,7 +599,7 @@ test('initializes a user-checkout OSTree repository before importing Flatpak bun
                 if (command === 'ostree' && args[0] === 'refs') {
                     return {
                         status: 0,
-                        stdout: 'app/com.fourgray.iptvnator/x86_64/stable\n',
+                        stdout: 'app/dev.streamdock.player/x86_64/stable\n',
                         stderr: '',
                     };
                 }
@@ -660,7 +660,7 @@ test('finds one packaged native payload under arbitrary format roots', () => {
     const root = fs.mkdtempSync(
         path.join(os.tmpdir(), 'iptvnator-verifier-payload-')
     );
-    const resourceDir = path.join(root, 'opt', 'IPTVnator', 'resources');
+    const resourceDir = path.join(root, 'opt', 'StreamDock', 'resources');
     const nativeDir = path.join(
         resourceDir,
         'app.asar.unpacked',
@@ -1811,7 +1811,7 @@ test('verifies an outer Flatpak artifact with an unwrapped Electron ELF', () => 
     const root = fs.mkdtempSync(
         path.join(os.tmpdir(), 'iptvnator-verifier-flatpak-artifact-')
     );
-    const artifactPath = path.join(root, 'IPTVnator.flatpak');
+    const artifactPath = path.join(root, 'StreamDock.flatpak');
     fs.writeFileSync(artifactPath, 'flatpak fixture');
 
     try {
@@ -1824,7 +1824,7 @@ test('verifies an outer Flatpak artifact with an unwrapped Electron ELF', () => 
                         destination,
                         'files',
                         'lib',
-                        'com.fourgray.iptvnator'
+                        'dev.streamdock.player'
                     );
                     const resourceDir = path.join(appDir, 'resources');
                     const nativeDir = path.join(

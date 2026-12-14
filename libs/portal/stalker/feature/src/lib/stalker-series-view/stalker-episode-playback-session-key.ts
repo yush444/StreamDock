@@ -1,10 +1,10 @@
-import { createPlaybackSessionKey } from '@iptvnator/playback/util';
+import { createPlaybackSessionKey } from '@streamdock/playback/util';
 import {
     normalizeStalkerEntityId,
     type StalkerMappedEpisode,
-} from '@iptvnator/portal/stalker/data-access';
-import type { XtreamSerieEpisode } from '@iptvnator/shared/interfaces';
-import type { SeriesPlaybackEpisodeState } from '@iptvnator/ui/playback';
+} from '@streamdock/portal/stalker/data-access';
+import type { XtreamSerieEpisode } from '@streamdock/shared/interfaces';
+import type { SeriesPlaybackEpisodeState } from '@streamdock/ui/playback';
 import {
     STALKER_SERIES_DOWNLOAD_MODES,
     type StalkerSeriesDownloadMode,

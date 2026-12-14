@@ -18,7 +18,7 @@ function ensureDirectory(dirPath: string): string {
     return dirPath;
 }
 
-export function getIptvnatorDataRoot(): string {
+export function getStreamDockDataRoot(): string {
     const e2eDataDir = process.env[IPTVNATOR_E2E_DATA_DIR_ENV]?.trim();
 
     if (e2eDataDir) {
@@ -34,16 +34,16 @@ export function getIptvnatorDataRoot(): string {
     return ensureDirectory(join(homedir(), '.iptvnator'));
 }
 
-export function getIptvnatorDatabaseDirectory(): string {
+export function getStreamDockDatabaseDirectory(): string {
     const profile = process.env['IPTVNATOR_SOURCE_PROFILE'];
     if (profile && /^[a-f0-9]{64}$/.test(profile)) {
-        return ensureDirectory(join(getIptvnatorDataRoot(), 'server-profiles', profile, 'databases'));
+        return ensureDirectory(join(getStreamDockDataRoot(), 'server-profiles', profile, 'databases'));
     }
-    return ensureDirectory(join(getIptvnatorDataRoot(), 'databases'));
+    return ensureDirectory(join(getStreamDockDataRoot(), 'databases'));
 }
 
-export function getIptvnatorDatabasePath(): string {
-    return join(getIptvnatorDatabaseDirectory(), 'iptvnator.db');
+export function getStreamDockDatabasePath(): string {
+    return join(getStreamDockDatabaseDirectory(), 'iptvnator.db');
 }
 
 export function getElectronUserDataPath(): string | null {

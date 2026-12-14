@@ -691,7 +691,7 @@ route:
 {
     path: 'downloads/:downloadId',
     loadComponent: () =>
-        import('@iptvnator/portal/downloads/feature').then(
+        import('@streamdock/portal/downloads/feature').then(
             (c) => c.DownloadOfflineDetailComponent
         ),
 },
@@ -846,7 +846,7 @@ Expected: FAIL because mapper and resolver do not exist.
 
 - [ ] **Step 4: Implement deterministic snapshot mapping**
 
-Create provider-neutral factories in `@iptvnator/portal/shared/util`:
+Create provider-neutral factories in `@streamdock/portal/shared/util`:
 
 ```ts
 export function createMovieDownloadSnapshot(
@@ -1189,7 +1189,7 @@ pnpm nx graph --file=/tmp/iptvnator-offline-detail-graph.json
 ```
 
 Confirm Xtream/Stalker features import the snapshot factories only from
-`@iptvnator/portal/shared/util`; they must not import
+`@streamdock/portal/shared/util`; they must not import
 `portal-downloads-feature`.
 
 - [ ] **Step 2: Write failing Xtream start-payload assertions**

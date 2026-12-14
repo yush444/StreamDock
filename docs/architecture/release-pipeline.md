@@ -178,7 +178,7 @@ and seed its `marketing-demo` portal as a third source, which is why they are
 never part of a release run. That scenario's MAC, `00:1A:79:00:00:07`, is the
 one MAC-shaped string G4 accepts (`FICTIONAL_STALKER_MAC`); every other MAC
 still fails the frame. The scenario's live channels and logos come from
-`@iptvnator/shared/marketing-fixtures`, served by the mock itself, so no
+`@streamdock/shared/marketing-fixtures`, served by the mock itself, so no
 third-party image is ever requested.
 
 Output lands in `dist/release-highlight-cards/v<version>/`, outside version

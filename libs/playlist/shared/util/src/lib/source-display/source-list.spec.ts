@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 import {
     countSourcesByStatus,
     countSourcesByType,

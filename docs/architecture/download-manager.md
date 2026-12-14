@@ -547,7 +547,7 @@ EmbeddedMpvControlsAdapter → EmbeddedMpvRecordingStartOptions.metadata`.
   enriching, so switching between two same-keyed items cannot attach the
   second item's schedule to the first item's recording. The host answers with **stop enrichment**: it filters its in-memory
   program list to the programs overlapping `[startedAt, endedAt]`
-  (`filterRecordingProgramsOverlap` in `@iptvnator/shared/interfaces`) and
+  (`filterRecordingProgramsOverlap` in `@streamdock/shared/interfaces`) and
   sends them through `RECORDINGS_UPDATE_PROGRAMS`, keyed by the unique
   target path — that is how a recording spanning a program boundary lists
   every covered show. The handler is deliberately independent of finalization: it

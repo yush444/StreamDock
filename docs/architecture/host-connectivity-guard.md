@@ -20,7 +20,7 @@ and the breaker landed there together.
 
 ## Where it lives
 
-`libs/shared/host-health` (`@iptvnator/shared/host-health`, tagged
+`libs/shared/host-health` (`@streamdock/shared/host-health`, tagged
 `scope:shared` / `domain:shared-runtime` / `type:util`) — the breaker class, the
 failure classification and the redirect-attribution helpers, with no transport,
 logger or process singleton of its own. The owning app supplies the clock and

@@ -70,7 +70,7 @@ const vendoredIncludeDir = path.join(vendoredRuntimeRoot, 'include');
 const vendoredLibDir = path.join(vendoredRuntimeRoot, 'lib');
 const vendoredBinDir = path.join(vendoredRuntimeRoot, 'bin');
 const homebrewFallbackEnabled =
-    process.env.IPTVNATOR_EMBEDDED_MPV_ALLOW_HOMEBREW === '1';
+    process.env.STREAMDOCK_EMBEDDED_MPV_ALLOW_HOMEBREW === '1';
 const embeddedMpvRequired = ['1', 'true', 'yes', 'on'].includes(
     (process.env.IPTVNATOR_REQUIRE_EMBEDDED_MPV ?? '').trim().toLowerCase()
 );
@@ -762,7 +762,7 @@ function main() {
             targetPlatform === 'linux'
                 ? 'Stage Linux MPV build inputs before requiring Embedded MPV on this platform.'
                 : targetPlatform === 'darwin'
-                  ? 'For local development only, set IPTVNATOR_EMBEDDED_MPV_ALLOW_HOMEBREW=1 to use Homebrew libmpv.'
+                  ? 'For local development only, set STREAMDOCK_EMBEDDED_MPV_ALLOW_HOMEBREW=1 to use Homebrew libmpv.'
                   : 'Stage a vendored LGPL-compatible runtime before requiring Embedded MPV on this platform.',
         ].join('\n');
         if (embeddedMpvRequired) {

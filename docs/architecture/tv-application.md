@@ -18,7 +18,7 @@ A successful desktop browser test is not device certification.
   JSON tuple containing source identity, provider, content type and provider ID.
   Episode keys additionally preserve parent and season/episode coordinates.
 - Framework-free clients live in their provider domains and are exposed via
-  `@iptvnator/portal/xtream/client` and `@iptvnator/portal/stalker/client`.
+  `@streamdock/portal/xtream/client` and `@streamdock/portal/stalker/client`.
   Angular imports must continue to use the existing data-access wrappers.
 
 The Vite build targets `chrome68`, emits a single classic deferred IIFE and
@@ -299,7 +299,7 @@ windows outside supplied data display an empty state, not fabricated listings.
 This does not add archive/catch-up playback, date-specific provider requests,
 XMLTV, or extend Xtream's existing short-guide coverage.
 
-`@iptvnator/shared/epg` is the pure `shared-epg` Nx utility (shared-contracts domain).
+`@streamdock/shared/epg` is the pure `shared-epg` Nx utility (shared-contracts domain).
 Both Angular EPG and TV use its epoch-ms axis projection, half-hour ticks and
 render clipping. The Angular module preserves its existing exports and adapters;
 `src/timeline.ts` owns implementation and coverage; `src/index.ts` only re-exports.
@@ -487,7 +487,7 @@ survive relaunch in the same atomic IndexedDB snapshot; older snapshots default
 to disabled. The TV requires a user-entered key, even in builds with an injected
 desktop default. Requests go directly to TMDB, independently of the provider backend.
 
-`@iptvnator/shared/tmdb` owns the framework-free API client, title/year confidence
+`@streamdock/shared/tmdb` owns the framework-free API client, title/year confidence
 matching, dead provider-ID recovery, language fallback and metadata orchestration.
 The TV adapter enriches the Home feature and selected movie/series details for
 all providers, including episode features with saved parent titles. Artwork,

@@ -1,5 +1,5 @@
-import type { Playlist } from '@iptvnator/shared/interfaces';
-import type { Source, LibrarySettings } from '@iptvnator/tv/util';
+import type { Playlist } from '@streamdock/shared/interfaces';
+import type { Source, LibrarySettings } from '@streamdock/tv/util';
 import { backendUrl } from './backend';
 import {
     librarySource,

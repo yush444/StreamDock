@@ -1,5 +1,5 @@
-import { clearServerAccessToken } from '@iptvnator/services';
-import type { ServerInstanceInfo } from '@iptvnator/shared/interfaces';
+import { clearServerAccessToken } from '@streamdock/services';
+import type { ServerInstanceInfo } from '@streamdock/shared/interfaces';
 import type { ServerInstanceProbe } from './server-instance-probe';
 
 /** Last instance this browser saw, per backend URL. */

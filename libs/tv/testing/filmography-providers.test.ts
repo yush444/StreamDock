@@ -4,8 +4,8 @@ import {
     createProvider,
     findFilmographyTitle,
     ProviderTransport,
-} from '@iptvnator/tv/data-access';
-import type { Source } from '@iptvnator/tv/util';
+} from '@streamdock/tv/data-access';
+import type { Source } from '@streamdock/tv/util';
 
 class Transport extends ProviderTransport {
     constructor() {

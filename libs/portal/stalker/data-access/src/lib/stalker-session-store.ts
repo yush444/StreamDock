@@ -1,12 +1,12 @@
 import { firstValueFrom } from 'rxjs';
-import type { Playlist } from '@iptvnator/shared/interfaces';
-import type { PlaylistsService } from '@iptvnator/services';
-import type { createLogger } from '@iptvnator/portal/shared/util';
+import type { Playlist } from '@streamdock/shared/interfaces';
+import type { PlaylistsService } from '@streamdock/services';
+import type { createLogger } from '@streamdock/portal/shared/util';
 import { STALKER_WATCHDOG_DEFAULT_PERIOD_SECONDS } from './stalker-watchdog.controller';
-import { stalkerSessionFingerprint } from '@iptvnator/shared/interfaces/stalker-session';
+import { stalkerSessionFingerprint } from '@streamdock/shared/interfaces/stalker-session';
 import type { StalkerAuthenticationResult } from './stalker-auth.api';
 
-export { stalkerSessionFingerprint } from '@iptvnator/shared/interfaces/stalker-session';
+export { stalkerSessionFingerprint } from '@streamdock/shared/interfaces/stalker-session';
 
 /**
  * Session facts persisted with the playlist between app starts.

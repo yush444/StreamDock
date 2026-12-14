@@ -1,7 +1,7 @@
 import { WebPlayerApplicationHandoffCoordinator } from './web-player-application-handoff';
 import { PlaybackRecoverySession } from './playback-recovery-session';
 import type { ElectronStreamHeadersService } from './electron-stream-headers.service';
-import { InlinePlaybackPlayer } from '@iptvnator/playback/util';
+import { InlinePlaybackPlayer } from '@streamdock/playback/util';
 
 describe('Android application handoff', () => {
     const android = window as Window & {

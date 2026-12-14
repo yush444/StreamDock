@@ -18,7 +18,7 @@ import {
     playbackPositions,
     playlists,
     recentlyViewed,
-} from '@iptvnator/shared/database';
+} from '@streamdock/shared/database';
 
 import {
     epgChannelRows,

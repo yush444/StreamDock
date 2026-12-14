@@ -31,7 +31,7 @@
  * "unreachable right now".
  */
 
-import { buildHostConnectivityFastFailMessage } from '@iptvnator/shared/interfaces';
+import { buildHostConnectivityFastFailMessage } from '@streamdock/shared/interfaces';
 
 /** Consecutive connection failures that trip the breaker. */
 const FAILURE_THRESHOLD = 2;

@@ -2,16 +2,16 @@ import {
     mergeSerieInfoWithTmdb,
     mergeStalkerInfoWithTmdb,
     mergeVodInfoWithTmdb,
-} from '@iptvnator/services/tmdb-merge';
+} from '@streamdock/services/tmdb-merge';
 import {
     createMovieDownloadSnapshot,
     createSeriesEpisodeDownloadSnapshot,
-} from '@iptvnator/portal/shared/util';
-import { type TmdbMovieDetails, type TmdbTvDetails } from '@iptvnator/services';
+} from '@streamdock/portal/shared/util';
+import { type TmdbMovieDetails, type TmdbTvDetails } from '@streamdock/services';
 import type {
     DownloadMetadataPerson,
     DownloadMetadataSnapshot,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     movieSeed,
     seriesSeed,

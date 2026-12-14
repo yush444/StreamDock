@@ -1,10 +1,10 @@
 /**
  * Main-process wrapper behaviour: the shared singleton and what a failure
  * reported through it proves about the endpoint. The state machine itself is
- * covered in `@iptvnator/shared/host-health`.
+ * covered in `@streamdock/shared/host-health`.
  */
 
-import { HostConnectivityGuardError } from '@iptvnator/shared/host-health';
+import { HostConnectivityGuardError } from '@streamdock/shared/host-health';
 import {
     beginGuardedHostRequest,
     reportGuardedHostConnected,

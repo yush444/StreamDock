@@ -9,12 +9,12 @@ import {
     EpgProgram,
     RecordingStartMetadata,
     RecordingStoppedEvent,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     EpgProgramActivationEvent,
     EpgTimelineSummary,
-} from '@iptvnator/ui/epg';
-import { PlaybackFallbackRequest } from '@iptvnator/ui/playback';
+} from '@streamdock/ui/epg';
+import { PlaybackFallbackRequest } from '@streamdock/ui/playback';
 
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -26,6 +26,8 @@ export class StubPortalChannelsListComponent {
     readonly sortMode = input<'server' | 'name-asc' | 'name-desc'>('server');
     readonly channelsOverride = input<unknown[] | null>(null);
     readonly searchTermInput = input('');
+    readonly favoritesOnly = input(false);
+    readonly simplifiedRows = input(false);
     readonly revealRequest = input<unknown>(null);
     readonly filteredChannels = signal<unknown[]>([]);
     readonly playClicked = output<unknown>();

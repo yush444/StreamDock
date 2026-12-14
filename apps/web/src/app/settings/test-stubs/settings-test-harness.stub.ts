@@ -26,17 +26,17 @@ import { RouterTestingModule } from '@angular/router/testing';
 import {
     EpgRuntimeBridgeService,
     EpgService,
-} from '@iptvnator/epg/data-access';
+} from '@streamdock/epg/data-access';
 import {
     selectAllPlaylistsMeta,
     selectIsEpgAvailable,
-} from '@iptvnator/m3u-state';
+} from '@streamdock/m3u-state';
 import {
     DatabaseService,
     DataService,
     PlaylistsService,
-} from '@iptvnator/services';
-import { PlaylistBackupService } from '@iptvnator/services/playlist-backup';
+} from '@streamdock/services';
+import { PlaylistBackupService } from '@streamdock/services/playlist-backup';
 import {
     ELECTRON_BRIDGE_APP_UPDATE_STATUSES,
     ElectronBridgeAppUpdateStatus,
@@ -46,15 +46,15 @@ import {
     StreamFormat,
     Theme,
     VideoPlayer,
-} from '@iptvnator/shared/interfaces';
-import { DialogService } from '@iptvnator/ui/components';
+} from '@streamdock/shared/interfaces';
+import { DialogService } from '@streamdock/ui/components';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { MockModule, MockProvider } from 'ng-mocks';
 import { NgxIndexedDBService } from 'ngx-indexed-db';
 import { BehaviorSubject, from, of } from 'rxjs';
 import { ElectronServiceStub } from '../../services/electron.service.stub';
-import { SettingsStorageFailure } from '@iptvnator/services';
+import { SettingsStorageFailure } from '@streamdock/services';
 import { SettingsStore } from '../../services/settings-store.service';
 import { SettingsService } from '../../services/settings.service';
 import { SettingsComponent } from '../settings.component';
@@ -129,7 +129,7 @@ export const DEFAULT_SETTINGS = {
 
 export const DEFAULT_APP_UPDATE_STATUS: ElectronBridgeAppUpdateStatus = {
     currentVersion: '0.22.0',
-    manualDownloadUrl: 'https://github.com/4gray/iptvnator/releases/latest',
+    manualDownloadUrl: 'https://github.com/yush444/StreamDock/releases/latest',
     status: ELECTRON_BRIDGE_APP_UPDATE_STATUSES.Idle,
     supportedSelfUpdate: true,
     channel: 'stable',

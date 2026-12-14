@@ -137,6 +137,15 @@
         </div>
     </div>
 
+    @if (isMobileShell) {
+        <app-workspace-phone-nav
+            [attr.inert]="contextDrawer.isOpen() ? '' : null"
+            [workspace]="facade.workspaceLinks()"
+            [primary]="facade.primaryContextLinks()"
+            [secondary]="facade.secondaryContextLinks()"
+        />
+    }
+
     @if (facade.showExternalPlaybackBar()) {
         @if (facade.externalPlaybackSession(); as session) {
             <footer

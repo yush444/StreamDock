@@ -2,13 +2,13 @@ import { inject, Injectable, OnDestroy, signal } from '@angular/core';
 import {
     epgProviderClockMs,
     type EpgProgram,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     EpgSourceSettingsService,
     RuntimeCapabilitiesService,
     SettingsStore,
-} from '@iptvnator/services';
-import { StreamResolverService } from '@iptvnator/portal/shared/data-access';
+} from '@streamdock/services';
+import { StreamResolverService } from '@streamdock/portal/shared/data-access';
 import {
     dashboardPortalLiveEpgProgramStopMs,
     resolveDashboardPortalLiveEpgProgram,

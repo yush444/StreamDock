@@ -7,7 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ServerStorageStatusService } from '@iptvnator/services';
+import { ServerStorageStatusService } from '@streamdock/services';
 import { WorkspaceShellRailComponent } from './workspace-shell-rail.component';
 
 @Component({

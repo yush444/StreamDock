@@ -1,7 +1,7 @@
 import type {
     ServerInstanceInfo,
     SourceServerConnection,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { disconnectBrowserSourceConnection } from './source-browser-settings';
 
 /** An unconfirmed discovery can resolve to a stateless deployment. */

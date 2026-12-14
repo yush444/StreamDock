@@ -63,7 +63,7 @@ describe('reconcileStaleRecordings', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         mockActiveRowIds.mockResolvedValue(new Set<number>());
-        // A live peer pid resolves to an IPTVnator-looking process name
+        // A live peer pid resolves to an StreamDock-looking process name
         // unless a test says otherwise.
         mockExecFileSync.mockReturnValue('iptvnator');
     });

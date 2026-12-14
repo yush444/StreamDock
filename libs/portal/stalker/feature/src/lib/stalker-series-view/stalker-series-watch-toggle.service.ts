@@ -4,20 +4,20 @@ import { TranslateService } from '@ngx-translate/core';
 import {
     createLogger,
     isPortalPlaybackWatched,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     isVodSeasonHydrationPending,
     StalkerStore,
     type StalkerSelectedVodItem,
     type VodSeriesSeasonVm,
-} from '@iptvnator/portal/stalker/data-access';
-import type { XtreamSerieEpisode } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/stalker/data-access';
+import type { XtreamSerieEpisode } from '@streamdock/shared/interfaces';
 import {
     buildSeriesWatchToggleRequest,
     type SeasonContainerPlaybackToggleRequest,
     type SeasonContainerSeasonPlaybackToggleRequest,
     type SeasonContainerSeriesPlaybackToggleRequest,
-} from '@iptvnator/ui/components';
+} from '@streamdock/ui/components';
 import { StalkerCatalogFacadeService } from '../stalker-catalog-facade.service';
 import { toStalkerSeriesId } from './stalker-series-id';
 import { StalkerSeriesPositionsService } from './stalker-series-positions.service';

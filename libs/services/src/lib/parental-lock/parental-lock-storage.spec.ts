@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import {
     PARENTAL_LOCK_STORE_KEY,
     PARENTAL_LOCK_PIN_KEY,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import { DatabaseService } from '../database-electron.service';
 import { RuntimeCapabilitiesService } from '../runtime-capabilities.service';
 import { ParentalLockStorageService } from './parental-lock-storage';

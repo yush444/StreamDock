@@ -13,9 +13,9 @@ import {
     IPTVNATOR_E2E_DATA_DIR_ENV,
     getElectronConfigDirectory,
     getElectronUserDataPath,
-    getIptvnatorDataRoot,
-    getIptvnatorDatabaseDirectory,
-    getIptvnatorDatabasePath,
+    getStreamDockDataRoot,
+    getStreamDockDatabaseDirectory,
+    getStreamDockDatabasePath,
 } from './path-utils';
 
 describe('path-utils', () => {
@@ -50,9 +50,9 @@ describe('path-utils', () => {
         const dataDir = join(tempRoot, 'volume');
         process.env[IPTVNATOR_DATA_DIR_ENV] = ` ${dataDir} `;
 
-        expect(getIptvnatorDataRoot()).toBe(dataDir);
+        expect(getStreamDockDataRoot()).toBe(dataDir);
         expect(existsSync(dataDir)).toBe(true);
-        expect(getIptvnatorDatabasePath()).toBe(
+        expect(getStreamDockDatabasePath()).toBe(
             join(dataDir, 'databases', 'iptvnator.db')
         );
     });
@@ -63,10 +63,10 @@ describe('path-utils', () => {
         process.env['IPTVNATOR_SOURCE_PROFILE'] = profile;
         process.env[IPTVNATOR_DATA_DIR_ENV] = tempRoot;
         try {
-            expect(getIptvnatorDatabasePath()).toBe(join(tempRoot, 'server-profiles', profile, 'databases', 'iptvnator.db'));
-            expect(getIptvnatorDataRoot()).toBe(tempRoot);
+            expect(getStreamDockDatabasePath()).toBe(join(tempRoot, 'server-profiles', profile, 'databases', 'iptvnator.db'));
+            expect(getStreamDockDataRoot()).toBe(tempRoot);
             process.env['IPTVNATOR_SOURCE_PROFILE'] = '../outside';
-            expect(getIptvnatorDatabasePath()).toBe(join(tempRoot, 'databases', 'iptvnator.db'));
+            expect(getStreamDockDatabasePath()).toBe(join(tempRoot, 'databases', 'iptvnator.db'));
         } finally {
             if (previous === undefined) delete process.env['IPTVNATOR_SOURCE_PROFILE'];
             else process.env['IPTVNATOR_SOURCE_PROFILE'] = previous;
@@ -78,13 +78,13 @@ describe('path-utils', () => {
         process.env[IPTVNATOR_E2E_DATA_DIR_ENV] = e2eDir;
         process.env[IPTVNATOR_DATA_DIR_ENV] = join(tempRoot, 'volume');
 
-        expect(getIptvnatorDataRoot()).toBe(e2eDir);
+        expect(getStreamDockDataRoot()).toBe(e2eDir);
     });
 
     it('ignores a blank IPTVNATOR_DATA_DIR', () => {
         process.env[IPTVNATOR_DATA_DIR_ENV] = '   ';
 
-        expect(getIptvnatorDataRoot()).toBe(
+        expect(getStreamDockDataRoot()).toBe(
             join(tempRoot, 'home', '.iptvnator')
         );
     });
@@ -93,7 +93,7 @@ describe('path-utils', () => {
         const e2eDataDir = join(tempRoot, 'e2e-data');
         process.env[IPTVNATOR_E2E_DATA_DIR_ENV] = e2eDataDir;
 
-        expect(getIptvnatorDataRoot()).toBe(e2eDataDir);
+        expect(getStreamDockDataRoot()).toBe(e2eDataDir);
         expect(existsSync(e2eDataDir)).toBe(true);
     });
 
@@ -102,7 +102,7 @@ describe('path-utils', () => {
 
         const expectedRoot = join(tempRoot, 'home', '.iptvnator');
 
-        expect(getIptvnatorDataRoot()).toBe(expectedRoot);
+        expect(getStreamDockDataRoot()).toBe(expectedRoot);
         expect(existsSync(expectedRoot)).toBe(true);
     });
 
@@ -110,11 +110,11 @@ describe('path-utils', () => {
         const e2eDataDir = join(tempRoot, 'e2e-data');
         process.env[IPTVNATOR_E2E_DATA_DIR_ENV] = e2eDataDir;
 
-        const databaseDirectory = getIptvnatorDatabaseDirectory();
+        const databaseDirectory = getStreamDockDatabaseDirectory();
 
         expect(databaseDirectory).toBe(join(e2eDataDir, 'databases'));
         expect(existsSync(databaseDirectory)).toBe(true);
-        expect(getIptvnatorDatabasePath()).toBe(
+        expect(getStreamDockDatabasePath()).toBe(
             join(e2eDataDir, 'databases', 'iptvnator.db')
         );
     });

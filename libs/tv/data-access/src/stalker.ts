@@ -4,11 +4,11 @@ import {
     shouldResolveMovieFileId,
     StalkerPagedCatalog,
     resolveStalkerArtwork,
-} from '@iptvnator/portal/stalker/client';
+} from '@streamdock/portal/stalker/client';
 import {
     isStalkerSeriesItem,
     isStalkerStreamCredentialSafe,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     Catalog,
     CatalogSort,
@@ -19,7 +19,7 @@ import {
     rows,
     text,
     identity,
-} from '@iptvnator/tv/util';
+} from '@streamdock/tv/util';
 import { StalkerSession } from './stalker-session';
 import { StalkerEpgBulk } from './stalker-epg-bulk';
 import {

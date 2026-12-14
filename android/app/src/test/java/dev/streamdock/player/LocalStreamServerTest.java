@@ -21,6 +21,40 @@ public class LocalStreamServerTest {
             .header("Origin", LocalStreamServer.APP_ORIGIN).build()).execute();
     }
 
+    @Test public void preservesHlsHeaderAndRedirectBaseWithBomAndGenericContentType() throws Exception {
+        try (MockWebServer upstream = new MockWebServer();
+             LocalStreamServer proxy = new LocalStreamServer(providerClient())) {
+            upstream.start();
+            String local = proxy.register("http://provider.test:" + upstream.getPort() + "/live.m3u8", Collections.emptyMap());
+            upstream.enqueue(new MockResponse().setResponseCode(302).addHeader("Location", "/edge/list"));
+            upstream.enqueue(new MockResponse().setBody("\uFEFF\r\n#EXTM3U\r\n#EXTINF:6,\r\npart.ts\r\n"));
+            try (Response response = get(new OkHttpClient(), local)) {
+                assertEquals(200, response.code());
+                String text = response.body().string();
+                assertTrue(text.startsWith("#EXTM3U\n"));
+                assertTrue(text.contains(local.substring(0, local.lastIndexOf('/')) + "/edge/part.ts"));
+            }
+        }
+    }
+
+    @Test public void rejectsEmptyOrHtmlLiveResponsesWithoutExposingProviderText() throws Exception {
+        try (MockWebServer upstream = new MockWebServer();
+             LocalStreamServer proxy = new LocalStreamServer(providerClient())) {
+            upstream.start();
+            OkHttpClient browser = new OkHttpClient();
+            for (String ext : new String[]{"ts", "m3u8"}) {
+                String local = proxy.register("http://provider.test:" + upstream.getPort() + "/live." + ext, Collections.emptyMap());
+                for (String payload : new String[]{"", "<html>private</html>"}) {
+                    upstream.enqueue(new MockResponse().setBody(payload));
+                    try (Response response = get(browser, local)) {
+                        assertEquals(502, response.code());
+                        assertFalse(response.body().string().contains("private"));
+                    }
+                }
+            }
+        }
+    }
+
     @Test public void followsRedirectAndProxiesNestedHlsKeysAndRanges() throws Exception {
         try (MockWebServer upstream = new MockWebServer();
              LocalStreamServer proxy = new LocalStreamServer(providerClient())) {

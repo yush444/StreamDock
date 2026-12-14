@@ -11,12 +11,12 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PlaylistSwitcherComponent } from '@iptvnator/playlist/shared/ui';
+import { PlaylistSwitcherComponent } from '@streamdock/playlist/shared/ui';
 import {
     WorkspaceBackTarget,
     WorkspaceHeaderAction,
-} from '@iptvnator/portal/shared/util';
-import { PlaylistMeta } from '@iptvnator/shared/interfaces';
+} from '@streamdock/portal/shared/util';
+import { PlaylistMeta } from '@streamdock/shared/interfaces';
 import { WorkspaceHeaderSidebarToggle } from '../../services/helpers/workspace-shell-constants';
 import { LayoutSlideDirective } from '../../layout-slide.directive';
 

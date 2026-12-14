@@ -4,9 +4,9 @@ import {
     guideNowLeftPx,
     guideXForMs,
     TimelineAxis,
-} from '@iptvnator/shared/epg';
-import { gridTime, gridVisiblePrograms, Media } from '@iptvnator/tv/util';
-import { ChannelLogo } from '@iptvnator/tv/ui';
+} from '@streamdock/shared/epg';
+import { gridTime, gridVisiblePrograms, Media } from '@streamdock/tv/util';
+import { ChannelLogo } from '@streamdock/tv/ui';
 import type { GridSchedule } from './use-grid-guide';
 import type { useGridNavigation } from './use-grid-navigation';
 export function GridGuideRows({

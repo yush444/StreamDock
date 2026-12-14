@@ -20,7 +20,7 @@ async function setup(options: SetupOptions = {}) {
                   requestHeaders: JSON.stringify({
                       Authorization: 'not-allowed',
                       Referer: 'https://example.test/',
-                      'User-Agent': 'IPTVnator',
+                      'User-Agent': 'StreamDock',
                   }),
                   status: 'completed',
                   url: 'https://example.test/movie.mp4',
@@ -131,7 +131,7 @@ describe('redownload missing completed file', () => {
             filePath: '/downloads/movie.mp4',
             headers: {
                 Referer: 'https://example.test/',
-                'User-Agent': 'IPTVnator',
+                'User-Agent': 'StreamDock',
             },
             id: 42,
             resumeValidator: null,

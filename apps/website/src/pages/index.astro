@@ -1,131 +1,56 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import FeatureGrid from '../components/FeatureGrid.astro';
-import ScreenshotShowcase from '../components/ScreenshotShowcase.astro';
-import DownloadCTA from '../components/DownloadCTA.astro';
-import SupportSection from '../components/SupportSection.astro';
-import FeaturedBlogPost from '../components/FeaturedBlogPost.astro';
-import BlogPostCard from '../components/BlogPostCard.astro';
-import { getLatestRelease } from '../lib/downloads';
-import { getGitHubStats } from '../lib/github-stats';
-
-const [release, stats] = await Promise.all([getLatestRelease(), getGitHubStats()]);
-const includeDrafts = import.meta.env.DEV || import.meta.env.PUBLIC_INCLUDE_DRAFTS === 'true';
-
-const allPosts = (await getCollection('blog'))
-  .filter((post) => includeDrafts || !post.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const featuredPost = allPosts.find((post) => post.data.featured) ?? allPosts[0];
-// One featured post plus a full three-column row of cards below it.
-const otherPosts = featuredPost ? allPosts.filter((post) => post.id !== featuredPost.id).slice(0, 3) : [];
-const posts = featuredPost ? [featuredPost, ...otherPosts] : allPosts.slice(0, 4);
-
-const homeSchema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'IPTVnator',
-    url: 'https://4gray.github.io/iptvnator/',
-    description:
-      'A cross-platform IPTV player supporting M3U/M3U8 playlists, Xtream Codes API, and Stalker portals.',
-    inLanguage: 'en',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'IPTVnator',
-    applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Windows, macOS, Linux, Web',
-    softwareVersion: release.version,
-    url: 'https://4gray.github.io/iptvnator/',
-    downloadUrl: 'https://github.com/4gray/iptvnator/releases/latest',
-    author: {
-      '@type': 'Person',
-      name: '4gray',
-      url: 'https://github.com/4gray',
-    },
-    sameAs: [
-      'https://github.com/4gray/iptvnator',
-      'https://t.me/iptvnator',
-      'https://ko-fi.com/4gray',
-    ],
-    description:
-      'Open-source IPTV player with M3U/M3U8, Xtream Codes API, and Stalker portal support.',
-  },
-];
+import { version } from '../../../../package.json';
+const repo = 'https://github.com/yush444/StreamDock';
+const release = repo + '/releases/tag/v' + version;
+const assets = repo + '/releases/download/v' + version;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-
-<BaseLayout
-  title="IPTVnator - Open Source IPTV Player"
-  description="A cross-platform IPTV player supporting M3U/M3U8 playlists, Xtream Codes API, and Stalker portals. Available as a desktop app and PWA."
-  keywords={['IPTV player', 'M3U', 'M3U8', 'Xtream Codes', 'Stalker portal', 'EPG', 'XMLTV', 'open-source']}
-  jsonLd={homeSchema}
->
-  <Hero release={release} stats={stats} />
-  <FeatureGrid />
-  <ScreenshotShowcase />
-  <DownloadCTA release={release} />
-  <SupportSection />
-
-  <!-- Recent Blog Posts -->
-  {
-    posts.length > 0 && (
-      <section class="py-24 sm:py-28">
-        <div class="mx-auto max-w-6xl px-6">
-          <div class="flex items-end justify-between">
-            <div>
-              <h2 class="font-display text-3xl font-bold tracking-tight text-surface-50 sm:text-4xl lg:text-5xl">
-                Latest updates
-              </h2>
-              <p class="mt-4 text-lg text-surface-400">
-                Release notes, tutorials, and project updates.
-              </p>
-            </div>
-            <a
-              href="/iptvnator/blog/"
-              class="hidden items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-accent-500 transition-colors hover:text-accent-400 sm:inline-flex"
-            >
-              View all posts
-              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-          </div>
-
-          {/* Featured post */}
-          {featuredPost && (
-            <div class="mt-12">
-              <FeaturedBlogPost
-                title={featuredPost.data.title}
-                description={featuredPost.data.description}
-                pubDate={featuredPost.data.pubDate}
-                slug={featuredPost.id}
-                tags={featuredPost.data.tags}
-                heroImage={featuredPost.data.heroImage}
-              />
-            </div>
-          )}
-
-          {/* Other posts grid */}
-          {otherPosts.length > 0 && (
-            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {otherPosts.map((post) => (
-                <BlogPostCard
-                  title={post.data.title}
-                  description={post.data.description}
-                  pubDate={post.data.pubDate}
-                  slug={post.id}
-                  tags={post.data.tags}
-                  heroImage={post.data.heroImage}
-                />
-              ))}
-            </div>
-          )}
-        </div>
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StreamDock · Mobil medya oynatıcı</title>
+    <link rel="icon" href={base + '/icon.png'} />
+  </head>
+  <body>
+    <header>
+      <img src={base + '/wordmark.png'} width="180" alt="StreamDock" />
+      <a href={repo}>GitHub ↗</a>
+    </header>
+    <main>
+      <section>
+        <a class="version" href={release}>Önizleme · v{version}</a>
+        <h1>Kendi listelerin.<br /><span>Kaldığın yerden.</span></h1>
+        <p>M3U ve Xtream listelerini ekle. Canlı kanalları ara, favorilerini kaydet ve yarım kalan dizilerine tek dokunuşla dön.</p>
+        <nav>
+          <a href={assets + '/StreamDock-Android-' + version + '.apk'}>Android · APK ↓</a>
+          <a href={assets + '/StreamDock-iOS-' + version + '.ipa'}>iPhone · IPA ↓</a>
+        </nav>
+        <small>Android 8+ · iOS 17+<br />iPhone kurulumu için <a href={repo + '/blob/main/ios/README.md'}>kişisel imza</a> gerekir.</small>
       </section>
-    )
-  }
-</BaseLayout>
+      <img class="screen" src={base + '/home.png'} alt="Örnek verilerle StreamDock ana ekranı" />
+    </main>
+    <footer>StreamDock yayın veya abonelik sağlamaz. <a href={release}>Sürüm notları ↗</a></footer>
+  </body>
+</html>
+<style>
+  :global(*){box-sizing:border-box}
+  body{margin:auto;max-width:1150px;padding:0 6%;background:#121212;color:#f5f5f5;font:16px system-ui,sans-serif}
+  header,footer,main,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  header,footer{padding:1.8rem 0}
+  main{padding:clamp(2rem,7vh,6rem) 0;border-block:1px solid #343434}
+  a{color:inherit;text-underline-offset:4px}
+  header a,.version,nav a{text-decoration:none}
+  .version{color:#ffc145;font-weight:600}
+  h1{font-size:clamp(2.35rem,5.4vw,4.45rem);line-height:1.08;letter-spacing:-.045em;margin:1.4rem 0}
+  h1 span{color:#ff9f1c}
+  p,small,footer{color:#c3bcb5;line-height:1.6}
+  p{max-width:43ch;font-size:1.13rem}
+  nav{justify-content:flex-start;flex-wrap:wrap;margin:2rem 0 1rem}
+  nav a{border:1px solid #555;border-radius:12px;padding:1rem;font-weight:700}
+  nav a:first-child{background:#ff9f1c;color:#121212;border-color:transparent}
+  .screen{width:min(36%,300px);border:6px solid #292929;border-radius:30px;box-shadow:0 22px 70px #0008}
+  footer{font-size:.9rem;flex-wrap:wrap}
+  @media(max-width:760px){main{flex-direction:column;gap:3rem}.screen{width:min(90%,310px)}header img{width:145px}}
+</style>

@@ -40,7 +40,7 @@ import {
     ParentalLockPlaylistLocks,
     StalkerBackupLockedCategory,
     XtreamBackupHiddenCategory,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 
 export interface PlaylistBackupExportPayload {
     defaultFileName: string;

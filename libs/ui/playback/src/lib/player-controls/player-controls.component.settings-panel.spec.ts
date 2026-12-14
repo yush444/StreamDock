@@ -10,6 +10,7 @@ import {
     createEmptyControlsState,
 } from './player-controls-defaults';
 import { PlayerControlsComponent } from './player-controls.component';
+import { PLAYER_PROGRAMME_ACTION } from './player-programme-action';
 import type {
     PlayerControlsCapabilities,
     PlayerControlsCommands,
@@ -57,6 +58,11 @@ describe('PlayerControlsComponent settings panel', () => {
     let fixture: ComponentFixture<PlayerControlsComponent>;
     let component: PlayerControlsComponent;
     let fake: ReturnType<typeof createFakeController>;
+    const programme = {
+        available: signal(false),
+        expanded: signal(false),
+        toggle: jest.fn(),
+    };
 
     const query = (selector: string) =>
         fixture.nativeElement.querySelector(selector) as HTMLElement | null;
@@ -126,8 +132,14 @@ describe('PlayerControlsComponent settings panel', () => {
         globalThis.ResizeObserver =
             FakeResizeObserver as unknown as typeof ResizeObserver;
         localStorage.removeItem('volume');
+        programme.available.set(false);
+        programme.expanded.set(false);
+        programme.toggle.mockClear();
         await TestBed.configureTestingModule({
             imports: [PlayerControlsComponent, TranslateModule.forRoot()],
+            providers: [
+                { provide: PLAYER_PROGRAMME_ACTION, useValue: programme },
+            ],
         }).compileComponents();
 
         const translate = TestBed.inject(TranslateService);
@@ -159,6 +171,21 @@ describe('PlayerControlsComponent settings panel', () => {
     afterEach(() => {
         fixture.destroy();
         globalThis.ResizeObserver = originalResizeObserver;
+    });
+
+    it('opens the programme panel from the settings gear without track options', () => {
+        programme.available.set(true);
+        fixture.detectChanges();
+        query('[data-test-id="player-controls-settings-button"]')?.click();
+        fixture.detectChanges();
+        const action = query('[data-test-id="player-settings-programme"]');
+        expect(action?.getAttribute('aria-expanded')).toBe('false');
+        action?.click();
+        fixture.detectChanges();
+        expect(programme.toggle).toHaveBeenCalledTimes(1);
+        expect(
+            query('[data-test-id="player-controls-settings-panel"]')
+        ).toBeNull();
     });
 
     describe('wide dock', () => {

@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { DataService } from '@iptvnator/services';
+import { DataService } from '@streamdock/services';
 import {
     ExternalPlayerSession,
     OPEN_MPV_PLAYER,
@@ -7,10 +7,10 @@ import {
     PlayerContentInfo,
     ResolvedPortalPlayback,
     VideoPlayer,
-} from '@iptvnator/shared/interfaces';
-import type { ExternalPlayerName } from '@iptvnator/shared/interfaces';
-import { LazyMatDialog } from '@iptvnator/ui/components/lazy-dialog';
-import { dialogSize } from '@iptvnator/ui/components/dialog-size';
+} from '@streamdock/shared/interfaces';
+import type { ExternalPlayerName } from '@streamdock/shared/interfaces';
+import { LazyMatDialog } from '@streamdock/ui/components/lazy-dialog';
+import { dialogSize } from '@streamdock/ui/components/dialog-size';
 import { SettingsStore } from './settings-store.service';
 
 @Injectable({

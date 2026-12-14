@@ -1,18 +1,18 @@
 import { TestBed } from '@angular/core/testing';
-import { LazySnackBar } from '@iptvnator/services/lazy-snack-bar';
+import { LazySnackBar } from '@streamdock/services/lazy-snack-bar';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { PlaylistActions } from '@iptvnator/m3u-state';
-import { SettingsStore } from '@iptvnator/services';
+import { PlaylistActions } from '@streamdock/m3u-state';
+import { SettingsStore } from '@streamdock/services';
 import {
     PLAYLIST_PARSE_BY_URL,
     type Playlist,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     RENDERER_PERFORMANCE_PHASE_HOOK_KEY,
     type RendererPerformancePhaseEvent,
-} from '@iptvnator/shared/logging';
-import { DialogService } from '@iptvnator/ui/components';
+} from '@streamdock/shared/logging';
+import { DialogService } from '@streamdock/ui/components';
 import { ElectronService } from './electron.service';
 
 describe('ElectronService performance phases', () => {

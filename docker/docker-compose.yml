@@ -1,7 +1,7 @@
 ---
 services:
-  iptvnator:
-    image: 4gray/iptvnator:latest
+  streamdock:
+    image: streamdock:local
     build:
       context: ..
       dockerfile: docker/Dockerfile

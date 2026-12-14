@@ -2,8 +2,8 @@ import type {
     AutoUpdatePlaylistStatus,
     AutoUpdatePlaylistsResult,
     Playlist,
-} from '@iptvnator/shared/interfaces';
-import { redactSensitiveData } from '@iptvnator/shared/logging';
+} from '@streamdock/shared/interfaces';
+import { redactSensitiveData } from '@streamdock/shared/logging';
 import {
     fetchPlaylistFromFile,
     fetchPlaylistFromUrl,

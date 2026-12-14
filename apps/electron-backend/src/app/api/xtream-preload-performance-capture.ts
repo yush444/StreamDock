@@ -6,7 +6,7 @@ import {
     type XtreamPreloadPerformanceMarker,
     type XtreamPreloadPerformanceMethod,
     type XtreamPreloadPerformanceOutcome,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     extractXtreamPreloadPerformanceMetadata,
     type XtreamPreloadMarkerMetadata,

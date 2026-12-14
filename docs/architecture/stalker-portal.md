@@ -44,7 +44,7 @@ below is reached as `/workspace/stalker/:id/…`.
 - `/workspace/stalker/:id/actor/:personId`
 - `/workspace/stalker/:id/discover` (facet query params; see
   `docs/architecture/tmdb-metadata-enrichment.md`)
-- `/workspace/stalker/:id/downloads` (shared `DownloadsComponent` from `@iptvnator/portal/downloads/feature`)
+- `/workspace/stalker/:id/downloads` (shared `DownloadsComponent` from `@streamdock/portal/downloads/feature`)
 - `/workspace/stalker/:id/downloads/:downloadId` (focused local movie/series
   detail with no category context panel)
 
@@ -167,7 +167,7 @@ Neither label is tied to a URL shape: mode follows OBSERVED behavior, so a
 everywhere — as a full portal, and a canonical `server/load.php` endpoint that
 answers without one is a simple portal.
 
-The single predicate lives in `@iptvnator/shared/interfaces`
+The single predicate lives in `@streamdock/shared/interfaces`
 (`stalker-portal-mode.util.ts`): `isFullStalkerPortalPlaylist()` treats the
 persisted flag as authoritative and falls back to the URL shape
 (`isFullStalkerPortalUrl()`: `/stalker_portal` or `/server/load.php`) only
@@ -354,7 +354,7 @@ mock's tolerant `/portal.php`, strict `/server/load.php`, and
 
 ## Main UI Components
 
-- `CategoryContentViewComponent` from `@iptvnator/portal/catalog/feature` (`libs/portal/catalog/feature`)
+- `CategoryContentViewComponent` from `@streamdock/portal/catalog/feature` (`libs/portal/catalog/feature`)
     - Shared category + content layout used by the `vod` and `series` routes (wired in `stalker-feature.routes.ts` via `loadCategoryContentViewComponent`)
 - `libs/portal/stalker/feature/src/lib/stalker-live-stream-layout/stalker-live-stream-layout.component.ts`
     - ITV live playback, radio playback, channel/station navigation, EPG panel integration
@@ -707,7 +707,7 @@ outgrew the `max-lines` budget; never re-add it to the baseline):
 - `stalker-token-cache.ts` — the in-run token and pending-auth state, tagged
   with the identity fingerprint each session was negotiated for.
 - `stalker-session-store.ts` — the session persisted on the playlist row.
-- `@iptvnator/shared/interfaces/stalker-session` — canonical identity/session
+- `@streamdock/shared/interfaces/stalker-session` — canonical identity/session
   fingerprints, also used by source-sync reconciliation. The former data-access
   exports re-export these functions and preserve the persisted format.
 - `stalker-response-classification.ts` + `stalker-portal-error.ts` — failure
@@ -993,7 +993,7 @@ on both transports with the shared `encodeStalkerCmdValue()`
   unaffected.
 
 Both transports assemble the portal request from the same two shared builders
-in `@iptvnator/shared/interfaces`, so their wire format cannot drift apart:
+in `@streamdock/shared/interfaces`, so their wire format cannot drift apart:
 
 - `buildStalkerRequestUrl()`
   (`libs/shared/interfaces/src/lib/stalker-request-url.util.ts`) builds the
@@ -1294,7 +1294,7 @@ handover between them cannot drop the other's credentials.
 Two stream profiles exist, selected by one shared predicate:
 
 - **Portal-owned** (`isStalkerStreamCredentialSafe()` in
-  `@iptvnator/shared/interfaces`): the stream host equals the portal host
+  `@streamdock/shared/interfaces`): the stream host equals the portal host
   (compared with a terminal DNS root dot normalized away, since
   `portal.example.` and `portal.example` are the same host but `URL` keeps
   the dot) —

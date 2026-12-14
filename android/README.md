@@ -1,10 +1,34 @@
-# StreamDock Android preview
+# StreamDock for Android
 
-This is an **unofficial, experimental Android shell based on IPTVnator**. It
-packages IPTVnator's Angular phone layout in a WebView. The launcher uses its
-own name and icon because the IPTVnator name and artwork are reserved for the
-official project. The included code retains the upstream MIT copyright notice.
-The source is based on upstream commit `910ff3870dc9ea7d32820c232c6e03dcdf669438`.
+The Android app uses a WebView for the interface and offers Media3 for native playback. The package name is `dev.streamdock.player`.
+
+## Compact phone interface (0.11.0–0.11.1)
+
+Phones use a labeled bottom menu with Home, Live TV, Movies, Series and
+More in portrait and landscape. Home includes a Sources shortcut and an
+active-playlist search. Landscape lays out the saved playlists next to Add
+playlist and keeps live video beside the channel list. Continue Watching
+uses wide cards with playback progress, followed by Recently Added posters.
+
+The Android Xtream live screen includes Favorites and All channels filters
+within the selected category. The channel rows show the current programme
+and a favorite action, and category search stays in the channel header.
+
+## Mobile playback and navigation (0.10.0)
+
+On Android, Live TV opens categories on first entry and recalls the last
+category per playlist while the app remains open. The channel header opens
+categories from its icon or title and searches within the selected category.
+Programme information is in the player settings menu.
+
+Continue Watching sits between playlist setup and Recently Added. It resumes
+unfinished films and the saved series episode five seconds before the saved
+position. Android Media3 returns VOD progress to the active playback session.
+Live Auto can switch once to the same channel's advertised TS source if HLS
+returns an unparseable initial manifest with HTTP 200 or the media playlist
+fails to parse after playback begins. The local transport preserves HLS after
+redirects and strips a leading UTF-8 BOM. Empty and HTML responses for HLS
+and direct TS requests are rejected at the local gateway.
 
 ## Home content rails (0.9.0)
 
@@ -81,8 +105,7 @@ protocol identifiers remain compatible with existing profiles.
 - Browse channels, search, use favorites, and play formats supported by Android
   WebView and the browser players. The player settings gear also opens the
   on-device Media3 player for HTTP(S) HLS, DASH and common video files.
-- Stalker still requires a reachable IPTVnator web backend. The public parser
-  endpoint may be unavailable.
+- Stalker still requires a configured web backend.
 
 This preview does not include desktop-only EPG/XMLTV, downloads, MPV/VLC,
 or an embedded Stalker backend. Plain HTTP is
@@ -112,12 +135,12 @@ Requirements: Node.js 22.23.2, pnpm 10.33.0, JDK 17, Android SDK platform 35,
 Android build-tools 35.0.0, and Gradle 8.9. From the repository root:
 
 ```powershell
-pnpm install --frozen-lockfile
-pnpm nx build web --configuration=production
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run build:mobile
 New-Item -ItemType Directory -Force android/app/src/main/assets/web | Out-Null
-Copy-Item dist/apps/web/* android/app/src/main/assets/web -Recurse -Force
+Copy-Item dist/mobile/web/* android/app/src/main/assets/web -Recurse -Force
 cd android
-gradle assembleDebug
+gradle testDebugUnitTest assembleDebug
 ```
 
 The APK is `android/app/build/outputs/apk/debug/app-debug.apk`. Install it on an

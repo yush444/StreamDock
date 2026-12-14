@@ -29,6 +29,7 @@ import { ControlsTimelineLabel } from './controls-timeline-label';
 import { ControlsUpNext } from './controls-up-next';
 import { ControlsVisibility } from './controls-visibility';
 import { PlayerEngineSelection } from './player-engine-selection';
+import { PLAYER_PROGRAMME_ACTION } from './player-programme-action';
 import { createControlsViewModel } from './controls-view-model';
 import { ControlsVolume } from './controls-volume';
 import { ControlsVolumeInteractions } from './controls-volume-interactions';
@@ -69,6 +70,10 @@ export class PlayerControlsComponent implements OnDestroy {
     private readonly engines = inject(PlayerEngineSelection, {
         optional: true,
     });
+    private readonly programme = inject(PLAYER_PROGRAMME_ACTION, { optional: true });
+    private readonly hasSettingsActions = computed(
+        () => !!(this.engines?.available() || this.programme?.available())
+    );
     readonly cornerSettings = computed(
         () =>
             this.engines?.options().some((engine) => engine.id === 'android') ??
@@ -160,7 +165,7 @@ export class PlayerControlsComponent implements OnDestroy {
         capabilities: this.capabilities,
         showControls: this.showControls,
         menus: this.menus,
-        extraAvailable: () => this.engines?.available() ?? false,
+        extraAvailable: this.hasSettingsActions,
         commands: () => this.controller().commands,
         reveal: (options) => this.reveal(options),
     });
@@ -321,7 +326,7 @@ export class PlayerControlsComponent implements OnDestroy {
                     showControls,
                     capabilities,
                     state,
-                    this.engines?.available() ?? false
+                    this.hasSettingsActions()
                 );
                 this.visibility.scheduleHide();
                 this.feedback.flashRecordingState(state.recording, {

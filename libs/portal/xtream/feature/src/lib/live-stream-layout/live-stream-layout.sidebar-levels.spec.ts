@@ -1,5 +1,5 @@
-import { EpgArchiveDownloadService } from '@iptvnator/ui/epg';
-import { EpgArchiveCopyService } from '@iptvnator/ui/epg';
+import { EpgArchiveDownloadService } from '@streamdock/ui/epg';
+import { EpgArchiveCopyService } from '@streamdock/ui/epg';
 import {
     Component,
     input,
@@ -18,19 +18,19 @@ import {
     LiveLayoutSidebarStateService,
     liveSidebarStateStorageKey,
     PORTAL_PLAYER,
-} from '@iptvnator/portal/shared/util';
+} from '@streamdock/portal/shared/util';
 import {
     ChannelListHiddenStateComponent,
     GridListComponent,
-} from '@iptvnator/portal/shared/ui';
+} from '@streamdock/portal/shared/ui';
 import {
     FavoritesService,
     XtreamStore,
     XtreamUrlService,
-} from '@iptvnator/portal/xtream/data-access';
-import { RuntimeCapabilitiesService, SettingsStore } from '@iptvnator/services';
-import { EpgListViewComponent, EpgTimelineComponent } from '@iptvnator/ui/epg';
-import { WebPlayerViewComponent } from '@iptvnator/ui/playback';
+} from '@streamdock/portal/xtream/data-access';
+import { RuntimeCapabilitiesService, SettingsStore } from '@streamdock/services';
+import { EpgListViewComponent, EpgTimelineComponent } from '@streamdock/ui/epg';
+import { WebPlayerViewComponent } from '@streamdock/ui/playback';
 import { PortalChannelsListComponent } from '../portal-channels-list/portal-channels-list.component';
 import { LiveStreamLayoutComponent } from './live-stream-layout.component';
 
@@ -52,6 +52,8 @@ class StubPortalChannelsListComponent {
     readonly sortMode = input('server');
     readonly channelsOverride = input<unknown[] | null>(null);
     readonly searchTermInput = input('');
+    readonly favoritesOnly = input(false);
+    readonly simplifiedRows = input(false);
     readonly fullscreenPanelCopy = input(false);
     readonly revealRequest = input<unknown>(null);
     readonly filteredChannels = signal<unknown[]>([]);
@@ -118,7 +120,7 @@ describe('LiveStreamLayoutComponent sidebar levels', () => {
         // No selected item: the content area shows the empty state, so the
         // header is the only thing under test.
         selectedItem: signal(null),
-        currentPlaylist: signal({ _id: 'pl-1', title: 'Playlist' }),
+        currentPlaylist: signal({ id: 'pl-1', title: 'Playlist' }),
         liveStreams: emptyList,
         isContentInitialized: signal(true),
         selectItemsFromSelectedCategory: jest.fn(() => []),
@@ -239,6 +241,100 @@ describe('LiveStreamLayoutComponent sidebar levels', () => {
         service.setState('portal', 'expanded');
         fixture.destroy();
         localStorage.removeItem(liveSidebarStateStorageKey('portal'));
+    });
+
+    function renderAndroid(): void {
+        fixture.destroy();
+        Object.defineProperty(
+            TestBed.inject(RuntimeCapabilitiesService),
+            'isMobileShell',
+            { value: true, configurable: true }
+        );
+        fixture = TestBed.createComponent(LiveStreamLayoutComponent);
+        fixture.detectChanges();
+    }
+
+    it('makes the Android icon and category title one drawer target without opening search', () => {
+        renderAndroid();
+        const trigger = query<HTMLButtonElement>(
+            '[data-test-id="mobile-live-categories"]'
+        );
+        expect(trigger?.textContent).toContain('News');
+        expect(trigger?.querySelector('mat-icon')?.textContent).toContain(
+            'menu_open'
+        );
+        trigger?.click();
+        expect(categoriesPopover.showCategoriesPanel).toHaveBeenCalledTimes(1);
+        expect(query('[data-test-id="live-channel-search-input"]')).toBeNull();
+    });
+
+    it('opens an independent Android category channel filter and clears it on Escape', () => {
+        renderAndroid();
+        query<HTMLButtonElement>(
+            '[data-test-id="live-channel-search-toggle"]'
+        )?.click();
+        fixture.detectChanges();
+        const input = query<HTMLInputElement>(
+            '[data-test-id="live-channel-search-input"]'
+        );
+        expect(input).not.toBeNull();
+        input!.value = 'News';
+        input!.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+        expect(fixture.componentInstance.mobileNavigation.searchTerm()).toBe(
+            'News'
+        );
+        expect(categoriesPopover.showCategoriesPanel).not.toHaveBeenCalled();
+        input!.dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+        );
+        fixture.detectChanges();
+        expect(query('[data-test-id="live-channel-search-input"]')).toBeNull();
+        expect(fixture.componentInstance.mobileNavigation.searchTerm()).toBe(
+            ''
+        );
+    });
+
+    it('clears the Android channel search when switching categories', () => {
+        renderAndroid();
+        fixture.componentInstance.mobileNavigation.toggleSearch();
+        fixture.componentInstance.mobileNavigation.searchTerm.set('News');
+        fixture.detectChanges();
+        selectedCategoryId.set(2);
+        fixture.detectChanges();
+        expect(query('[data-test-id="live-channel-search-input"]')).toBeNull();
+        expect(fixture.componentInstance.mobileNavigation.searchTerm()).toBe(
+            ''
+        );
+    });
+
+    it('shows Android live categories on an unselected root instead of all channel cards', () => {
+        selectedCategoryId.set(null);
+        renderAndroid();
+        expect(
+            query('[data-test-id="android-live-categories"]')
+        ).not.toBeNull();
+        expect(
+            query('[data-test-id="android-live-category"]')?.textContent
+        ).toContain('News');
+        expect(query('.live-all-items-grid')).toBeNull();
+    });
+
+    it('opens the selected Android category through routing and unfolds a previously collapsed channel pane', () => {
+        selectedCategoryId.set(null);
+        service.collapse('portal');
+        renderAndroid();
+        query<HTMLButtonElement>(
+            '[data-test-id="android-live-category"]'
+        )!.click();
+        expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith([
+            '/workspace',
+            'xtreams',
+            'pl-1',
+            'live',
+            1,
+        ]);
+        expect(service.stateOf('portal')()).toBe('categories-hidden');
     });
 
     it('keeps the plain category heading while the rail is expanded', () => {

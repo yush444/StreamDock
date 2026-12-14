@@ -1,19 +1,19 @@
-import { RuntimeCapabilitiesService } from '@iptvnator/services';
-import { LazySnackBar } from '@iptvnator/services/lazy-snack-bar';
+import { RuntimeCapabilitiesService } from '@streamdock/services';
+import { LazySnackBar } from '@streamdock/services/lazy-snack-bar';
 import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
     type ContentMetadataPatch,
     normalizeContentMetadataPatch,
     XTREAM_FAVORITE_IDENTITY_CONFLICT,
-} from '@iptvnator/shared/interfaces';
+} from '@streamdock/shared/interfaces';
 import {
     patchState,
     signalStoreFeature,
     withMethods,
     withState,
 } from '@ngrx/signals';
-import { createLogger } from '@iptvnator/portal/shared/util/logger';
+import { createLogger } from '@streamdock/portal/shared/util/logger';
 import { XTREAM_DATA_SOURCE } from './data-sources/xtream-data-source.interface';
 
 const favoriteTargetKey = (
